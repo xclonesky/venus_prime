@@ -542,6 +542,37 @@ input[type=file][hidden]{display:none!important}
 .c,.hc,.dc2{contain:layout paint style}.row .rw{contain:layout style;overscroll-behavior-x:contain}
 #hero .hm,#hm{will-change:opacity}
 .hcnt{font:600 12px 'DM Sans',sans-serif;letter-spacing:.14em;color:#ffffffb3}
+#pex{position:fixed;inset:0;z-index:130;display:grid;place-items:center;background:radial-gradient(ellipse 60% 50% at 50% 46%,#f2c46d1c,#07060e 70%),#07060e;opacity:0;transition:opacity .35s ease}#pex.on{opacity:1}
+.pex-c{display:grid;place-items:center;gap:6px;text-align:center;padding:0 24px}
+.pex-a{position:relative;width:132px;height:132px;margin-bottom:18px;animation:pexp .6s cubic-bezier(.2,1.2,.3,1) both}
+.pex-a svg{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg)}.pex-a circle{fill:none;stroke-width:2.5}.pex-t{stroke:#ffffff14}.pex-r{stroke:url(#pxg);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:pexr 1.7s .15s ease-out forwards}
+.pex-a img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover;box-shadow:0 12px 50px #000c,0 0 40px color-mix(in srgb,var(--ac) 40%,transparent)}
+.pex-a i{position:absolute;inset:6px;border-radius:50%;overflow:hidden}.pex-a i:after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);animation:pexs 1.1s .5s ease-out both}
+#pxh{font:700 clamp(22px,4.5vw,32px) var(--h);min-height:1.3em;opacity:0}#pxh.in{animation:pexh .42s ease-out forwards}
+#pxs{color:var(--a);letter-spacing:.3em;text-transform:uppercase;font-size:12px;font-weight:700}
+.pex-b{width:min(220px,60vw);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;margin-top:18px}.pex-b b{display:block;height:100%;transform-origin:left;background:linear-gradient(90deg,var(--ac),#5b7cfa);animation:pexb 1.9s ease-out forwards}
+@keyframes pexp{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes pexr{to{stroke-dashoffset:0}}@keyframes pexs{to{left:130%}}@keyframes pexh{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes pexb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.pex-a,.pex-r,.pex-a i:after,.pex-b b{animation:none}.pex-r{stroke-dashoffset:0}.pex-b b{transform:none}#pxh.in{animation:none;opacity:1}}
+
+.mn{max-height:calc(100vh - 190px);overflow-y:auto;z-index:9}.s9-l{display:grid;gap:6px;font-size:13px;color:var(--mu)}
+#lc9{width:min(430px,calc(100vw - 32px))}.lc-v{margin-top:10px;max-height:34vh;overflow-y:auto;font-size:14px;line-height:1.45}.lc-v div{padding:6px 0;border-bottom:1px solid #ffffff0f}.lc-v i{font-style:normal;color:var(--a);font-variant-numeric:tabular-nums;font-size:12px;margin-right:8px}
+#sf9,#fr9{position:fixed;inset:0;z-index:100000;background:#07060ef2;display:none;overflow-y:auto;padding:0 16px}#sf9.on,#fr9.on{display:block}
+.sf9-c{width:min(720px,100%);margin:5vh auto;background:linear-gradient(160deg,#171b2b,#0d1019);border:1px solid #ffffff1c;border-radius:26px;box-shadow:0 40px 100px #000c;padding:0 0 22px}
+.sf9-h{padding:20px 26px;border-bottom:1px solid #ffffff12;background:linear-gradient(90deg,#f2c46d16,#5b7cfa16);border-radius:26px 26px 0 0;margin-bottom:16px}.sf9-h small{display:block;color:var(--a);letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700}.sf9-h h2{font:700 20px var(--h);margin:4px 0 0}
+.sf9-f{margin:0 26px 14px;padding:14px 16px;border:1px solid #ffffff14;border-radius:16px;background:#ffffff07}.sf9-f>b{display:block;word-break:break-all}.sf9-f>small{display:block;color:var(--mu);margin:2px 0 8px}
+.sf9-i{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #ffffff0d}.sf9-i i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:#e5534b}.sf9-i.warn i{background:#f2c46d}.sf9-i.ok i{background:#4cc88a}.sf9-i div{flex:1}.sf9-i b{display:block;font-size:14px}.sf9-i span{display:block;color:var(--mu);font-size:13px;margin-top:2px}.sf9-i a{color:var(--a)}
+.sf9-k{margin:18px 26px 0;padding:18px;border-radius:18px;background:linear-gradient(160deg,#f2c46d12,#5b7cfa12);border:1px solid #f2c46d33}.sf9-k h3{margin:0 0 6px;font:700 16px var(--h)}
+.sf9-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.sf9-g label{display:grid;gap:5px;font-size:12px;color:var(--mu)}#sf9 select{background:var(--s2);border:1px solid #ffffff1c;border-radius:10px;padding:9px;color:var(--tx);font:inherit;width:100%}
+.sf9-s{margin:12px 0 4px;padding-left:20px;color:var(--mu);font-size:13px;line-height:1.7}.sf9-k details{margin-top:8px;font-size:13px;color:var(--mu)}.sf9-k summary{cursor:pointer;color:var(--tx)}
+.sf9-b{display:flex;justify-content:flex-end;gap:10px;margin:18px 26px 0;flex-wrap:wrap}
+.ordb{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:13px;color:var(--mu);flex-wrap:wrap}.ordb button{padding:7px 14px;border-radius:99px;background:#ffffff0f;color:var(--tx);font-size:13px}.ordb button.on{background:linear-gradient(90deg,#f2c46d,#e8a93e);color:#000;font-weight:700}
+.frb{margin-top:20px;padding:16px;border:1px dashed #f2c46d55;border-radius:16px;background:#f2c46d08}.frb h4{margin:0 0 6px;font:700 15px var(--h)}
+.fr9-v{position:relative;margin:0 26px;border-radius:14px;overflow:hidden;background:#000;min-height:180px}.fr9-v video{display:block;width:100%;max-height:50vh;object-fit:contain}.fr9-ld{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;color:var(--mu)}.fr9-ld.err{color:#ff8a80}
+#fr9r{display:block;width:calc(100% - 52px);margin:14px 26px 4px}.fr9-r{display:flex;justify-content:space-between;margin:0 26px;font-size:13px;color:var(--mu)}.fr9-r span:first-child{color:var(--tx)}
+.fr9-s{display:flex;gap:10px;margin:14px 26px 0;overflow-x:auto;padding-bottom:6px}.fr9-s button{flex:none;position:relative;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#000}.fr9-s button:hover{border-color:var(--a)}.fr9-s img{display:block;height:64px}.fr9-s span{position:absolute;right:4px;bottom:3px;font-size:11px;background:#000a;border-radius:6px;padding:1px 5px}
+@media(max-width:600px){.sf9-g{grid-template-columns:1fr}.sf9-f,.sf9-k,.sf9-b,.fr9-v,.fr9-s,.fr9-r{margin-left:16px;margin-right:16px}#fr9r{width:calc(100% - 32px);margin-left:16px}}
+#ts{z-index:200000}
+#upl>div{flex-wrap:wrap}.uperr{flex-basis:100%;color:#ff9a90;font-size:12px;margin-top:3px;line-height:1.4}#upl [data-ur]{padding:3px 12px;margin-left:8px;border-radius:99px;background:#f2c46d;color:#000;font-weight:700;font-size:12px}
 </style></head><body><svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><linearGradient id="vpg" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="90" y2="90"><stop offset="0" stop-color="#fff3d0"/><stop offset=".5" stop-color="#f2c46d"/><stop offset="1" stop-color="#d9824e"/></linearGradient><radialGradient id="vpp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f6cf84"/><stop offset="1" stop-color="#d9824e"/></radialGradient></defs><symbol id="vpm" viewBox="0 0 100 100"><path d="M16 22L50 84L84 22" stroke="url(#vpg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="40" rx="36" ry="10" transform="rotate(-18 50 40)" stroke="url(#vpg)" stroke-width="3.4"/><circle cx="50" cy="40" r="10" fill="url(#vpp)" stroke="none"/></symbol></svg>
 <div id="intro"><i class="in-n"></i><i class="sd a"></i><i class="sd b"></i><div class="stage"><svg class="mk" viewBox="0 0 100 100"><path class="va" d="M16 22L50 84L84 22" stroke="url(#vpg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse class="vr" cx="50" cy="40" rx="36" ry="10" transform="rotate(-18 50 40)" stroke="url(#vpg)" stroke-width="3.2"/><circle class="vp" cx="50" cy="40" r="10" fill="url(#vpp)" stroke="none"/></svg><div class="wm"><span class="w1">VENUS</span><span class="w2">PRIME</span></div><p class="tg">A UNIVERSE OF STORIES</p></div><i class="ldb"></i><span class="skp2">Tap to skip</span></div>
 
@@ -680,16 +711,16 @@ const vrow=(p,v,rm)=>`<div class="rowc">${v.mode=='file'?`<label class="sbtn">${
 const vlist=()=>W.kind=='movie'?W.vids:W.seasons.flatMap(s=>s.eps.map(e=>e.vid));
 const s0=()=>`<div class="fld"><label class="f w2">Title<input data-b="title" value="${esc(W.title)}" placeholder="Name of the movie or series"></label><label class="f">Category${sel('kind',[['movie','Movie'],['series','Series'],['volume','Volumes']],W.kind)}</label><label class="f">Age rating${sel('age',RATE.map(r=>r[0]),W.age)}</label><label class="f w2">Synopsis<textarea data-b="synopsis">${esc(W.synopsis)}</textarea></label><label class="f">Year<input type="number" data-b="year" value="${W.year}"></label>${W.kind=='movie'?`<label class="f">Runtime (minutes)<input type="number" data-b="runtime" value="${esc(W.runtime)}"></label>`:''}<label class="f">Language<input data-b="lang" value="${esc(W.lang)}"></label><div class="f w2 cty">Country <span style="opacity:.7">(search, pick up to 4)</span><div class="ctyb"><span id="ctyc"></span><input id="ctyq" autocomplete="off" spellcheck="false"></div><div class="ctyl hide" id="ctyl"></div></div><label class="f">Region${sel('region',REG,W.region)}</label><label class="f">Licence${sel('license',LIC,W.license)}</label>${isMaker()?`<div class="cmf w2"><label><input type="checkbox" data-b="ai"${W.ai?' checked':''}>AI-generated or AI-assisted. Show it in the AI Hub with an AI badge.</label>${W.ai?`<input data-b="aiTools" value="${esc(W.aiTools||'')}" placeholder="Made with (optional), e.g. Veo, Kling, Sora">`:''}</div>`:''}<label class="f w2" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-b="rights" style="width:auto;margin-top:3px"${W.rights?' checked':''}>I own this work or have the right to share it, and it carries no copyright claim.</label></div>`;
 const s1=()=>`<h3 class="h3">Tags</h3><p class="mu0">Pick everything that fits, or add your own.</p><div class="chs">${TAGS.concat([...W.tags].filter(t=>!TAGS.includes(t))).map(n=>chip('tag',n,W.tags)).join('')}</div><div class="rowc" style="margin-top:14px"><input id="nt" class="gr1" placeholder="Custom tag"><button class="sbtn" data-sa="newtag">Add tag</button></div><h3 class="h3">Viewer discretion</h3><div class="chs">${ADV.map(n=>chip('adv',n,W.adv)).join('')}</div>`;
-const s2=()=>`<h3 class="h3">Artwork</h3><p class="mu0">Upload one image and it fills both the poster and the landscape. To use different pictures, upload a second image on either side. Drag the poster to choose its centre of interest.</p><div class="art"><div><h4 class="gh4" style="padding:0 0 8px">Poster (2:3)</h4>${W.poster?`<div class="dz p fx" id="pfx" style="background-image:url(${objUrl(W.poster)});background-position:${W.px}% ${W.py}%"><label class="rpl">Replace<input type="file" hidden accept="image/*" data-fi="img:poster"></label><span class="fxh">Drag to reposition${W.pAuto?' · same image as landscape':''}</span></div><button class="sbtn" style="margin-top:10px" data-sa="pfxreset">Centre</button>`:dz('p','poster',null,'Choose poster')}</div><div><h4 class="gh4" style="padding:0 0 8px">Landscape (16:9)</h4>${dz('b','back',W.back,'Choose landscape image')}${W.bAuto?'<small class="mu0" style="display:block;margin-top:8px">Using the same image as the poster. Choose another to replace it.</small>':''}</div></div>`;
+const s2=()=>`${ordB()}<h3 class="h3">Artwork</h3><p class="mu0">Upload one image and it fills both the poster and the landscape. To use different pictures, upload a second image on either side. Drag the poster to choose its centre of interest.</p><div class="art"><div><h4 class="gh4" style="padding:0 0 8px">Poster (2:3)</h4>${W.poster?`<div class="dz p fx" id="pfx" style="background-image:url(${objUrl(W.poster)});background-position:${W.px}% ${W.py}%"><label class="rpl">Replace<input type="file" hidden accept="image/*" data-fi="img:poster"></label><span class="fxh">Drag to reposition${W.pAuto?' · same image as landscape':''}</span></div><button class="sbtn" style="margin-top:10px" data-sa="pfxreset">Centre</button>`:dz('p','poster',null,'Choose poster')}</div><div><h4 class="gh4" style="padding:0 0 8px">Landscape (16:9)</h4>${dz('b','back',W.back,'Choose landscape image')}${W.bAuto?'<small class="mu0" style="display:block;margin-top:8px">Using the same image as the poster. Choose another to replace it.</small>':''}</div></div>${frameBox()}`;
 const s3=()=>`<h3 class="h3">Trailers</h3><p class="mu0">Add as many as you like, up to 4 minutes (240 seconds) each. Quality is detected from the file. They upload to Internet Archive in the background as soon as you add them.</p>${W.trailers.map((t,i)=>`<div class="rowc"><input class="gr1" data-b="trailers.${i}.label" value="${esc(t.label)}"><span class="tqb">${t.q?`<b class="${t.q=='SD'?'lo':''}">${t.q}</b>`:''}${t.w?`${t.w}x${t.h} · `:''}${tf(t.dur)}${t.mb?` · ${t.mb.toFixed(1)} MB`:''}${t.q=='SD'?'<i>Low resolution. 720p or higher looks best.</i>':''}</span><button class="sbtn" data-sa="rmtr:${i}">Remove</button>${t.up?upRow(t.up):''}</div>`).join('')}<label class="sbtn">+ Add trailer<input type="file" hidden accept="video/*" data-fi="trailer:"></label>`;
-const s4=()=>{if(W.kind=='movie')return`<h3 class="h3">Video files</h3><p class="mu0">One file per quality. Quality is detected from the file and you can change it.</p>${W.vids.map((v,i)=>vrow('vids.'+i,v,W.vids.length>1?'rmvid:'+i:'')).join('')}<button class="sbtn" data-sa="addvid">+ Add another quality</button>`;
-const[a,b]=UL();return W.seasons.map((s,si)=>`<div class="rowc" style="background:none;padding:0;margin-top:18px"><input class="gr1" data-b="seasons.${si}.title" value="${esc(s.title)}" style="font-weight:700">${W.seasons.length>1?`<button class="sbtn" data-sa="rmseason:${si}">Remove ${a.toLowerCase()}</button>`:''}</div>${s.eps.map((e,ei)=>{const p=`seasons.${si}.eps.${ei}`;return`<div class="ep2"><div>${dz('t',p+'.thumb',e.thumb,'Thumbnail')}</div><div class="fld" style="gap:10px"><label class="f w2">${b} ${ei+1} title<input data-b="${p}.title" value="${esc(e.title)}"></label><label class="f w2">Description<textarea data-b="${p}.synopsis">${esc(e.synopsis)}</textarea></label><div class="w2" style="grid-column:1/-1">${vrow(p+'.vid',e.vid)}</div><div class="w2" style="grid-column:1/-1">${mkBtn(p,e)}</div><label class="f">Intro starts (sec)<input type="number" data-b="${p}.intro_start" value="${esc(e.intro_start)}"></label><label class="f">Intro ends (sec)<input type="number" data-b="${p}.intro_end" value="${esc(e.intro_end)}"></label><label class="f">Credits start (sec)<input type="number" data-b="${p}.credits_start" value="${esc(e.credits_start)}"></label><label class="f">Credits end (sec)<input type="number" data-b="${p}.credits_end" value="${esc(e.credits_end)}"></label>${s.eps.length>1?`<div><button class="sbtn" data-sa="rmep:${si}.${ei}">Remove ${b.toLowerCase()}</button></div>`:''}</div></div>`}).join('')}<button class="sbtn" data-sa="addep:${si}">+ Add ${b.toLowerCase()}</button>`).join('')+`<div style="margin-top:20px"><button class="sbtn" data-sa="addseason">+ Add ${a.toLowerCase()}</button></div>`};
+const s4=()=>{if(W.kind=='movie')return`${ordB()}<h3 class="h3">Video files</h3><p class="mu0">One file per quality. Quality is detected from the file and you can change it.</p>${W.vids.map((v,i)=>vrow('vids.'+i,v,W.vids.length>1?'rmvid:'+i:'')).join('')}<button class="sbtn" data-sa="addvid">+ Add another quality</button>`;
+const[a,b]=UL();return ordB()+W.seasons.map((s,si)=>`<div class="rowc" style="background:none;padding:0;margin-top:18px"><input class="gr1" data-b="seasons.${si}.title" value="${esc(s.title)}" style="font-weight:700">${W.seasons.length>1?`<button class="sbtn" data-sa="rmseason:${si}">Remove ${a.toLowerCase()}</button>`:''}</div>${s.eps.map((e,ei)=>{const p=`seasons.${si}.eps.${ei}`;return`<div class="ep2"><div>${dz('t',p+'.thumb',e.thumb,'Thumbnail')}${e.vid.file?`<button class="sbtn" style="margin-top:8px;width:100%" data-sa="frme:${si}.${ei}">Frame from video</button>`:''}</div><div class="fld" style="gap:10px"><label class="f w2">${b} ${ei+1} title<input data-b="${p}.title" value="${esc(e.title)}"></label><label class="f w2">Description<textarea data-b="${p}.synopsis">${esc(e.synopsis)}</textarea></label><div class="w2" style="grid-column:1/-1">${vrow(p+'.vid',e.vid)}</div><div class="w2" style="grid-column:1/-1">${mkBtn(p,e)}</div><label class="f">Intro starts (sec)<input type="number" data-b="${p}.intro_start" value="${esc(e.intro_start)}"></label><label class="f">Intro ends (sec)<input type="number" data-b="${p}.intro_end" value="${esc(e.intro_end)}"></label><label class="f">Credits start (sec)<input type="number" data-b="${p}.credits_start" value="${esc(e.credits_start)}"></label><label class="f">Credits end (sec)<input type="number" data-b="${p}.credits_end" value="${esc(e.credits_end)}"></label>${s.eps.length>1?`<div><button class="sbtn" data-sa="rmep:${si}.${ei}">Remove ${b.toLowerCase()}</button></div>`:''}</div></div>`}).join('')}<button class="sbtn" data-sa="addep:${si}">+ Add ${b.toLowerCase()}</button>`).join('')+`<div style="margin-top:20px"><button class="sbtn" data-sa="addseason">+ Add ${a.toLowerCase()}</button></div>`};
 const s5=()=>`<h3 class="h3">Release</h3><div class="chs">${[['publish','Publish now'],['draft','Save as draft'],['soon','Coming soon']].map(([k,n])=>`<button class="${W.when==k?'on':''}" data-sa="when:${k}">${n}</button>`).join('')}</div>${W.when=='soon'?`<label class="f" style="margin-top:14px;max-width:320px">Release date and time<input type="datetime-local" data-b="date" value="${W.date}"></label><p class="mu0" style="margin-top:8px">It shows as Coming soon until then.</p>`:''}${W.kind!='movie'?`<div class="cmf"><label><input type="checkbox" data-b="coming"${W.coming?' checked':''}>More ${W.kind=='volume'?'volumes':'episodes or seasons'} are coming. Show viewers a "coming" button.</label><input data-b="note" value="${esc(W.note)}" placeholder="Optional note, e.g. New episodes every Friday" maxlength="80"></div>`:''}<h3 class="h3">Summary</h3><div class="tk"><div><b>${esc(W.title)}</b>, ${W.kind}, rated ${W.age}. ${W.tags.size} tags, ${W.trailers.length} trailers, ${vlist().filter(v=>v.file||v.url.trim()).length} video files.</div></div>`;
-function render(){const z=$('#wz');if(!z||stTab!='new')return;const s=W.step;z.innerHTML=`<div class="stp">${STEPS.map((n,i)=>`<span class="${i==s?'on':i<s?'dn':''}">${i+1}. ${n}</span>`).join('')}</div>`+[s0,s1,s2,()=>s3()+teaserBox(),()=>W.teaser?tzNote('Video files'):s4(),()=>W.teaser?tzNote('Captions'):sCap(),()=>W.teaser?s5t():s5()][s]()+`<div class="wnav">${s?'<button class="sbtn" data-sa="back">Back</button>':'<span></span>'}${s<6?'<button class="pb" data-sa="next">Continue</button>':`<button class="pb" data-sa="submit">${W.teaser?'Publish announcement':W.when=='publish'?'Publish title':W.when=='soon'?'Schedule release':'Save draft'}</button>`}</div>`;if(s==0)ctyInit()}
+function render(){const z=$('#wz');if(!z||stTab!='new')return;const s=W.step,O=W.ord||[0,1,2,3,4,5,6];z.innerHTML=`<div class="stp">${O.map(x=>STEPS[x]).map((n,i)=>`<span class="${i==s?'on':i<s?'dn':''}">${i+1}. ${n}</span>`).join('')}</div>`+[s0,s1,s2,()=>s3()+teaserBox(),()=>W.teaser?tzNote('Video files'):s4(),()=>W.teaser?tzNote('Captions'):sCap(),()=>W.teaser?s5t():s5()][O[s]]()+`<div class="wnav">${s?'<button class="sbtn" data-sa="back">Back</button>':'<span></span>'}${s<6?'<button class="pb" data-sa="next">Continue</button>':`<button class="pb" data-sa="submit">${W.teaser?'Publish announcement':W.when=='publish'?'Publish title':W.when=='soon'?'Schedule release':'Save draft'}</button>`}</div>`;if(s==0)ctyInit()}
 function teaserBox(){return`<div class="cmf"><label><input type="checkbox" data-b="teaser"${W.teaser?' checked':''}>Trailer only. The full video isn't ready yet. Announce this title under Coming soon, then add the video later from My titles.</label></div>`}
 function tzNote(n){return`<h3 class="h3">${n}</h3><div class="tk"><div>Skipped. This is a trailer-only announcement. Add the video later from My titles, then publish.</div></div>`}
 function s5t(){return`<h3 class="h3">Announce</h3><p class="mu0">Your title appears under Coming soon with its trailer. Viewers can tap Remind me. It stays hidden from Play until you add the video and publish.</p><label class="f" style="max-width:320px">Expected release (optional)<input type="datetime-local" data-b="date" value="${W.date}"></label><h3 class="h3">Summary</h3><div class="tk"><div><b>${esc(W.title)}</b>, ${W.kind}, rated ${W.age}. ${W.trailers.length} trailer${W.trailers.length==1?'':'s'}, no main video yet.</div></div>`}
-function valid(){const s=W.step;if(W.teaser){if(s==3&&!W.trailers.length)return'Add at least one trailer, or untick Trailer only.';if(s>=4)return}if(s==0){if(W.title.trim().length<2)return'Enter a title.';if(!W.rights)return'Confirm you have the right to share this work.'}
+function valid(){const s=(W.ord||[0,1,2,3,4,5,6])[W.step];if(W.teaser){if(s==3&&!W.trailers.length)return'Add at least one trailer, or untick Trailer only.';if(s>=4)return}if(s==0){if(W.title.trim().length<2)return'Enter a title.';if(!W.rights)return'Confirm you have the right to share this work.'}
 if(s==2&&!W.poster)return'Add a poster image.';
 if(s==4){if(W.kind=='movie'){if(!vlist().some(v=>v.file||v.url.trim()))return'Add a video file or link.'}else if(W.seasons.some(s=>s.eps.some(e=>!e.title.trim()||!(e.vid.file||e.vid.url.trim()))))return'Every episode needs a title and a video.'}
 if(s==5){if(!W.caps.mode)return'Choose how to handle captions, or skip.';if(W.caps.mode=='own'&&!capUnits().some(u=>u.v.capf))return'Add at least one caption file, or choose another option.'}
@@ -700,9 +731,9 @@ async function fastStart(f){if(!/\.(mp4|m4v|mov)$/i.test(f.name))return null;let
 const imgDim=f=>new Promise(r=>{const i=new Image();i.onload=()=>r([i.naturalWidth||2,i.naturalHeight||3]);i.onerror=()=>r([2,3]);i.src=objUrl(f)});
 async function onFile(i){const f=i.files[0];if(!f)return;const[t,p]=i.dataset.fi.split(':');
 if(t=='img'){if(p=='poster'||p=='back'){const o=p=='poster'?'back':'poster',kp=p=='poster'?'pAuto':'bAuto',ko=p=='poster'?'bAuto':'pAuto';W[p]=f;W[kp]=0;if(!W[o]||W[ko]){W[o]=f;W[ko]=1}if(p=='poster'||W.pAuto){W.px=W.py=50}W.pd=await imgDim(W.poster)}else sp(W,p,f)}
-else if(t=='cap'){gp(W,p).capf=f}else if(t=='capu'){await capUp(+p,f);return}else if(t=='vid'){const o=gp(W,p);o.file=f;o.warn=(await fastStart(f))===false;const m=await probe(f);o.dur=m.dur||0;if(m.w&&m.h&&!W.orient)W.orient=m.h>m.w?'vertical':'landscape';if(m.h)o.q=qOf(m);if(o.mode=='file'){try{upVid(o)}catch(x){toast(x.message)}}}
-else if(t=='aemulti'){const fs=[...i.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));for(const f of fs){let e=W.ae.eps.find(x=>!x.vid.file&&!x.title.trim()&&!x.vid.url.trim());if(!e){e=ep0(W.ae.t.id);W.ae.eps.push(e)}e.title=f.name.replace(/\.[^.]+$/,'').replace(/[_.]+/g,' ').trim();const v=e.vid;v.file=f;v.warn=(await fastStart(f))===false;const m=await probe(f);v.dur=m.dur||0;if(m.h)v.q=qOf(m);try{upVid(v)}catch(x){toast(x.message);break}}i.value=''}
-else{const m=await probe(f);if(!m.dur)return toast('Could not read that video. Use an MP4 (H.264) file.');if(m.dur>240)return toast('Trailers must be 4 minutes (240 seconds) or less');const tr={file:f,label:f.name.replace(/\.[^.]+$/,''),dur:m.dur,q:m.h?qOf(m):'',w:m.w,h:m.h,mb:f.size/1048576};try{upTr(tr)}catch(x){return toast(x.message)}W.trailers.push(tr)}
+else if(t=='cap'){gp(W,p).capf=f}else if(t=='capu'){await capUp(+p,f);return}else if(t=='vid'){if(!(await vguard([f]))){i.value='';return}const o=gp(W,p);o.file=f;o.warn=(await fastStart(f))===false;const m=await probe(f);o.dur=m.dur||0;if(m.w&&m.h&&!W.orient)W.orient=m.h>m.w?'vertical':'landscape';if(m.h)o.q=qOf(m);if(o.mode=='file'){try{upVid(o)}catch(x){toast(x.message)}}}
+else if(t=='aemulti'){const fs=[...i.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(!(await vguard(fs))){i.value='';return}for(const f of fs){let e=W.ae.eps.find(x=>!x.vid.file&&!x.title.trim()&&!x.vid.url.trim());if(!e){e=ep0(W.ae.t.id);W.ae.eps.push(e)}e.title=f.name.replace(/\.[^.]+$/,'').replace(/[_.]+/g,' ').trim();const v=e.vid;v.file=f;v.warn=(await fastStart(f))===false;const m=await probe(f);v.dur=m.dur||0;if(m.h)v.q=qOf(m);try{upVid(v)}catch(x){toast(x.message);break}}i.value=''}
+else{if(!(await vguard([f]))){i.value='';return}const m=await probe(f);if(!m.dur)return toast('Could not read that video. Use an MP4 (H.264) file.');if(m.dur>240)return toast('Trailers must be 4 minutes (240 seconds) or less');const tr={file:f,label:f.name.replace(/\.[^.]+$/,''),dur:m.dur,q:m.h?qOf(m):'',w:m.w,h:m.h,mb:f.size/1048576};try{upTr(tr)}catch(x){return toast(x.message)}W.trailers.push(tr)}
 rr()}
 async function loadTags(){try{const[a,b]=await Promise.all([sb.from('tags').select('id,name').order('name'),sb.from('advisories').select('id,name').order('id')]);if(a.data&&a.data.length){TAGMAP={};a.data.forEach(r=>TAGMAP[r.name]=r.id);TAGS=a.data.map(r=>r.name)}EXTRA_TAGS.forEach(n=>{if(!TAGS.includes(n))TAGS.push(n)});TAGS.sort((x,y)=>x.localeCompare(y));if(b.data&&b.data.length){ADVMAP={};b.data.forEach(r=>ADVMAP[r.name]=r.id);ADV=b.data.map(r=>r.name)}}catch(e){}render()}
 async function newTag(){const n=$('#nt').value.trim();if(!n)return;if(!TAGMAP[n]){const r=await sb.from('tags').insert({name:n,slug:slug(n),kind:'genre'}).select().single();if(r.error)return toast(r.error.message);TAGMAP[n]=r.data.id;TAGS.push(n)}W.tags.add(n);render()}
@@ -721,42 +752,46 @@ upRow=j=>`<span class="upi" data-uj="${j.id}"><u><i></i></u><em></em></span>`,
 vident=(tid,eid)=>'vp-'+tid.slice(0,8)+(eid?'-'+eid.slice(0,6):''),
 keys=()=>{const c=SET();if(!c.iaA||!c.iaS)throw new Error('Add your Internet Archive keys in Settings first, or choose "Link a hosted file".')};
 function upJob(o){const j={id:++UID,file:o.file,ident:o.ident,fn:o.fn,title:o.title||'',loaded:0,total:o.file.size,state:'queued',sm:[],x:null,err:''};
-j.p=new Promise((a,b)=>{j.ok=a;j.no=b});j.p.catch(()=>{});
+j.p=new Promise((a,b)=>{j.ok=a;j.no=b});j.p.catch(()=>{});j.tries=0;
+j.fail=async(st,txt)=>{if(j.stopped||j.state=='abort')return;if(st===0||st>=500){if(st===0&&j.loaded>=j.total*.85){j.state='check';upPaint(1);if(await upVerify(j)){j.state='done';j.loaded=j.total;j.ok();upPaint(1);return}if(j.stopped)return}
+if(j.tries<2){const w=[8,25][j.tries++];j.state='wait';for(let k=w;k>0&&!j.stopped;k--){j.err=navigator.onLine?'Connection problem. Retrying in '+k+'s (attempt '+(j.tries+1)+' of 3)':'You are offline. Waiting for your internet…';upPaint(1);await new Promise(r=>setTimeout(r,1000))}
+while(!navigator.onLine&&!j.stopped)await new Promise(r=>addEventListener('online',r,{once:true}));if(j.stopped)return;j.loaded=0;j.sm=[];j.err='';return j.go()}}
+j.state='err';j.err=upNice(st,txt);j.no(new Error(j.err));upPaint(1)};
 j.go=()=>{const c=SET(),x=new XMLHttpRequest();j.x=x;j.state='up';x.open('PUT',`${window.IA_S3||'https://s3.us.archive.org'}/${j.ident}/${j.fn}`);
 x.setRequestHeader('authorization',`LOW ${c.iaA}:${c.iaS}`);x.setRequestHeader('x-amz-auto-make-bucket','1');x.setRequestHeader('x-archive-meta-mediatype','movies');x.setRequestHeader('x-archive-meta01-collection','opensource_movies');x.setRequestHeader('x-archive-meta-title','uri('+encodeURIComponent(j.title||j.fn)+')');
 x.upload.onprogress=e=>{const n=Date.now();j.loaded=e.loaded;j.sm.push([n,e.loaded]);while(j.sm.length>2&&n-j.sm[0][0]>6000)j.sm.shift();upPaint()};
-x.onload=()=>{if(x.status<300){j.state='done';j.loaded=j.total;j.ok()}else{j.state='err';j.err='Upload failed ('+x.status+'). '+x.responseText.slice(0,120);j.no(new Error(j.err))}upPaint(1)};
-x.onerror=()=>{j.state='err';j.err='The connection dropped or the browser blocked the upload (CORS). Check the Internet Archive keys in Settings.';j.no(new Error(j.err));upPaint(1)};
+x.onload=()=>{if(x.status<300){j.state='done';j.loaded=j.total;j.ok();upPaint(1)}else j.fail(x.status,x.responseText)};
+x.onerror=()=>j.fail(0,'');
 x.onabort=()=>{j.state='abort';j.no(new Error('cancelled'));upPaint(1)};x.send(j.file)};
 UQ.jobs.add(j);UQ.q.push(j);upPump();return j}
 function upPump(){for(;;){if(UQ.run>=UQ.max)break;const busy=new Set([...UQ.jobs].filter(j=>j.state=='up').map(j=>j.ident)),i=UQ.q.findIndex(j=>j.state=='queued'&&!busy.has(j.ident));if(i<0)break;const j=UQ.q.splice(i,1)[0];UQ.run++;const f=()=>{UQ.run--;upPump()};j.p.then(f,f);j.go()}upPaint(1)}
-function upAbort(o){const j=o&&o.up;if(!j)return;o.up=null;if(j.state=='up'){try{j.x.abort()}catch(e){}}else if(j.state=='queued'){j.state='abort';j.no(new Error('cancelled'))}UQ.jobs.delete(j);upPaint(1)}
-function upReset(){UQ.jobs.forEach(j=>{if(j.state=='up'){try{j.x.abort()}catch(e){}}else if(j.state=='queued')j.state='abort'});UQ.jobs.clear();UQ.q=[];upPaint(1)}
+function upAbort(o){const j=o&&o.up;if(!j)return;o.up=null;if(j.state=='up'){try{j.x.abort()}catch(e){}}else if(['queued','check','wait'].includes(j.state)){j.stopped=1;j.state='abort';j.no(new Error('cancelled'))}UQ.jobs.delete(j);upPaint(1)}
+function upReset(){UQ.jobs.forEach(j=>{if(j.state=='up'){try{j.x.abort()}catch(e){}}else if(['queued','check','wait'].includes(j.state)){j.stopped=1;j.state='abort'}});UQ.jobs.clear();UQ.q=[];upPaint(1)}
 function upVid(v){upAbort(v);keys();v.up=upJob({file:v.file,ident:vident(v.tid,v.eid),fn:v.file.name.replace(/[^\w.\-]+/g,'_'),title:W&&W.title||''});return v.up}
 function addMain(tid){const i=document.createElement('input');i.type='file';i.accept='video/*,.mkv';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{keys()}catch(e){return toast(e.message)}
-const m=await probe(f),q=m.h?qOf(m):'HD',j=upJob({file:f,ident:vident(tid),fn:Date.now().toString(36)+'-'+f.name.replace(/[^\w.\-]+/g,'_'),title:(DBAM[tid]&&DBAM[tid].title)||'Video'});toast('Uploading video ('+q+'). Progress shows in the upload panel.');
-try{await j.p}catch(e){return toast('Upload failed: '+(e.message||e))}
+if(!(await vguard([f])))return;const m=await probe(f),q=m.h?qOf(m):'HD',j=upJob({file:f,ident:vident(tid),fn:Date.now().toString(36)+'-'+f.name.replace(/[^\w.\-]+/g,'_'),title:(DBAM[tid]&&DBAM[tid].title)||'Video'});toast('Uploading video ('+q+'). Progress shows in the upload panel.');
+try{await upWait(j)}catch(e){return toast('Upload failed: '+(e.message||e))}
 const r=await sb.from('video_sources').insert({title_id:tid,episode_id:null,provider:'archive',identifier:j.ident,file_name:j.fn,url:`https://archive.org/download/${j.ident}/${j.fn}`,quality:q,size_bytes:f.size,duration_s:m.dur?Math.round(m.dur):null,status:'processing'});
 if(r.error)return toast(r.error.message);toast('Video added. Press Publish when you are ready to go live.');try{await loadFresh();tTitles()}catch(e){}};i.click()}
 function addTrailer(tid){const i=document.createElement('input');i.type='file';i.accept='video/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{keys()}catch(e){return toast(e.message)}
-const m=await probe(f);if(!m.dur)return toast('Could not read that video. Use an MP4 (H.264) file.');if(m.dur>240)return toast('Trailers must be 4 minutes (240 seconds) or less');
+if(!(await vguard([f])))return;const m=await probe(f);if(!m.dur)return toast('Could not read that video. Use an MP4 (H.264) file.');if(m.dur>240)return toast('Trailers must be 4 minutes (240 seconds) or less');
 const q=m.h?qOf(m):'',j=upJob({file:f,ident:vident(tid)+'-trailers',fn:Date.now().toString(36)+'-'+f.name.replace(/[^\w.\-]+/g,'_'),title:'Trailers'});toast('Uploading trailer'+(q?' ('+q+')':'')+'. Progress shows in the upload panel.');
-try{await j.p}catch(e){return toast('Trailer upload failed: '+(e.message||e))}
+try{await upWait(j)}catch(e){return toast('Trailer upload failed: '+(e.message||e))}
 const n=((DBM[tid]&&DBM[tid].trailers)||[]).length,row={title_id:tid,label:f.name.replace(/\.[^.]+$/,''),url:`https://archive.org/download/${j.ident}/${j.fn}`,cloud_public_id:null,duration_s:Math.ceil(m.dur),sort:n},r=await sb.from('trailers').insert(row).select().single();
 if(r.error)return toast(/trailers_duration_s_check/.test(r.error.message)?'Run the updated venusprime_setup.sql first (it allows trailers up to 4 minutes).':r.error.message);
 if(DBM[tid])(DBM[tid].trailers=DBM[tid].trailers||[]).push(r.data);toast('Trailer added'+(q?' · '+q:''));try{loadFresh()}catch(e){}};i.click()}
 function upTr(tr){upAbort(tr);keys();tr.up=upJob({file:tr.file,ident:vident(W.tid)+'-trailers',fn:Date.now().toString(36)+'-'+tr.file.name.replace(/[^\w.\-]+/g,'_'),title:(W.title||'')+' trailers'});return tr.up}
 function upPaint(f){const n=Date.now();if(!f&&n-UQ.lp<200)return;UQ.lp=n;const J=[...UQ.jobs].filter(j=>j.state!='abort'),live=J.filter(j=>j.state!='done');
-J.forEach(j=>{$$(`[data-uj="${j.id}"]`).forEach(e=>{const p=j.total?Math.floor(j.loaded/j.total*100):0;e.firstChild.firstChild.style.width=(j.state=='done'?100:p)+'%';e.lastChild.textContent=j.state=='done'?'Uploaded':j.state=='err'?j.err:j.state=='queued'?'Waiting for a free upload slot':p+'%  ·  '+fmtB(jSpeed(j))+'/s'})});
+J.forEach(j=>{$$(`[data-uj="${j.id}"]`).forEach(e=>{const p=j.total?Math.floor(j.loaded/j.total*100):0;e.firstChild.firstChild.style.width=(j.state=='done'?100:p)+'%';e.lastChild.textContent=j.state=='done'?'Uploaded':j.state=='err'||j.state=='wait'?j.err:j.state=='check'?'Checking whether it already arrived…':j.state=='queued'?'Waiting for a free upload slot':p+'%  ·  '+fmtB(jSpeed(j))+'/s'})});
 let d=$('#upd');if(!J.length){d&&d.classList.remove('on');return}
 if(!d){d=document.createElement('div');d.id='upd';d.innerHTML='<div class="uph"><b id="upt"></b><span id="upn"></span></div><div class="upbar"><i id="upb"></i></div><div class="ups"><span id="upp"></span><span id="ups"></span><span id="upe"></span></div><div id="upl"></div>';document.body.appendChild(d)}
 const tot=J.reduce((a,j)=>a+j.total,0),ld=J.reduce((a,j)=>a+j.loaded,0),sp=J.reduce((a,j)=>a+jSpeed(j),0);UQ.sp=live.length?(UQ.sp?UQ.sp*.7+sp*.3:sp):0;
 const pct=tot?Math.floor(ld/tot*100):0,err=J.find(j=>j.state=='err');d.classList.add('on');d.classList.toggle('dn',!live.length);
 $('#upt').textContent=err?'Upload problem':live.length?'Uploading to Internet Archive':'All uploads finished';$('#upn').textContent=live.length?live.length+' file'+(live.length>1?'s':'')+' left':'';
 $('#upb').style.width=pct+'%';$('#upp').textContent=pct+'%';$('#ups').textContent=live.length?(UQ.sp?fmtB(UQ.sp)+'/s':'measuring'):fmtB(tot);$('#upe').textContent=live.length&&UQ.sp?'About '+fmtT((tot-ld)/UQ.sp)+' left':'';
-$('#upl').innerHTML=J.slice(-4).map(j=>`<div><span>${esc(j.file.name)}</span><em style="font-style:normal">${j.state=='done'?'Done':j.state=='err'?'Failed':j.state=='queued'?'Queued':Math.floor(j.loaded/j.total*100)+'%'}</em></div>`).join('');
+$('#upl').innerHTML=J.slice(-4).map(j=>`<div><span>${esc(j.file.name)}</span><em style="font-style:normal">${j.state=='done'?'Done':j.state=='err'?'Failed':j.state=='check'?'Checking':j.state=='wait'?'Retrying':j.state=='queued'?'Queued':Math.floor(j.loaded/j.total*100)+'%'}${j.state=='err'?`<button data-ur="${j.id}">Retry</button>`:''}</em>${j.state=='err'||j.state=='wait'?`<small class="uperr">${esc(j.err)}</small>`:''}</div>`).join('');
 if(!live.length){clearTimeout(UQ.hide);UQ.hide=setTimeout(()=>{const x=$('#upd');if(x&&![...UQ.jobs].some(j=>j.state!='done'))x.classList.remove('on')},4500)}
-if(W&&W.sub&&live.length)prog('Uploading files · '+pct+'%'+(UQ.sp?' · '+fmtB(UQ.sp)+'/s':''),pct)}
+upWake(live.some(j=>['up','check','wait'].includes(j.state)));if(W&&W.sub&&live.length)prog('Uploading files · '+pct+'%'+(UQ.sp?' · '+fmtB(UQ.sp)+'/s':''),pct)}
 async function upTrailer(tr,label){if(!tr.up||tr.up.state=='abort'||tr.up.state=='err')upTr(tr);prog('Uploading '+label,0);const j=tr.up;await j.p;return{url:`https://archive.org/download/${j.ident}/${j.fn}`,pid:null}}
 async function putVideo(v,t,ep,label){let url,prov,status='ready',ident=null,fn=null,size=null,dur=null;
 if(v.mode=='link'){url=v.url.trim();prov=/archive\.org/.test(url)?'archive':'external';const m=url.match(/archive\.org\/download\/([^/]+)\/(.+)$/);if(m){ident=m[1];fn=decodeURIComponent(m[2])}}
@@ -780,7 +815,7 @@ catch(e){d.sub=0;z.insertAdjacentHTML('beforeend',`<p class="err">${esc(e.messag
 /* tabs */
 async function tTitles(){const z=$('#wz');z.innerHTML='<p class="mu0">Loading</p>';const r=await sb.from('titles').select('id,title,kind,status,release_at,poster_url').eq('created_by',U.id).order('created_at',{ascending:false});
 if(r.error)return z.innerHTML=`<p class="err">${esc(r.error.message)}</p>`;
-z.innerHTML='<h3 class="h3">My titles</h3>'+(r.data.length?r.data.map(t=>`<div class="tl"><img src="${esc(t.poster_url||'')}" alt=""><div class="gr1"><b>${esc(t.title)}</b><div class="mu0" style="margin:0">${t.kind}${t.status=='scheduled'&&t.release_at?', releases '+new Date(t.release_at).toLocaleString():''}</div></div><span class="stt ${t.status}">${t.status}</span>${t.kind!='movie'?`<button class="sbtn" data-sa="aeopen:${t.id}">Add episodes</button>`:''}<button class="sbtn" data-sa="addtr:${t.id}">+ Trailer</button>${t.kind=='movie'&&DBAM[t.id]&&!(DBAM[t.id].video_sources||[]).length?`<button class="sbtn" data-sa="addmain:${t.id}">+ Video</button>`:''}<button class="sbtn" data-sa="aitog:${t.id}">${DBM[t.id]&&DBM[t.id].is_ai?'AI: on':'Mark as AI'}</button><button class="sbtn" data-sa="pub:${t.id}:${t.status}">${t.status=='published'?'Unpublish':'Publish'}</button><button class="sbtn" data-sa="caps:${t.id}">Captions</button><button class="sbtn" data-sa="del:${t.id}">Delete</button></div>`).join(''):'<p class="mu0">No titles yet. Start with New upload.</p>')}
+z.innerHTML='<h3 class="h3">My titles</h3>'+(r.data.length?r.data.map(t=>`<div class="tl"><img src="${esc(t.poster_url||'')}" alt=""><div class="gr1"><b>${esc(t.title)}</b><div class="mu0" style="margin:0">${t.kind}${t.status=='scheduled'&&t.release_at?', releases '+new Date(t.release_at).toLocaleString():''}</div></div><span class="stt ${t.status}">${t.status}</span>${t.kind!='movie'?`<button class="sbtn" data-sa="aeopen:${t.id}">Add episodes</button>`:''}<button class="sbtn" data-sa="addtr:${t.id}">+ Trailer</button>${t.kind=='movie'&&DBAM[t.id]&&!(DBAM[t.id].video_sources||[]).length?`<button class="sbtn" data-sa="addmain:${t.id}">+ Video</button>`:''}<button class="sbtn" data-sa="aitog:${t.id}">${DBM[t.id]&&DBM[t.id].is_ai?'AI: on':'Mark as AI'}</button><button class="sbtn" data-sa="pub:${t.id}:${t.status}">${t.status=='published'?'Unpublish':'Publish'}</button>${DBAM[t.id]&&((DBAM[t.id].video_sources||[]).length||(DBAM[t.id].episodes||[]).some(e=>(e.video_sources||[]).length))?`<button class="sbtn" data-sa="cc:${t.id}">Compatibility</button>`:''}<button class="sbtn" data-sa="caps:${t.id}">Captions</button><button class="sbtn" data-sa="del:${t.id}">Delete</button></div>`).join(''):'<p class="mu0">No titles yet. Start with New upload.</p>')}
 const tSet=()=>{const c=SET();$('#wz').innerHTML=`<h3 class="h3">Storage settings</h3><p class="mu0">Kept only in this browser and never sent to Supabase.</p><div class="fld"><label class="f">Internet Archive access key<input id="s3" value="${esc(c.iaA)}"></label><label class="f">Internet Archive secret<input id="s4" type="password" value="${esc(c.iaS)}"></label></div><div class="bt" style="margin-top:18px"><button class="pb" data-sa="savecfg">Save</button><button class="sbtn" data-sa="testia">Test Internet Archive</button></div><p id="sm" class="err hide"></p><p class="mu0" style="margin-top:16px">Videos and trailers go to Internet Archive. Uploads start in the background as soon as you choose a file, up to three at a time. Posters, backdrops and thumbnails use Supabase Storage.</p>`};
 function drawStudio(){$('#stu').innerHTML=`<div class="sh"><a class="logo"><svg viewBox="0 0 100 100"><use href="#vpm"/></svg><span class="wmk"><b>VENUS</b>PRIME</span><small>Studio</small></a><div class="tb">${[['titles','My titles'],['new','New upload'],['eps','Add episodes']].concat(P&&P.role=='developer'?[['cur','Curate'],['ana','Analytics']]:[],[['set','Settings']]).map(([k,n])=>`<button class="${stTab==k?'on':''}" data-sa="tab:${k}">${n}</button>`).join('')}</div><button class="ib" style="margin-left:auto" data-x>${ic('x')}</button></div><div class="sb2"><div class="wz" id="wz"></div></div>`;stTab=='new'?render():stTab=='eps'?tAE():stTab=='titles'?tTitles():stTab=='cur'?tCur():stTab=='ana'?tAna():tSet()}
 function openStudio(){closeAll();upReset();W=newW();stTab='new';drawStudio();open('#sd');loadTags()}
@@ -802,6 +837,8 @@ else if(k=='submit'){const m=valid();if(m)return toast(m);submitW()}
 else if(k=='again'){W=newW();stTab='titles';drawStudio()}
 else if(k=='aepick')aePick(v);else if(k=='aeback'){W.ae.eps.forEach(e=>upAbort(e.vid));W.ae=null;aeDraw()}else if(k=='aesn'){W.ae.sid=v;aeDraw()}else if(k=='aeadd'){W.ae.eps.push(ep0(W.ae.t.id));aeDraw()}else if(k=='aerm'){upAbort(W.ae.eps[+v].vid);W.ae.eps.splice(+v,1);aeDraw()}else if(k=='aesave')aeSave();
 else if(k=='addtr')addTrailer(v);else if(k=='addmain')addMain(v);
+else if(k=='ord'){const cur=(W.ord||[0,1,2,3,4,5,6])[W.step];W.ord=v=='vid'?[0,1,4,3,2,5,6]:[0,1,2,3,4,5,6];W.step=W.ord.indexOf(v=='vid'?4:2);render();$('.sb2').scrollTop=0}
+else if(k=='frm'){const L=fSrc()[+v];if(L)frOpen(L.f,L.n,'art')}else if(k=='frme'){const[si,ei]=v.split('.'),e=W.seasons[+si].eps[+ei];frOpen(e.vid.file,e.title||'Episode','ep');FR.ep=`seasons.${si}.eps.${ei}.thumb`}else if(k=='cc')ccOpen(v);
 else if(k=='aitog'){const on=!(DBM[v]&&DBM[v].is_ai),vert=on?confirm('Is this title vertical (9:16)?\nOK = vertical, Cancel = landscape'):0;const r=await sb.from('titles').update(on?{is_ai:true,orientation:vert?'vertical':'landscape'}:{is_ai:false}).eq('id',v);if(r.error)return toast(/column|schema/i.test(r.error.message)?'Run the updated venusprime_setup.sql first.':r.error.message);toast(on?'Added to the AI Hub':'Removed from the AI Hub');tTitles();loadFresh()}
 else if(k=='mk')mkOpen(v);else if(k=='aeuk'){W.ae.up.kind=v;aeDraw()}else if(k=='aeann')aeAnn();else if(k=='aeunn')aeUnn(v);
 else if(k=='aeopen'){stTab='eps';W.ae=null;W.aepick=v;drawStudio()}else if(k=='aeagain'){W.ae=null;W.aepick=v;AEL=[];tAE()}else if(k=='pfxreset'){W.px=W.py=50;render()}
@@ -817,7 +854,7 @@ stu.addEventListener('click',e=>{const x=e.target.closest('[data-sa]');if(x)sa(x
 let PF=null;stu.addEventListener('pointerdown',e=>{const el=e.target.closest('#pfx');if(!el||e.target.closest('.rpl'))return;const r=el.getBoundingClientRect(),[iw,ih]=W.pd||[2,3],k=Math.max(r.width/iw,r.height/ih);PF={el,x:e.clientX,y:e.clientY,px:W.px,py:W.py,ox:iw*k-r.width,oy:ih*k-r.height};try{el.setPointerCapture(e.pointerId)}catch(x){}el.classList.add('drag')});
 stu.addEventListener('pointermove',e=>{if(!PF)return;const c=(v,o,d)=>o>1?Math.round(Math.min(100,Math.max(0,v-d/o*100))):50;W.px=c(PF.px,PF.ox,e.clientX-PF.x);W.py=c(PF.py,PF.oy,e.clientY-PF.y);PF.el.style.backgroundPosition=W.px+'% '+W.py+'%'});
 const pfe=()=>{if(PF){PF.el.classList.remove('drag');PF=null}};stu.addEventListener('pointerup',pfe);stu.addEventListener('pointercancel',pfe);
-window.addEventListener('beforeunload',e=>{if([...UQ.jobs].some(j=>j.state=='up'||j.state=='queued')){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if([...UQ.jobs].some(j=>['up','queued','check','wait'].includes(j.state))){e.preventDefault();e.returnValue=''}});
 
 /* ===== add episodes to an existing series / volumes ===== */
 let AEL=[],AEQ='';
@@ -1584,10 +1621,21 @@ async function showPicker(edit){const el=$('#pk');pmx();try{await flushState()}c
  await(LV||(LV=startLive()));await fetchStates();editMode=!!edit;const last=U&&lsg('vp_last_'+U.id);pkSel=Math.max(0,VP.findIndex(p=>p.id==last));bgI=-1;
  el.classList.remove('hide','go');drawPicker();$('#pkk').classList.toggle('on',lsg('vp_auto')=='1');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('on');setTimeout(()=>{if(!el.classList.contains('hide'))$('#auth').classList.add('hide')},750)}))}
-async function pickProfile(i){const p=VP[i];if(!p)return;if(p.pin&&!(await unlock(p)))return;$$('#pkt .pt2').forEach((e,k)=>e.classList.toggle('pick',k==i));$('#pk').classList.add('go');clearInterval(bgT);await sleep(560);await enterProfile(p)}
+async function pickProfile(i){const p=VP[i];if(!p)return;if(p.pin&&!(await unlock(p)))return;$$('#pkt .pt2').forEach((e,k)=>e.classList.toggle('pick',k==i));$('#pk').classList.add('go');clearInterval(bgT);await sleep(300);await peRun(p,()=>enterProfile(p))}
+/* profile entry loader */
+const PEP={n:['Dimming the lights','Rolling the reel','Saving your seat','Warming the popcorn'],k:['Opening the playground','Sprinkling stardust','Waking the cartoons','Fun is loading']};
+async function peRun(p,fn){const k=!!p.is_kids,ph=(k?PEP.k:PEP.n).slice().sort(()=>Math.random()-.5).slice(0,3),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,st=rm?120:430;
+const o=$('#pex');if(o)o.remove();
+document.body.insertAdjacentHTML('beforeend',`<div id="pex" style="--ac:${esc(p.accent||'#f2c46d')}"><div class="pex-c"><div class="pex-a"><svg viewBox="0 0 120 120"><defs><linearGradient id="pxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${esc(p.accent||'#f2c46d')}"/><stop offset="1" stop-color="#5b7cfa"/></linearGradient></defs><circle class="pex-t" cx="60" cy="60" r="55"/><circle class="pex-r" cx="60" cy="60" r="55" pathLength="100"/></svg><img src="${avSrc(p)}" alt=""><i></i></div><h2 id="pxh"></h2><p id="pxs">${esc(p.name)}</p><div class="pex-b"><b></b></div></div></div>`);
+const el=$('#pex');void el.offsetWidth;el.classList.add('on');
+const set=t=>{const h=$('#pxh');if(!h)return;h.classList.remove('in');void h.offsetWidth;h.textContent=t;h.classList.add('in')};
+let done=0,err=null;const run=Promise.resolve().then(fn).then(()=>{done=1},e=>{done=1;err=e});
+for(const t of ph){set(t+'…');await sleep(st)}if(!done)set('Almost there…');await run;
+if(!err){set('Your seat is ready');await sleep(rm?100:520)}el.classList.remove('on');await sleep(rm?50:420);el.remove();if(err)throw err}
+
 async function enterProfile(p){AP=p;lss('vp_last_'+U.id,p.id);LP=lpLoad();track();await(LV||(LV=startLive()));await loadState();applyDB();renderLive();setUser();
  const el=$('#pk');clearInterval(bgT);$('#auth').classList.add('hide');$('#app').classList.remove('hide');scrollTo(0,0);hero(0);el.classList.remove('on');setTimeout(()=>{el.classList.add('hide');el.classList.remove('go')},800)}
-async function switchTo(id){const p=VP.find(x=>x.id==id);if(!p||(AP&&p.id==AP.id))return;if(p.pin&&!(await unlock(p)))return;try{await flushState()}catch(e){}closeAll();await enterProfile(p);toast('Now watching as '+p.name)}
+async function switchTo(id){const p=VP.find(x=>x.id==id);if(!p||(AP&&p.id==AP.id))return;if(p.pin&&!(await unlock(p)))return;try{await flushState()}catch(e){}closeAll();await peRun(p,()=>enterProfile(p));toast('Now watching as '+p.name)}
 $('#pkt').addEventListener('click',e=>{const b=e.target.closest('.pt2');if(!b)return;if(b.classList.contains('add'))return addChoice();const i=+b.dataset.vi;editMode?editor(i):pickProfile(i)});
 $('#pkt').addEventListener('mouseover',e=>{const b=e.target.closest('.pt2');if(b)selP([...b.parentNode.children].indexOf(b))});
 $('#pke').onclick=()=>{editMode=!editMode;drawPicker(1)};
@@ -1709,4 +1757,223 @@ $('#susb').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#su').classList.contains('hide')&&MO.classList.contains('hide'))suClose()});
 Object.assign(window,{gate,afterAuth,openSignup,vpst,loadState,applyDB,restricted,okT,recoRow,fillHL,emptyLive,avBtn,avSrc,LK,lpLoad,pmenu,v9SignOut,AGE,capOf});
 })();
-</script></body></html>
+/* ===== v19: upload safety net, HEVC converter kit, compatible copies, frame thumbnails ===== */
+const u32=(u,o)=>((u[o]<<24)|(u[o+1]<<16)|(u[o+2]<<8)|u[o+3])>>>0,lat=u=>new TextDecoder('latin1').decode(u);
+const VN={h264:'H.264',hevc:'HEVC (H.265)',av1:'AV1',vp9:'VP9',vp8:'VP8',prores:'ProRes',mp4v:'MPEG-4 Part 2'},AN={aac:'AAC',ac3:'AC-3',eac3:'E-AC-3',dts:'DTS',truehd:'TrueHD',opus:'Opus',vorbis:'Vorbis',flac:'FLAC',mp3:'MP3',pcm:'PCM',alac:'ALAC'};
+const VF4={avc1:'h264',avc3:'h264',hvc1:'hevc',hev1:'hevc',dvh1:'hevc',dvhe:'hevc',av01:'av1',vp09:'vp9',mp4v:'mp4v',apch:'prores',apcn:'prores',apco:'prores',ap4h:'prores'},AF4={mp4a:'aac','ac-3':'ac3','ec-3':'eac3',dtsc:'dts',dtsh:'dts',dtse:'dts',dtsl:'dts',Opus:'opus',fLaC:'flac',alac:'alac','.mp3':'mp3',sowt:'pcm',twos:'pcm',lpcm:'pcm',ipcm:'pcm',mlpa:'truehd'};
+async function scanVid(f){const r={name:f.name,size:f.size,box:'',v:'',vp:0,a:[],w:0,h:0,dur:0,fast:null,ext:(f.name.split('.').pop()||'').toLowerCase()};
+try{const head=new Uint8Array(await f.slice(0,Math.min(f.size,4194304)).arrayBuffer());
+if(head[0]==0x1A&&head[1]==0x45&&head[2]==0xDF&&head[3]==0xA3){const t=lat(head);r.box=/webm/.test(t.slice(0,64))?'webm':'mkv';
+r.v=t.includes('V_MPEGH/ISO/HEVC')?'hevc':t.includes('V_MPEG4/ISO/AVC')?'h264':t.includes('V_AV1')?'av1':t.includes('V_VP9')?'vp9':t.includes('V_VP8')?'vp8':'';
+[['A_AAC','aac'],['A_AC3','ac3'],['A_EAC3','eac3'],['A_DTS','dts'],['A_TRUEHD','truehd'],['A_OPUS','opus'],['A_VORBIS','vorbis'],['A_FLAC','flac'],['A_MPEG/L3','mp3']].forEach(([k,n])=>{if(t.includes(k))r.a.push(n)})}
+else{r.box=lat(head.subarray(8,12))=='qt  '?'mov':'mp4';let o=0,md=-1,mv=null;
+for(let i=0;i<80&&o<f.size;i++){const d=new DataView(await f.slice(o,o+16).arrayBuffer());let sz=d.getUint32(0);const t=String.fromCharCode(d.getUint8(4),d.getUint8(5),d.getUint8(6),d.getUint8(7));if(sz==1)sz=d.getUint32(8)*4294967296+d.getUint32(12);if(!sz)sz=f.size-o;
+if(t=='mdat'&&md<0)md=o;if(t=='moov'){mv=[o,sz];r.fast=md<0;break}if(sz<8)break;o+=sz}
+if(mv){const m=new Uint8Array(await f.slice(mv[0],mv[0]+Math.min(mv[1],41943040)).arrayBuffer()),ts=lat(m);let k=-1;
+while((k=ts.indexOf('stsd',k+1))>=0){const fm=ts.substr(k+16,4);if(VF4[fm]&&!r.v){r.v=VF4[fm];const a=ts.indexOf(r.v=='h264'?'avcC':'hvcC',k);if(a>0&&a-k<600)r.vp=r.v=='h264'?m[a+5]:(m[a+5]&31)}else if(AF4[fm]&&!r.a.includes(AF4[fm]))r.a.push(AF4[fm])}
+k=-1;while((k=ts.indexOf('tkhd',k+1))>=0){const v=m[k+4],w=(u32(m,k+(v==1?92:80))>>>16),h=(u32(m,k+(v==1?96:84))>>>16);if(w*h>r.w*r.h){r.w=w;r.h=h}}
+k=ts.indexOf('mvhd');if(k>0){const v=m[k+4],sc=u32(m,k+(v==1?24:16));r.dur=sc?(v==1?u32(m,k+28)*4294967296+u32(m,k+32):u32(m,k+20))/sc:0}}}}catch(e){}
+return r}
+function vIssues(r){const L=[],bad=(t,d)=>L.push({l:'bad',t,d}),wr=(t,d)=>L.push({l:'warn',t,d}),me=document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"');
+if(r.v=='hevc')bad(VN.hevc+' video'+(r.vp==2?' (10-bit)':''),'Many browsers and PCs cannot show this. Viewers would hear sound with a black screen.'+(me?'':' Your own browser cannot show it either.'));
+else if(r.v=='prores'||r.v=='mp4v')bad(VN[r.v]+' video','Browsers cannot play this format.');
+else if(r.v=='av1')wr('AV1 video','Only newer devices can play it.');
+else if(r.v=='h264'&&r.vp>=110)wr('10-bit or 4:2:2 H.264','Some devices cannot play this profile.');
+const ba=r.a.filter(x=>['ac3','eac3','dts','truehd'].includes(x)),ok=r.a.some(x=>['aac','opus','mp3','vorbis'].includes(x));
+if(ba.length&&!ok)bad(ba.map(x=>AN[x]).join(' / ')+' sound','Chrome and Firefox often play this silent. The sound needs to be AAC.');else if(ba.length)wr(ba.map(x=>AN[x]).join(' / ')+' sound track also present','The first sound track is the one most players use. Make sure it is AAC.');
+if(r.box=='mkv'||['avi','wmv','flv','ts','mpg','mpeg'].includes(r.ext))wr((r.box=='mkv'?'MKV':r.ext.toUpperCase())+' container','Not every browser plays it. MP4 is the safest.');
+if(r.fast===false)wr('Not set up for streaming','The player may wait a long time before it starts. Conversion fixes this.');
+if(r.dur&&r.size){const mb=r.size*8/r.dur/1e6;if(mb>14)wr('Very high bitrate ('+mb.toFixed(0)+' Mbps)','It uploads slowly and viewers on slower internet will buffer. 4 to 6 Mbps looks great at 1080p.')}
+return L}
+const okLine=r=>[VN[r.v],r.a[0]&&AN[r.a[0]],r.w?r.w+'×'+r.h:''].filter(Boolean).join(' · ');
+function vguard(fs,o){return new Promise(async res=>{const rs=[];for(const f of fs.slice(0,60)){const r=await scanVid(f);r.is=vIssues(r);rs.push(r)}
+const bad=rs.filter(r=>r.is.some(x=>x.l=='bad'));
+if(!bad.length&&!(o&&o.force)){const w=rs.find(r=>r.is.length);if(w)toast('Heads up: '+w.is[0].t+'. '+w.is[0].d);else if(rs.length==1&&rs[0].v)toast('Safety check passed: '+okLine(rs[0]));return res(true)}
+sfShow(o&&o.force?rs:bad,res,rs.length)})}
+let SG9=null;const mkTm=s=>s?(s>=3600?Math.floor(s/3600)+'h ':'')+Math.floor(s%3600/60)+'m':'';
+function sfShow(list,done,total){const el=$('#sf9')||(document.body.insertAdjacentHTML('beforeend','<div id="sf9"><div class="sf9-c" id="sf9c"></div></div>'),$('#sf9'));SG9={list,done};
+const win=/win/i.test(navigator.platform||navigator.userAgent),sp=UQ&&UQ.sp?UQ.sp:0;
+$('#sf9c').innerHTML=`<div class="sf9-h"><small>Safety check</small><h2>${list.some(r=>r.is.some(x=>x.l=='bad'))?'This video may not play for your viewers':'Video check'}</h2></div>
+${list.slice(0,5).map(r=>`<div class="sf9-f"><b>${esc(r.name)}</b><small>${fmtB(r.size)}${r.w?' · '+r.w+'×'+r.h:''}${r.dur?' · '+mkTm(r.dur):''}${r.v?' · '+VN[r.v]:''}${r.a.length?' · '+r.a.map(x=>AN[x]).join('+'):''}</small>${r.is.length?r.is.map(x=>`<div class="sf9-i ${x.l}"><i></i><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join(''):'<div class="sf9-i ok"><i></i><div><b>No problems found</b></div></div>'}</div>`).join('')}${list.length>5?`<small class="mu0">and ${list.length-5} more files with similar problems.</small>`:''}
+<div class="sf9-k"><h3>Fix it for free, before you upload</h3><p class="mu0">Uploading takes hours, so convert first. The converter makes a normal MP4 (H.264 video, AAC sound) and uses your graphics card when it can, so it is fast. It also shrinks huge files, which makes the upload shorter.</p>
+<div class="sf9-g"><label>Quality<select id="sfq"><option value="26">Small file</option><option value="23" selected>Balanced</option><option value="20">High quality</option></select></label><label>Biggest picture<select id="sfh"><option value="0">Keep original size</option><option value="1080" selected>1080p</option><option value="720">720p (smallest upload)</option></select></label><label>Sound track number<select id="sfa"><option value="0">1 (usually the main language)</option><option value="1">2</option><option value="2">3</option></select></label></div>
+<div class="bt"><button class="pb" data-sf="win">Download for Windows</button><button class="sbtn" data-sf="mac">Mac or Linux</button><button class="sbtn" data-sf="cmd">Copy the command</button></div>
+<ol class="sf9-s"><li>Download the converter and keep it anywhere.</li><li>Drag your video onto it${win?' (Windows may ask to install ffmpeg once; allow it)':''}.</li><li>Upload the new <b>_vprime.mp4</b> file it creates.</li></ol>
+<details><summary>Prefer a program with buttons? HandBrake is free</summary><p class="mu0">Open HandBrake, drop your video in, pick the preset "Fast 1080p30", set Format to MP4, tick Web Optimized, and press Start. Then upload the result.</p></details></div>
+<div class="sf9-b"><button class="sbtn" data-sf="no">Choose another file</button><button class="sbtn" data-sf="go">Upload anyway</button></div>`;el.classList.add('on')}
+function convScript(os,q,h,a){const vf=h?`-vf "scale=-2:'min(${h},ih)'"`:'',core=`-map 0:v:0 -map 0:a:${a}? ${vf} -pix_fmt yuv420p -c:a aac -b:a 160k -ac 2 -sn -dn -movflags +faststart`;
+if(os=='win')return`@echo off
+title VenusPrime Video Converter
+echo.
+echo  VenusPrime converter: makes a web-friendly MP4 (H.264 video, AAC sound)
+echo.
+where ffmpeg >nul 2>nul
+if errorlevel 1 goto noff
+if "%~1"=="" goto usage
+:next
+if "%~1"=="" goto fin
+set "IN=%~1"
+set "OUT=%~dpn1_vprime.mp4"
+echo Converting: %~nx1
+call :enc h264_nvenc "-preset p5 -rc vbr -cq ${q} -b:v 0"
+if not exist "%OUT%" call :enc h264_qsv "-global_quality ${q} -preset veryfast"
+if not exist "%OUT%" call :enc h264_amf "-quality balanced -rc cqp -qp_i ${q} -qp_p ${q}"
+if not exist "%OUT%" call :enc libx264 "-preset veryfast -crf ${q}"
+if exist "%OUT%" echo Finished: %OUT%
+if not exist "%OUT%" echo Could not convert %~nx1
+shift
+goto next
+:enc
+echo   trying %1 ...
+ffmpeg -hide_banner -loglevel error -stats -y -i "%IN%" ${core} -c:v %1 %~2 "%OUT%"
+if errorlevel 1 if exist "%OUT%" del "%OUT%"
+exit /b
+:noff
+echo ffmpeg is not installed yet. Installing it with Windows Package Manager...
+winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
+echo.
+echo Done. Close this window, then drag your video onto this file again.
+pause
+exit /b
+:usage
+echo Drag one or more video files onto this file to convert them.
+pause
+exit /b
+:fin
+echo.
+echo All done. Upload the new _vprime.mp4 files to VenusPrime.
+pause
+`.replace(/\n/g,'\r\n');
+return`#!/bin/sh
+# VenusPrime converter: makes a web-friendly MP4 (H.264 video, AAC sound)
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  if command -v brew >/dev/null 2>&1; then brew install ffmpeg; else echo "Please install ffmpeg first (Ubuntu: sudo apt install ffmpeg), then run this again."; exit 1; fi
+fi
+[ $# -eq 0 ] && { echo "Usage: sh vprime-convert.sh movie.mkv [more files]"; exit 1; }
+enc(){ ffmpeg -hide_banner -loglevel error -stats -y -i "$IN" ${core} -c:v $1 $2 "$OUT" || rm -f "$OUT"; }
+for IN in "$@"; do
+  OUT="\${IN%.*}_vprime.mp4"
+  echo "Converting: $IN"
+  enc h264_videotoolbox "-b:v 6M"
+  [ -f "$OUT" ] || enc h264_nvenc "-preset p5 -rc vbr -cq ${q} -b:v 0"
+  [ -f "$OUT" ] || enc libx264 "-preset veryfast -crf ${q}"
+  [ -f "$OUT" ] && echo "Finished: $OUT" || echo "Could not convert $IN"
+done
+echo "All done. Upload the new _vprime.mp4 files to VenusPrime."
+`}
+function sfDl(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(!b||!SG9)return;const k=b.dataset.sf,q=$('#sfq')?+$('#sfq').value:23,h=$('#sfh')?+$('#sfh').value:0,a=$('#sfa')?+$('#sfa').value:0;
+if(k=='win'){sfDl('VenusPrime-Converter.bat',convScript('win',q,h,a));toast('Converter downloaded. Drag your video onto it.')}
+else if(k=='mac'){sfDl('vprime-convert.sh',convScript('sh',q,h,a));toast('Downloaded. In Terminal run: sh vprime-convert.sh yourvideo.mkv')}
+else if(k=='cmd'){const c=`ffmpeg -i "input.mkv" -map 0:v:0 -map 0:a:${a}? ${h?`-vf "scale=-2:'min(${h},ih)'" `:''}-c:v libx264 -preset veryfast -crf ${q} -pix_fmt yuv420p -c:a aac -b:a 160k -ac 2 -sn -movflags +faststart "output.mp4"`;try{navigator.clipboard.writeText(c);toast('Command copied')}catch(x){prompt('Copy this command',c)}}
+else if(k=='go'||k=='no'){const d=SG9.done;SG9=null;$('#sf9').classList.remove('on');d(k=='go')}});
+/* playback safety net: sound but no picture */
+V.addEventListener('playing',()=>{const c=CUR;if(!c||c.bk||c.trailer&&0)return;c.bk=1;setTimeout(()=>{if(CUR!==c||V.paused||PLR.classList.contains('hide'))return;if(V.videoWidth===0&&V.readyState>=2){c.bad[c.qi]=1;const t=V.currentTime||c.at||0,o=c.S.findIndex((x,i)=>!c.bad[i]);
+if(o>=0){c.qi=o;c.alt=0;c.bk=0;toast('This device cannot show that video format. Trying '+c.S[o].quality);return load(t)}
+ovt('The picture cannot be shown on this device because the video format (often HEVC) is not supported. The sound may still play. Try Chrome or Edge on a newer computer, or a phone.')}},1600)});
+/* compatible copies of already uploaded files */
+async function ccOpen(tid){const t=DBAM[tid]||DBM[tid];if(!t)return;const rows=[...(t.video_sources||[]).map(s=>({s,n:'Movie'})),...(t.episodes||[]).flatMap(e=>(e.video_sources||[]).map(s=>({s,n:'E'+e.number+': '+e.title})))].filter(x=>x.s.provider=='archive'||/archive\.org/.test(x.s.url||''));
+const el=$('#sf9')||(document.body.insertAdjacentHTML('beforeend','<div id="sf9"><div class="sf9-c" id="sf9c"></div></div>'),$('#sf9'));SG9={done:()=>{}};el.classList.add('on');
+const draw=h=>{$('#sf9c').innerHTML=`<div class="sf9-h"><small>Compatibility</small><h2>${esc(t.title)}</h2></div>${h}<div class="sf9-b"><button class="sbtn" data-sf="no">Close</button></div>`};
+if(!rows.length)return draw('<p class="mu0">No Internet Archive files are attached to this title yet.</p>');
+draw('<p class="mu0">Looking for ready-made H.264 copies on Internet Archive…</p>');
+const seen={},out=[];
+for(const x of rows){const m=/archive\.org\/download\/([^/]+)\/(.+)$/.exec(x.s.url||'');if(!m)continue;const id=m[1],fn=decodeURIComponent(m[2]);
+if(!(id in seen)){try{const r=await fetch('https://archive.org/metadata/'+id);seen[id]=r.ok?await r.json():null}catch(e){seen[id]=null}}
+const j=seen[id];if(!j||!j.files){out.push({x,id,err:1});continue}
+const have=new Set(rows.map(y=>y.s.url)),c=j.files.filter(f=>f.source=='derivative'&&/^(h\.264|mpeg4)/i.test(f.format||'')&&f.name!=fn&&!have.has(`https://archive.org/download/${id}/${f.name}`)).sort((a,b)=>(/^h\.264/i.test(b.format)?1:0)-(/^h\.264/i.test(a.format)?1:0)||(+b.size||0)-(+a.size||0))[0];
+out.push({x,id,fn,c,done:rows.some(y=>j.files.some(f=>f.source=='derivative'&&y.s.url==`https://archive.org/download/${id}/${f.name}`))})}
+SG9.cc=out;draw(out.map((o,i)=>`<div class="sf9-f"><b>${esc(o.x.n)}</b><small>${esc(o.fn||o.x.s.file_name||'')}${o.x.s.quality?' · '+esc(o.x.s.quality):''}</small>${o.err?`<div class="sf9-i warn"><i></i><div><b>Could not read this item from the browser</b><span><a href="https://archive.org/details/${esc(o.id)}" target="_blank" rel="noopener">Open it on archive.org</a> and look for an H.264 or MPEG4 file.</span></div></div>`:o.c?`<div class="sf9-i ok"><i></i><div><b>Compatible copy found: ${esc(o.c.name)}</b><span>${o.c.size?fmtB(+o.c.size)+' · ':''}${o.c.height?o.c.width+'×'+o.c.height+' · ':''}plays on all devices</span></div><button class="sbtn" data-cc="${i}">Add as a source</button></div>`:o.done?'<div class="sf9-i ok"><i></i><div><b>A compatible copy is already added</b></div></div>':`<div class="sf9-i warn"><i></i><div><b>No ready-made copy yet</b><span>Internet Archive makes one a few hours after upload, sometimes longer for big files. Check again later, or convert and upload a new file.</span></div></div>`}</div>`).join('')||'<p class="mu0">Nothing to check.</p>')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-cc]');if(!b||!SG9||!SG9.cc)return;const o=SG9.cc[+b.dataset.cc],c=o.c;b.disabled=true;
+const q=c.height?qOf({h:+c.height,w:+c.width}):(o.x.s.quality||'HD'),r=await sb.from('video_sources').insert({title_id:o.x.s.title_id,episode_id:o.x.s.episode_id||null,provider:'archive',identifier:o.id,file_name:c.name,url:`https://archive.org/download/${o.id}/${c.name}`,quality:q,size_bytes:+c.size||null,status:'processing'});
+if(r.error){b.disabled=false;return toast(r.error.message)}toast('Added. Devices that cannot play the original will now use this copy.');$('#sf9').classList.remove('on');SG9=null;try{await loadFresh();tTitles()}catch(x){}});
+/* frame thumbnails */
+const DEFO=[0,1,2,3,4,5,6],ordB=()=>{const o=(W.ord||DEFO)[2]==2;return`<div class="ordb"><span>Step order</span><button class="${o?'on':''}" data-sa="ord:art">Artwork first</button><button class="${o?'':'on'}" data-sa="ord:vid">Content first</button></div>`};
+const fSrc=()=>[...vlist().filter(v=>v.file).slice(0,8).map(v=>({n:v.file.name,f:v.file})),...W.trailers.filter(t=>t.file).map(t=>({n:'Trailer: '+t.label,f:t.file}))];
+const frameBox=()=>{const L=fSrc();return`<div class="frb"><h4>Use a frame from your video</h4>${L.length?`<p class="mu0">Pick any moment. The picture keeps the video's own resolution, and we suggest the best-looking frames for you.</p><div class="bt">${L.map((x,i)=>`<button class="sbtn" data-sa="frm:${i}">${ic('play')} ${esc(x.n.length>34?x.n.slice(0,32)+'…':x.n)}</button>`).join('')}</div>`:`<p class="mu0">Add your video first, then pick a frame from it. <button class="sbtn" data-sa="ord:vid">Do content first</button></p>`}${W.fi?`<small class="mu0" style="display:block;margin-top:8px">Last frame used: ${W.fi.w}×${W.fi.h} (${W.fi.l}) at ${tf(W.fi.t)}</small>`:''}</div>`};
+const fLab=w=>w>=3000?'4K, razor sharp':w>=1800?'Full HD, sharp on any screen':w>=1200?'HD, looks good':'Low resolution, may look soft on big screens';
+async function setArt(p,f){const o=p=='poster'?'back':'poster',kp=p=='poster'?'pAuto':'bAuto',ko=p=='poster'?'bAuto':'pAuto';W[p]=f;W[kp]=0;if(!W[o]||W[ko]){W[o]=f;W[ko]=1}if(p=='poster'||W.pAuto){W.px=W.py=50}W.pd=await imgDim(W.poster)}
+let FR=null;
+function frOpen(f,name,mode){const el=$('#fr9')||(document.body.insertAdjacentHTML('beforeend','<div id="fr9"><div class="sf9-c" id="fr9c"></div></div>'),$('#fr9'));
+FR={f,mode,t:0,pick:[]};const url=URL.createObjectURL(f);FR.url=url;
+$('#fr9c').innerHTML=`<div class="sf9-h"><small>Frame from video</small><h2>${esc(name)}</h2></div><div class="fr9-v"><video id="fr9v" muted playsinline preload="auto" src="${url}"></video><div class="fr9-ld" id="fr9m">Loading the video…</div></div><input type="range" id="fr9r" min="0" max="1" step="0.1" value="0" disabled><div class="fr9-r"><span id="fr9t">0:00</span><span id="fr9i"></span></div><div class="fr9-s" id="fr9s"></div>
+<div class="sf9-b"><button class="sbtn" data-fr="x">Cancel</button>${mode=='art'?'<button class="sbtn" data-fr="back">Use as landscape</button><button class="sbtn" data-fr="poster">Use as poster</button><button class="pb" data-fr="both">Use for both</button>':'<button class="pb" data-fr="thumb">Use as thumbnail</button>'}</div>`;el.classList.add('on');
+const v=$('#fr9v'),rg=$('#fr9r');const fail=()=>{$('#fr9m').innerHTML='This browser cannot read the picture of this video, which usually means it is HEVC. Convert it to H.264 first, then pick a frame.<br><button class="sbtn" data-fr="fix" style="margin-top:10px">Open the converter</button>';$('#fr9m').classList.add('err')};
+v.onerror=fail;v.onloadedmetadata=()=>{if(!v.videoWidth)return fail();$('#fr9m').remove();rg.max=v.duration;rg.disabled=false;const t0=Math.min(v.duration*.12,60);v.currentTime=t0;rg.value=t0;frInfo();frAuto(url,v.duration)};
+v.onseeked=()=>{$('#fr9t').textContent=tf(v.currentTime);frInfo()};rg.oninput=()=>{v.currentTime=+rg.value};setTimeout(()=>{if(FR&&!v.videoWidth&&v.readyState<1&&$('#fr9m'))fail()},9000)}
+const frInfo=()=>{const v=$('#fr9v'),i=$('#fr9i');if(v&&i&&v.videoWidth)i.textContent=v.videoWidth+'×'+v.videoHeight+' · '+fLab(v.videoWidth)};
+async function frAuto(url,dur){const v=document.createElement('video');v.muted=true;v.preload='auto';v.src=url;await new Promise(r=>{v.onloadeddata=r;v.onerror=r});if(!v.videoWidth)return;const c=document.createElement('canvas'),W2=128,H2=Math.max(2,Math.round(128*v.videoHeight/v.videoWidth));c.width=W2;c.height=H2;const x=c.getContext('2d',{willReadFrequently:true}),res=[],n=12;
+$('#fr9s').innerHTML='<small class="mu0">Finding the best frames…</small>';
+for(let i=0;i<n&&FR&&FR.url==url;i++){const t=dur*(.08+.84*i/(n-1));v.currentTime=t;await new Promise(r=>{v.onseeked=r;setTimeout(r,2500)});x.drawImage(v,0,0,W2,H2);const d=x.getImageData(0,0,W2,H2).data;let s=0,s2=0,e=0,p=0;for(let k=0;k<d.length;k+=4){const l=.3*d[k]+.59*d[k+1]+.11*d[k+2];s+=l;s2+=l*l;if(k>4)e+=Math.abs(l-p);p=l}const N=d.length/4,m=s/N,sd=Math.sqrt(Math.max(0,s2/N-m*m)),sh=e/N,pen=(m<35||m>220)?.15:1;res.push({t,sc:(sd*.6+sh*1.4)*pen,u:c.toDataURL('image/jpeg',.6)})}
+if(!FR||FR.url!=url)return;const top=res.slice().sort((a,b)=>b.sc-a.sc).slice(0,6).sort((a,b)=>a.t-b.t);$('#fr9s').innerHTML=top.map((r,i)=>`<button data-fr="seek:${r.t}" title="${tf(r.t)}"><img src="${r.u}" alt=""><span>${tf(r.t)}</span></button>`).join('');
+const best=res.slice().sort((a,b)=>b.sc-a.sc)[0];if(best&&!FR.touched){const vv=$('#fr9v');if(vv){vv.currentTime=best.t;$('#fr9r').value=best.t}}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fr]');if(!b||!FR)return;const k=b.dataset.fr;
+if(k.startsWith('seek:')){FR.touched=1;const v=$('#fr9v');v.currentTime=+k.slice(5);$('#fr9r').value=+k.slice(5);return}
+if(k=='x'){URL.revokeObjectURL(FR.url);FR=null;return $('#fr9').classList.remove('on')}
+if(k=='fix'){const f=FR.f;URL.revokeObjectURL(FR.url);FR=null;$('#fr9').classList.remove('on');return vguard([f],{force:1})}
+const v=$('#fr9v');if(!v||!v.videoWidth)return;const sc=Math.min(1,2560/v.videoWidth),cw=Math.round(v.videoWidth*sc),ch=Math.round(v.videoHeight*sc),c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(v,0,0,cw,ch);
+const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(!bl)return toast('Could not capture that frame');const t=v.currentTime,f=new File([bl],'frame-'+Math.round(t)+'s.jpg',{type:'image/jpeg'});W.fi={w:v.videoWidth,h:v.videoHeight,l:fLab(v.videoWidth),t};const mode=FR.mode,ep=FR.ep;URL.revokeObjectURL(FR.url);FR=null;$('#fr9').classList.remove('on');
+if(k=='thumb')sp(W,ep,f);else if(k=='both'){W.poster=W.back=f;W.pAuto=0;W.bAuto=1;W.px=W.py=50;W.pd=await imgDim(f)}else await setArt(k,f);toast('Frame added ('+W.fi.w+'×'+W.fi.h+')');rr()});
+
+/* ===== v20: upload resilience ===== */
+const upNice=(st,txt)=>navigator.onLine===false?'You went offline. Reconnect, then press Retry.':st==503?'Internet Archive is busy right now (SlowDown). Press Retry in a few minutes.':st>=400&&st<500?'Internet Archive refused the upload ('+st+'). If this keeps happening, check your keys in Settings. '+String(txt||'').slice(0,90):'The connection dropped before the upload finished. Your keys are fine. Press Retry.';
+async function upVerify(j){for(let i=0;i<4;i++){if(j.stopped)return false;try{const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(j.ident),{cache:'no-store'});if(r.ok){const m=await r.json(),f=(m.files||[]).find(x=>x.name==j.fn);if(f&&+f.size==j.total)return true}}catch(e){return false}
+if(i<3)await new Promise(r=>setTimeout(r,6000))}return false}
+function upRetry(j){if(!j||j.state!='err')return;j.p=new Promise((a,b)=>{j.ok=a;j.no=b});j.p.catch(()=>{});j.tries=0;j.stopped=0;j.err='';j.loaded=0;j.sm=[];j.state='queued';if(!UQ.jobs.has(j))UQ.jobs.add(j);UQ.q.push(j);if(j.onretry){j.onretry();j.onretry=null}upPump()}
+async function upWait(j){for(;;){try{return await j.p}catch(e){if(j.state!='err')throw e;toast(j.err);await new Promise(r=>j.onretry=r)}}}
+function upWake(on){try{if(on&&!UQ.wl&&!UQ.wlp&&navigator.wakeLock){UQ.wlp=1;navigator.wakeLock.request('screen').then(l=>{UQ.wl=l;UQ.wlp=0;l.addEventListener('release',()=>{UQ.wl=null})},()=>{UQ.wlp=0})}else if(!on&&UQ.wl){UQ.wl.release();UQ.wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&[...UQ.jobs].some(j=>j.state=='up'))upWake(1)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ur]');if(!b)return;const j=[...UQ.jobs].find(x=>x.id==+b.dataset.ur);if(j)upRetry(j)});
+window.addEventListener('offline',()=>{if([...UQ.jobs].some(j=>j.state=='up'))toast('You are offline. Uploads will retry when your internet is back.')});
+
+</script><script id="vpa">/* VenusPrime Analytics tracker v1: anonymous, no IP/name/email. Also wires real Likes (title_likes). */
+(()=>{try{
+const LS=localStorage,SS=sessionStorage,now=()=>Date.now();
+const rid=()=>crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+now().toString(36)+Math.random().toString(36).slice(2);
+let vid=LS.getItem('vpa_v'),ret=!!vid;if(!vid){vid=rid();LS.setItem('vpa_v',vid)}
+const gsid=()=>{let s=SS.getItem('vpa_s'),t=+SS.getItem('vpa_t')||0,f=false;if(!s||now()-t>18e5){s=rid();SS.setItem('vpa_s',s);SS.removeItem('vpa_f');f=true}SS.setItem('vpa_t',now());return[s,f]};
+const P=new URLSearchParams(location.search),dev=/iPad|Tablet/i.test(navigator.userAgent)?'tablet':/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop';
+const src=(P.get('src')||P.get('utm_source')||P.get('ref')||'').toLowerCase().slice(0,60);
+let rh='';try{rh=new URL(document.referrer).hostname.replace(/^www\./,'');if(rh==location.hostname)rh=''}catch(e){}
+const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}})(),lang=(navigator.language||'').slice(0,16);
+const S=()=>typeof sb!=='undefined'&&sb?sb:null,authed=()=>typeof U!=='undefined'&&!!U;
+let Q=[],OFF=0,SC=0,lastSc=0,act=now();
+const once=k=>{const x='vpa_o_'+k;if(SS.getItem(x+SS.getItem('vpa_s')))return false;SS.setItem(x+SS.getItem('vpa_s'),1);return true};
+function ev(kind,val,x){if(OFF)return;const[s]=gsid();Q.push(Object.assign({vid,sid:s,kind,val:val|0,authed:authed(),tz,lang,dev},x||{}));if(Q.length>=12)flush()}
+function flush(){const c=S();if(!c||!Q.length||OFF)return;const rows=Q.splice(0);c.from('site_events').insert(rows).then(r=>{if(r&&r.error&&/relation|does not exist|schema cache|permission/i.test(r.error.message))OFF=1},()=>{})}
+function beacon(){const c=S();if(!c||!Q.length||OFF)return;try{fetch(c.supabaseUrl+'/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:c.supabaseKey,Authorization:'Bearer '+c.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Q.splice(0))})}catch(e){}}
+// visit once per session
+const[,fresh]=gsid();if(fresh)ev('visit',0,{ret,src:src||null,ref:rh||null});
+// auth screen shown
+const au=document.getElementById('auth');
+if(au){const chk=()=>{if(!au.classList.contains('hide')&&once('auth'))ev('auth_view')};chk();new MutationObserver(chk).observe(au,{attributes:true,attributeFilter:['class']})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-m="up"]')&&once('start'))ev('signup_start')},true);
+// real activity: time on platform
+['pointerdown','keydown','touchstart','mousemove'].forEach(t=>addEventListener(t,()=>{act=now()},{passive:true,capture:true}));
+addEventListener('scroll',()=>{act=now();if(now()-lastSc>1500)SC++;lastSc=now()},{passive:true,capture:true});
+const playing=()=>[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended);
+setInterval(()=>{if(document.visibilityState!='visible'&&!playing())return;if(now()-act>6e4&&!playing())return;ev('ping',15);if(SC){ev('scroll',SC);SC=0}flush()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')beacon()});addEventListener('pagehide',beacon);
+// wait for the Supabase client, then hook sign up / sign in and likes
+let LK=new Set(),hooked=0;
+const hook=()=>{const c=S();if(!c||hooked)return;hooked=1;
+ const su=c.auth.signUp.bind(c.auth),si=c.auth.signInWithPassword.bind(c.auth);
+ c.auth.signUp=async a=>{const r=await su(a);if(r&&!r.error)ev('signup_done');return r};
+ c.auth.signInWithPassword=async a=>{const r=await si(a);if(r&&!r.error)ev('login');return r};
+ c.auth.onAuthStateChange((e,s)=>{setTimeout(loadLikes,400)});loadLikes();flush()};
+const boot=setInterval(()=>{hook();if(hooked)clearInterval(boot)},300);
+async function loadLikes(){const c=S();LK=new Set();try{if(c&&authed()){const{data}=await c.from('title_likes').select('title_id');(data||[]).forEach(x=>LK.add(String(x.title_id)))}}catch(e){}paint()}
+const paint=()=>document.querySelectorAll('[data-lk]').forEach(h=>h.classList.toggle('on',LK.has(h.dataset.lk)));
+let raf=0;const inject=()=>{raf=0;document.querySelectorAll('[data-ml]:not([data-hk])').forEach(m=>{m.dataset.hk=1;const id=m.dataset.ml;if(!id)return;const h=document.createElement(m.tagName);h.className=m.className.replace(/\bon\b/g,'').trim();h.dataset.lk=id;h.title='Like';h.innerHTML=typeof ic=='function'?ic('heart'):'&#9829;';if(LK.has(id))h.classList.add('on');m.after(h)})};
+new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(inject)}).observe(document.documentElement,{childList:true,subtree:true});inject();
+document.addEventListener('click',async e=>{const h=e.target.closest('[data-lk]');if(!h)return;e.stopPropagation();e.preventDefault();
+ const c=S(),id=h.dataset.lk,say=m=>typeof toast=='function'&&toast(m);
+ if(!c||!authed())return say('Sign in to like titles');
+ const on=!LK.has(id);on?LK.add(id):LK.delete(id);paint();
+ try{const r=on?await c.from('title_likes').upsert({title_id:id,user_id:U.id},{onConflict:'title_id,user_id',ignoreDuplicates:true}):await c.from('title_likes').delete().eq('title_id',id).eq('user_id',U.id);
+  if(r&&r.error)throw r.error;say(on?'Liked':'Like removed')}
+ catch(x){on?LK.delete(id):LK.add(id);paint();say(/relation|schema cache/i.test(x.message||'')?'Run venusprime_analytics.sql first':'Could not save like')}
+},true);
+}catch(e){}})();
+</script>
+</body></html>
