@@ -569,9 +569,9 @@ async function mpEnter(gid){if(MG&&MG.gid===gid)return;MG={gid,sel:[],q:Promise.
  ps.forEach(p=>Object.assign(p,(pr||[]).find(x=>x.id===p.user_id)||{username:'Player',avatar:0}));
  const n=ps.length,me=ps.findIndex(p=>p.user_id===ME.id),loc=Array.from({length:n},(_,i)=>ps[(me+i)%n]);Object.assign(MG,{n,me,ps,mode:g.mode,dl:g.turn_deadline,ver:g.ver,t:g.turn});S.dbl=g.mode==='double';
  G={n,dir:g.dir,turn:0,pend:g.pend,ask:g.ask,suit:g.suit,top:g.top,deck:[],disc:[],h:Array.from({length:n},()=>[]),bots:loc.slice(1).map(p=>({n:p.username,e:'🙂',img:avs(p.avatar),p:''})),over:false,busy:true,kadi:false,sel:[],mp:true};
- mkSeats(G.bots);voiceStart();
+ mkSeats(G.bots);
  MG.ch=SB.channel('G'+gid,{config:{broadcast:{self:false}}}).on('broadcast',{event:'mv'},m=>onBc(m.payload)).on('postgres_changes',{event:'UPDATE',schema:'public',table:'games',filter:'id=eq.'+gid},p=>mq(()=>applyG(p.new))).on('postgres_changes',{event:'INSERT',schema:'public',table:'game_moves',filter:'game_id=eq.'+gid},p=>{if(p.new.user_id!==ME.id||p.new.action==='timeout')mq(()=>mpMove(p.new))}).subscribe();
- await lettersFx(loc);await intro();await shuffleFx();
+ await voiceGate();await lettersFx(loc);await intro();await shuffleFx();
  for(let k=0;k<4;k++)for(let i=0;i<n;i++){if(i)mpDummy(i);else if(hd.cards[k])mpAdd(hd.cards[k]);await wait(.1)}
  await wait(.7);await starter(g.top);G.disc.push(g.top);MG.go();
  const {data:g2}=await SB.from('games').select('*').eq('id',gid).single();applyG(g2);
@@ -583,6 +583,20 @@ async function mpEnter(gid){if(MG&&MG.gid===gid)return;MG={gid,sel:[],q:Promise.
 // ---------- live voice: Daily (default) → LiveKit (fallback) ----------
 const VA={n:{},mute:{},all:false,mic:true,ctx:null,prov:''},ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.append(e)});
 const vn=t=>{console.warn('[voice]',t);(MG&&MG.rdy?MG.rdy:Promise.resolve()).then(()=>note(t))};['click','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{if(VA.ctx&&VA.ctx.state!=='running')VA.ctx.resume().catch(()=>0)},{passive:true}));
+const vHuman=m=>{const m0=m&&(m.errorMsg||m.message)||m;m=typeof m0==='string'?m0:JSON.stringify(m0);
+ if(/NotAllowed|Permission|denied/i.test(m))return '🎤 Microphone blocked – allow it with the 🔒 icon in the address bar. You can still listen.';
+ if(/NotFound|Requested device/i.test(m))return '🎤 No microphone found. You can still listen.';
+ if(/Server unavailable|deployed/i.test(m))return '☁️ The kadi function is not reachable – is it deployed with the latest code?';
+ if(/no voice keys|LIVEKIT_|DAILY_API/i.test(m))return '🔑 Missing voice keys – add LIVEKIT_URL, LIVEKIT_API_KEY and LIVEKIT_API_SECRET in Supabase → Edge Functions → Secrets, then redeploy.';
+ if(/Voice DB error/i.test(m))return '🗄️ Voice database error – check the voice_rooms / voice_sessions tables and policies. ('+m+')';
+ if(/payment-method/i.test(m))return '💳 Daily account has no payment method – use LiveKit.';
+ if(/401|invalid token|unauthor|signature|api key|rejected the key/i.test(m))return '🔑 LiveKit rejected the keys – check LIVEKIT_API_KEY and LIVEKIT_API_SECRET.';
+ if(/429|quota|limit/i.test(m))return '⏳ Voice service limit reached – try again later.';
+ if(/websocket|could not establish|ConnectionError|timeout|network|Failed to fetch|ERR_/i.test(m))return '🌐 Cannot reach the voice server – check LIVEKIT_URL (must start with wss://) and your internet.';
+ return '⚠️ '+m};
+const vlog=(t,bad)=>{console.log('[voice]',t);if(VA.say)VA.say(t,bad);else if(bad)vn(t)};
+async function vMicPerm(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){vlog('🎤 Microphone needs a secure (https) page. You can still listen.',1);return false}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());vlog('✅ Microphone allowed');return true}catch(e){vlog(vHuman((e.name||'')+' '+(e.message||'')),1);return false}}
 const seatOf=u=>{if(!MG)return null;const p=MG.ps.findIndex(x=>x.user_id===u);if(p<0)return null;const i=li(p);return i?$('#s'+i+' .av'):null};
 function vSpeak(u,on){const a=seatOf(u);if(a)a.classList.toggle('spk',on);if(u===ME.id)$('#vmic').classList.toggle('spk',on&&VA.mic)}
 function vApply(){let live=0;for(const u in VA.n){const on=!VA.all&&!VA.mute[u];VA.n[u].g.gain.value=on?1.8:0;if(on)live++}DUCK=live>0;applyVol();MG.ps.forEach(p=>{const a=seatOf(p.user_id);if(a)a.classList.toggle('mt',!!(VA.all||VA.mute[p.user_id]))})}
@@ -592,7 +606,7 @@ function vDetach(u){const x=VA.n[u];if(x){try{x.src.disconnect();x.g.disconnect(
 function vMic(on){try{if(VA.dc)VA.dc.setLocalAudio(on);if(VA.lk)VA.lk.localParticipant.setMicrophoneEnabled(on)}catch(e){}}
 async function joinDaily(r){if(!window.Daily)await ld('https://cdn.jsdelivr.net/npm/@daily-co/daily-js@0.70.0/dist/daily.min.js');
  const mkc=a=>Daily.createCallObject({audioSource:a,videoSource:false,subscribeToTracksAutomatically:true}),wire=d=>d.on('track-started',e=>{if(e.track.kind==='audio'&&!e.participant.local)vAttach(e.participant.user_name,e.track)})
-  .on('track-stopped',e=>{if(e.track.kind==='audio'&&!e.participant.local)vDetach(e.participant.user_name)}).on('participant-left',e=>vDetach(e.participant.user_name)).on('camera-error',()=>note('Microphone blocked. You can still listen.'))
+  .on('track-stopped',e=>{if(e.track.kind==='audio'&&!e.participant.local)vDetach(e.participant.user_name)}).on('participant-left',e=>vDetach(e.participant.user_name)).on('camera-error',()=>vlog('🎤 Microphone blocked – you can still listen.',1))
   .on('remote-participants-audio-level',e=>{const ps=d.participants();for(const sid in e.participantsAudioLevel){const u=ps[sid]&&ps[sid].user_name;if(u)vSpeak(u,e.participantsAudioLevel[sid]>.03)}}).on('local-audio-level',e=>vSpeak(ME.id,e.audioLevel>.03));
  let dc=mkc(true);VA.dc=dc;wire(dc);const o={url:r.url,token:r.token,startVideoOff:true};
  try{await dc.join(o)}catch(e){try{dc.destroy()}catch(x){}dc=mkc(false);VA.dc=dc;wire(dc);await dc.join(o)}
@@ -600,18 +614,46 @@ async function joinDaily(r){if(!window.Daily)await ld('https://cdn.jsdelivr.net/
 async function joinLk(r){if(!window.LivekitClient)await ld('https://cdn.jsdelivr.net/npm/livekit-client@2.5.7/dist/livekit-client.umd.min.js');const L=LivekitClient,room=new L.Room();VA.lk=room;
  room.on(L.RoomEvent.TrackSubscribed,(t,p,pa)=>{if(t.kind==='audio')vAttach(pa.identity,t.mediaStreamTrack)}).on(L.RoomEvent.TrackUnsubscribed,(t,p,pa)=>{if(t.kind==='audio')vDetach(pa.identity)})
   .on(L.RoomEvent.ParticipantDisconnected,pa=>vDetach(pa.identity)).on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const on=new Set(sp.map(x=>x.identity));MG.ps.forEach(p=>vSpeak(p.user_id,on.has(p.user_id)))});
- await room.connect(r.url,r.token);try{await room.localParticipant.setMicrophoneEnabled(true)}catch(e){note('Microphone blocked. You can still listen.')}VA.prov='livekit'}
+ await room.connect(r.url,r.token);try{await room.localParticipant.setMicrophoneEnabled(true)}catch(e){vlog(vHuman(e),1)}VA.prov='livekit'}
 async function vLeave(){try{if(VA.dc){await VA.dc.leave();VA.dc.destroy()}}catch(e){}try{if(VA.lk)VA.lk.disconnect()}catch(e){}VA.dc=VA.lk=null;for(const u in VA.n)vDetach(u)}
-async function vJoin(r,keys){await vLeave();try{r.provider==='daily'?await joinDaily(r):await joinLk(r);vMic(VA.mic)}catch(e){
- console.warn(e);if(!MG.fb){MG.fb=1;vn(r.provider+' unavailable. Trying the other provider…');const x=await fn('voice',{gid:MG.gid,fallback:true,livekit:keys.livekit,daily:keys.daily});if(x.error)vn(x.error)}else vn('Voice could not connect.')}}
-async function voiceStart(){if(MG.voice)return;MG.voice=1;const keys={daily:S.dk?{key:S.dk}:undefined,livekit:S.lu&&S.lk&&S.ls?{url:S.lu,key:S.lk,secret:S.ls}:undefined};
+async function vJoin(r,keys){await vLeave();try{r.provider==='daily'?await joinDaily(r):await joinLk(r);if(MG.vskip){await vLeave();return false}vMic(VA.mic);vlog('✅ Connected to '+(r.provider==='livekit'?'LiveKit':'Daily')+' voice');return true}catch(e){
+ console.warn(e);vlog(vHuman(e),1);if(MG.fb||MG.vskip)return false;
+ MG.fb=1;vlog('Trying the other voice provider…');const x=await fn('voice',{gid:MG.gid,fallback:true,livekit:keys.livekit,daily:keys.daily});
+ if(x.error){vlog(vHuman(x.error),1);return false}
+ const {data:s2}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();
+ return s2?vJoin(s2,keys):false}}
+async function voiceStart(){if(MG.voice)return !!VA.ok;MG.voice=1;VA.ok=false;const keys={daily:S.dk?{key:S.dk}:undefined,livekit:S.lu&&S.lk&&S.ls?{url:S.lu,key:S.lk,secret:S.ls}:undefined};
  $('#vmic').style.display=$('#vall').style.display='inline-block';
- fn('voice',{gid:MG.gid,...keys}).then(r=>r.error&&vn(r.error));
- let t0=Date.now(),row=null;while(!G.over&&!row&&Date.now()-t0<45000){const {data}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();if(data)row=data;else await new Promise(r=>setTimeout(r,1200))}
- if(!row){vn('Voice chat is off: no voice session received');return}
- await vJoin(row,keys);
- MG.vi=setInterval(async()=>{if(G.over){clearInterval(MG.vi);return}const {data:v}=await SB.from('voice_rooms').select('provider').eq('game_id',MG.gid).maybeSingle();
-  if(v&&VA.prov&&v.provider!==VA.prov){const {data:s2}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();if(s2)await vJoin(s2,keys)}},4000)}
+ vlog('Checking microphone…');await vMicPerm();if(MG.vskip)return false;
+ vlog('Setting up the voice room…');const sv=await fn('voice',{gid:MG.gid,...keys});if(MG.vskip)return false;
+ if(sv.error){vlog(vHuman(sv.error),1);return false}
+ let t0=Date.now(),row=null;while(!G.over&&!row&&!MG.vskip&&Date.now()-t0<15000){const {data}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();if(data)row=data;else await new Promise(r=>setTimeout(r,800))}
+ if(MG.vskip)return false;
+ if(!row){vlog('No voice session was created. Redeploy the kadi function and check the voice_sessions table and policy.',1);return false}
+ vlog('Connecting to '+(row.provider==='livekit'?'LiveKit':'Daily')+'…');
+ VA.ok=await vJoin(row,keys);
+ if(!MG.vi)MG.vi=setInterval(async()=>{if(G.over||MG.vskip){clearInterval(MG.vi);return}const {data:v}=await SB.from('voice_rooms').select('provider').eq('game_id',MG.gid).maybeSingle();
+  if(v&&VA.prov&&v.provider!==VA.prov){const {data:s2}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();if(s2)await vJoin(s2,keys)}},4000);
+ return VA.ok}
+// ---------- voice fence: shown after matching, before the table opens ----------
+function voiceGate(){return new Promise(res=>{
+ const o=document.createElement('div'),B='border:0;border-radius:10px;padding:11px 14px;font:700 14px system-ui,sans-serif;cursor:pointer;color:#fff;';
+ o.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(6,8,14,.94);padding:16px;';
+ o.innerHTML='<div style="width:min(430px,100%);background:#141a2a;border:1px solid #3a4666;border-radius:16px;padding:18px;color:#fff;font-family:system-ui,sans-serif"><div style="font:26px Bangers,cursive;letter-spacing:1px">🎙️ VOICE CHAT</div><div style="font-size:12px;color:#9aa6c4;margin-top:2px">Allow the microphone so you can talk with the other players.</div><div id="vgl" style="margin:12px 0;font-size:13px;line-height:1.55;height:170px;overflow:auto;background:#0b0f1a;border-radius:8px;padding:8px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="vgs" style="'+B+'background:#3b4358;flex:1">Skip – no audio</button><button id="vgr" style="'+B+'background:#c27a12;display:none">Retry</button><button id="vgg" disabled style="'+B+'background:#2d7ff9;flex:1;opacity:.5">Connecting…</button></div></div>';
+ document.body.append(o);
+ const L=o.querySelector('#vgl'),bs=o.querySelector('#vgs'),br=o.querySelector('#vgr'),bg=o.querySelector('#vgg'),hideV=()=>{$('#vmic').style.display=$('#vall').style.display='none'};
+ VA.say=(t,bad)=>{const d=document.createElement('div');d.textContent=t;d.style.color=bad?'#ff8a8a':/^✅/.test(t)?'#6ee7a0':'#dfe6f7';L.append(d);L.scrollTop=1e9};
+ const fin=()=>{VA.say=null;o.remove();res()};
+ bs.onclick=()=>{MG.vskip=1;vLeave();hideV();fin()};
+ bg.onclick=fin;
+ const run=async()=>{br.style.display='none';bg.disabled=true;bg.style.opacity=.5;bg.textContent='Connecting…';
+  const ok=await voiceStart();if(MG.vskip||!o.isConnected)return;
+  bg.disabled=false;bg.style.opacity=1;
+  if(ok){bg.textContent='Enter table';setTimeout(()=>{if(o.isConnected)fin()},3000)}
+  else{bg.textContent='Continue without audio';br.style.display='';hideV()}};
+ br.onclick=()=>{MG.voice=0;MG.fb=0;L.innerHTML='';run()};
+ setTimeout(()=>{if(o.isConnected)fin()},30000);   // never hold a player longer than 30s (turn timer is running)
+ run()})}
 $('#vmic').onclick=()=>{VA.mic=!VA.mic;$('#vmic').textContent=VA.mic?'🎤':'🔇';vMic(VA.mic)};
 $('#vall').onclick=()=>{VA.all=!VA.all;$('#vall').textContent=VA.all?'🔕':'🔊';if(MG)vApply();note(VA.all?'All players muted':'Players unmuted')};
 $('#ring').addEventListener('click',e=>{const a=e.target.closest('.av'),st=a&&a.closest('.seat');if(!st||!MG||!G||!G.mp)return;const p=MG.ps[(MG.me+ +st.id.slice(1))%MG.n];VA.mute[p.user_id]=!VA.mute[p.user_id];vApply();note((VA.mute[p.user_id]?'Muted ':'Unmuted ')+p.username)});
