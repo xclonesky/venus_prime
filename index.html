@@ -582,6 +582,7 @@ async function mpEnter(gid){if(MG&&MG.gid===gid)return;MG={gid,sel:[],q:Promise.
   if(r<-2&&!MG.tk){MG.tk=1;fn('tick',{gid}).then(()=>setTimeout(()=>MG.tk=0,3000))}},500);setInterval(()=>fn('warm'),25000)}
 // ---------- live voice: Daily (default) → LiveKit (fallback) ----------
 const VA={n:{},mute:{},all:false,mic:true,ctx:null,prov:''},ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.append(e)});
+const vn=t=>{console.warn('[voice]',t);(MG&&MG.rdy?MG.rdy:Promise.resolve()).then(()=>note(t))};['click','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{if(VA.ctx&&VA.ctx.state!=='running')VA.ctx.resume().catch(()=>0)},{passive:true}));
 const seatOf=u=>{if(!MG)return null;const p=MG.ps.findIndex(x=>x.user_id===u);if(p<0)return null;const i=li(p);return i?$('#s'+i+' .av'):null};
 function vSpeak(u,on){const a=seatOf(u);if(a)a.classList.toggle('spk',on);if(u===ME.id)$('#vmic').classList.toggle('spk',on&&VA.mic)}
 function vApply(){let live=0;for(const u in VA.n){const on=!VA.all&&!VA.mute[u];VA.n[u].g.gain.value=on?1.8:0;if(on)live++}DUCK=live>0;applyVol();MG.ps.forEach(p=>{const a=seatOf(p.user_id);if(a)a.classList.toggle('mt',!!(VA.all||VA.mute[p.user_id]))})}
@@ -602,12 +603,12 @@ async function joinLk(r){if(!window.LivekitClient)await ld('https://cdn.jsdelivr
  await room.connect(r.url,r.token);try{await room.localParticipant.setMicrophoneEnabled(true)}catch(e){note('Microphone blocked. You can still listen.')}VA.prov='livekit'}
 async function vLeave(){try{if(VA.dc){await VA.dc.leave();VA.dc.destroy()}}catch(e){}try{if(VA.lk)VA.lk.disconnect()}catch(e){}VA.dc=VA.lk=null;for(const u in VA.n)vDetach(u)}
 async function vJoin(r,keys){await vLeave();try{r.provider==='daily'?await joinDaily(r):await joinLk(r);vMic(VA.mic)}catch(e){
- if(r.provider==='daily'){note('Daily unavailable. Switching to LiveKit…');const x=await fn('voice',{gid:MG.gid,fallback:true,livekit:keys.livekit});if(x.error)note(x.error)}else note('Voice could not connect.')}}
+ if(r.provider==='daily'){console.warn(e);vn('Daily unavailable. Switching to LiveKit…');const x=await fn('voice',{gid:MG.gid,fallback:true,livekit:keys.livekit});if(x.error)vn(x.error)}else vn('Voice could not connect.')}}
 async function voiceStart(){if(MG.voice)return;MG.voice=1;const keys={daily:S.dk?{key:S.dk}:undefined,livekit:S.lu&&S.lk&&S.ls?{url:S.lu,key:S.lk,secret:S.ls}:undefined};
  $('#vmic').style.display=$('#vall').style.display='inline-block';
- fn('voice',{gid:MG.gid,...keys}).then(r=>r.error&&note(r.error));
+ fn('voice',{gid:MG.gid,...keys}).then(r=>r.error&&vn(r.error));
  let t0=Date.now(),row=null;while(!G.over&&!row&&Date.now()-t0<45000){const {data}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();if(data)row=data;else await new Promise(r=>setTimeout(r,1200))}
- if(!row){note('Voice chat is off: no voice keys are configured');return}
+ if(!row){vn('Voice chat is off: no voice session received');return}
  await vJoin(row,keys);
  MG.vi=setInterval(async()=>{if(G.over){clearInterval(MG.vi);return}const {data:v}=await SB.from('voice_rooms').select('provider').eq('game_id',MG.gid).maybeSingle();
   if(v&&VA.prov&&v.provider!==VA.prov){const {data:s2}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();if(s2)await vJoin(s2,keys)}},4000)}
