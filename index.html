@@ -603,7 +603,7 @@ async function joinLk(r){if(!window.LivekitClient)await ld('https://cdn.jsdelivr
  await room.connect(r.url,r.token);try{await room.localParticipant.setMicrophoneEnabled(true)}catch(e){note('Microphone blocked. You can still listen.')}VA.prov='livekit'}
 async function vLeave(){try{if(VA.dc){await VA.dc.leave();VA.dc.destroy()}}catch(e){}try{if(VA.lk)VA.lk.disconnect()}catch(e){}VA.dc=VA.lk=null;for(const u in VA.n)vDetach(u)}
 async function vJoin(r,keys){await vLeave();try{r.provider==='daily'?await joinDaily(r):await joinLk(r);vMic(VA.mic)}catch(e){
- if(r.provider==='daily'){console.warn(e);vn('Daily unavailable. Switching to LiveKit…');const x=await fn('voice',{gid:MG.gid,fallback:true,livekit:keys.livekit});if(x.error)vn(x.error)}else vn('Voice could not connect.')}}
+ console.warn(e);if(!MG.fb){MG.fb=1;vn(r.provider+' unavailable. Trying the other provider…');const x=await fn('voice',{gid:MG.gid,fallback:true,livekit:keys.livekit,daily:keys.daily});if(x.error)vn(x.error)}else vn('Voice could not connect.')}}
 async function voiceStart(){if(MG.voice)return;MG.voice=1;const keys={daily:S.dk?{key:S.dk}:undefined,livekit:S.lu&&S.lk&&S.ls?{url:S.lu,key:S.lk,secret:S.ls}:undefined};
  $('#vmic').style.display=$('#vall').style.display='inline-block';
  fn('voice',{gid:MG.gid,...keys}).then(r=>r.error&&vn(r.error));
