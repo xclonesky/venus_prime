@@ -1,6 +1,6 @@
 // Venus Prime SEO worker for Cloudflare Pages. Keep this file next to index.html.
 const ORIGIN = 'https://venusprime.pages.dev';
-const GOOGLE_VERIFY = ''; // paste the Search Console meta-tag code between the quotes
+const GOOGLE_VERIFY = 'LZ-tWpD9ye6h6qOG4Y9vhRXNCmVIK5ND2ZfdQPDqGO4'; // Google Search Console
 const SB = 'https://ylvcxznoyzcmuiqyyxwm.supabase.co/rest/v1';
 const KEY = 'sb_publishable_S3HaikYCNwAadqPG_RdIig_J-k4qL5J'; // public key, already in index.html
 
