@@ -954,7 +954,7 @@ const go=()=>e.classList.add('go');Promise.race([document.fonts?document.fonts.l
 <h1 id="ah">Welcome back</h1><p class="sub" id="as">Pick up where you left off.</p>
 <div class="tabs"><button class="on" data-m="in">Sign in</button><button data-m="up">Create account</button></div>
 <label class="up hide">Name<input id="an" placeholder="Your name" autocomplete="name"></label><label>Email<input id="ae" type="email" placeholder="you@example.com" autocomplete="email"></label><label>Password<input id="ap" type="password" placeholder="At least 6 characters" autocomplete="current-password"></label><a class="lnk" id="fp">Forgot password?</a><p class="err hide" id="er"></p>
-<button class="cta" id="go">Sign in</button><button class="gh" id="gst">Continue as guest</button><p class="fine">Guests can browse and watch trailers. Sign up free to watch full titles and save lists.</p></div></div></div>
+<button class="cta" id="go">Sign in</button><button class="gh" id="gst">Keep browsing</button><p class="fine">Guests can browse, watch trailers and preview 60 seconds. Sign up free for the full story.</p></div></div></div>
 
 <div id="pk" class="hide"><div id="pkb"></div><div class="pksh"></div><div class="xcs">Made By Xclone Studios</div>
 <div class="pkh"><a class="logo"><svg viewBox="0 0 100 100"><use href="#vpm"/></svg><span class="wmk"><b>VENUS</b>PRIME</span></a><button class="pke" id="pke">Customize</button></div>
@@ -968,7 +968,7 @@ const go=()=>e.classList.add('go');Promise.race([document.fonts?document.fonts.l
 <div id="app" class="hide">
 <header class="nav" id="nv"><a class="logo"><svg viewBox="0 0 100 100"><use href="#vpm"/></svg><span class="wmk"><b>VENUS</b>PRIME</span></a>
 <nav><a class="on">Home</a><a data-au="fy">For You</a><a data-shorts class="shn">Shorts</a><a data-hub="" class="aih">AI Hub</a><a>Movies</a><a>Series</a><a>Kids</a><a>My list</a></nav>
-<div class="nr"><button class="ib" id="bs" aria-label="Search"></button><button class="mkb" id="bc"><span id="bci"></span><span>Create</span></button><button class="ib" aria-label="Notifications" id="bn"><i class="dt"></i></button><button class="av" id="av">A</button></div></header>
+<div class="nr"><button class="ib" id="bs" aria-label="Search"></button><button class="mkb" id="bc"><span id="bci"></span><span>Create</span></button><button class="ib" aria-label="Notifications" id="bn"><i class="dt"></i></button><button id="vpsin" style="border:0;border-radius:99px;padding:9px 16px;background:#f2c46d;color:#171006;font-weight:800;white-space:nowrap;cursor:pointer">Sign in</button><button class="av" id="av">A</button></div></header>
 <section class="hero" id="hero"><div class="hm" id="hm"><video id="hv" muted playsinline preload="none"></video></div><div class="hsh"></div><div class="hi" id="hi"></div>
 <div class="tp"><i class="rec"></i>Trailer<b id="pbw"><i id="pb"></i></b><button class="ib" id="mt" aria-label="Mute"></button></div><div class="dots" id="dots"></div></section>
 <main id="rows"></main>
@@ -1025,7 +1025,7 @@ let tt;const toast=m=>{const e=$('#ts');e.textContent=m;e.classList.add('on');cl
 const open=id=>{$(id).classList.add('on');document.body.style.overflow='hidden'};
 const closeAll=()=>{dvStop();$$('.ovl.on').forEach(e=>e.classList.remove('on'));if(!$('#pl').classList.contains('hide'))stopPlayer();document.body.style.overflow='';if(heroPaused){heroPaused=0;hero(hn)}};
 /* intro + auth */
-let done=0;const endIntro=async()=>{if(done)return;done=1;await booted;const i=$('#intro');i.classList.add('out');if(U)gate();else{const rp=await Promise.race([realMix(),new Promise(z=>setTimeout(()=>z(null),1500))]);setSlides(rp);$('#auth').classList.remove('hide');slide(0);setTimeout(()=>window.prepBg&&window.prepBg(),900)}setTimeout(()=>i.remove(),1200)};
+let done=0;const endIntro=async()=>{if(done)return;done=1;await booted;const i=$('#intro');i.classList.add('out');if(U)gate();else{try{await showApp()}catch(e){console.warn(e);$('#auth').classList.add('hide');$('#app').classList.remove('hide')}realMix().then(r=>{setSlides(r);window.prepBg&&window.prepBg()},()=>{})}setTimeout(()=>i.remove(),1200)};
 setTimeout(endIntro,$('#intro').classList.contains('fast')?1500:3600);$('#intro').onclick=endIntro;
 
 /* v59: real posters on the login slideshow and sign-up background (general content, originals only, images only) */
@@ -1056,7 +1056,7 @@ async function boot(){if(!sb)return;try{const{data}=await sb.auth.getSession();i
 const booted=boot();booted.then(()=>{if(!U)realMix()});
 const msg=(t,ok)=>{const e=$('#er');e.textContent=t||'';e.className='err'+(ok?' ok':'')+(t?'':' hide')};
 async function loadProfile(){let d=null;try{({data:d}=await sb.from('profiles').select('display_name,role').eq('id',U.id).maybeSingle())}catch(e){}P=d||{display_name:(U.user_metadata&&U.user_metadata.display_name)||U.email.split('@')[0],role:'viewer'};setUser()}
-function setUser(){typeof kidsSync=='function'&&kidsSync();const n=AP?AP.name:U?(P&&P.display_name)||U.email.split('@')[0]:'Guest';typeof avBtn=='function'?avBtn(n):($('#av').textContent=n[0].toUpperCase());Object.assign(PR[0],{n,u:U?cap(P&&P.role):'Guest',s:U?cap(P&&P.role)+' account':'Guest browsing'})}
+function setUser(){const si=$('#vpsin');if(si)si.style.display=U?'none':'';typeof kidsSync=='function'&&kidsSync();const n=AP?AP.name:U?(P&&P.display_name)||U.email.split('@')[0]:'Guest';typeof avBtn=='function'?avBtn(n):($('#av').textContent=n[0].toUpperCase());Object.assign(PR[0],{n,u:U?cap(P&&P.role):'Guest',s:U?cap(P&&P.role)+' account':'Guest browsing'})}
 async function submit(){const em=$('#ae').value.trim(),pw=$('#ap').value,nm=$('#an').value.trim(),b=$('#go');
 if(!sb)return msg('Cannot reach Supabase. Check your internet connection and reload.');
 if(!/^\S+@\S+\.\S+$/.test(em))return msg('Enter a valid email address.');
@@ -1069,7 +1069,7 @@ await loadProfile();afterAuth()}catch(e){msg(e.message||'Something went wrong. T
 const showApp=async()=>{setUser();await(LV||(LV=startLive()));$('#auth').classList.add('hide');$('#app').classList.remove('hide');scrollTo(0,0);hero(0)};
 function enter(){LV=startLive();clearTimeout(st);const a=$('#auth');a.style.opacity=0;setTimeout(showApp,600)}
 async function signOut(){return v9SignOut()}
-$('#go').onclick=submit;$('#gst').onclick=()=>{U=null;P=null;enter()};$$('#auth input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key=='Enter')submit()}));
+$('#vpsin').onclick=()=>{closeAll();const a=$('#auth');a.classList.remove('hide');a.style.opacity=1;slide(0)};$('#go').onclick=submit;$('#gst').onclick=()=>{U=null;P=null;enter()};$$('#auth input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key=='Enter')submit()}));
 $('#fp').onclick=async()=>{const em=$('#ae').value.trim();if(!sb||!/^\S+@\S+\.\S+$/.test(em))return msg('Enter your email above first.');const{error}=await sb.auth.resetPasswordForEmail(em);msg(error?error.message:'Password reset link sent. Check your email.',!error)};
 /* create / director access */
 function openCreate(){closeAll();if(!U)return toast('Sign in to create');const ok=P&&DIR.includes(P.role);if(ok)return openStudio();
@@ -1728,12 +1728,12 @@ const pf=(()=>{try{return localStorage.getItem('kx_sl')}catch(e){return null}})(
 let di=-1;if(pf!='off'){di=pf?pick(pf):-1;if(di<0)di=pick(nv);if(di<0)di=pick('en');if(di<0&&CUR.subs.length)di=0}CUR.sub=di>=0?di:'off';CAPB._t=null;sub()}
 function mediaSess(){if(!('mediaSession' in navigator)||!CUR)return;const t=CUR.t,ms=navigator.mediaSession;try{ms.metadata=new MediaMetadata({title:CUR.ep?CUR.ep.title:t.title,artist:t.title,artwork:t.poster_url?[{src:t.poster_url}]:[]});ms.setActionHandler('play',()=>{if(CUR&&CUR.ip){IQ.run||icToggle()}else V.play()});ms.setActionHandler('pause',()=>{if(CUR&&CUR.ip)icPause();else V.pause()});ms.setActionHandler('seekbackward',()=>sk(-10));ms.setActionHandler('seekforward',()=>sk(10))}catch(e){}}
 function load(at){pzHide();clearInterval(CUR.hi);clearTimeout(CUR.rt);CUR.hold=0;CUR.loading=1;const s=CUR.S[CUR.qi];if(window.vp4kGate&&vp4kGate(at))return;CUR.at=at||0;spin(1);$('#ovt').classList.add('hide');if(/\.mkv($|\?)/i.test(s.url)&&/archive\.org\/download\//i.test(s.url)&&!CUR['d'+CUR.qi]){CUR['d'+CUR.qi]=1;const q=CUR.qi,c=CUR;Promise.race([ivDeriv(s.url),new Promise(r=>setTimeout(r,2500,null))]).then(u=>{if(CUR!==c||CUR.qi!=q)return;if(u){CUR.dv=u;CUR.alt=3}load(at)});return}const mk=(MKVNO||!V.canPlayType('video/x-matroska'))&&/\.mkv($|\?)/i.test(s.url);V.preload='auto';V.src=CUR.alt==3&&CUR.dv?CUR.dv:(mk?CUR.alt!=2:CUR.alt)?s.url.replace(/\.[^./?]+$/,'.mp4'):s.url;V.load();hold(CUR.started||CUR.trailer?3:5)}
-function pl(tid,eid,tr,keep){const t=DBM[tid];if(!t)return;if(!U&&!tr)return guestGate(t,eid);ogStop();pzHide();
+function pl(tid,eid,tr,keep){const t=DBM[tid];if(!t)return;let pv=0;if(!U&&!tr){const f=t.kind=='movie'?null:eps(t)[0];if(t.age_rating=='18+'||(f&&eid&&eid!=f.id))return guestGate(t,eid);if(f)eid=f.id;pv=1}ogStop();pzHide();
 if(isSoon(t))return toast(t.release_at?'Coming '+new Date(t.release_at).toLocaleString():'Coming soon. The full video is not out yet.');
 let ep=null,S,L=null;if(tr)S=[{url:tr.url,quality:'HD'}];else if(t.kind=='movie')S=vsrc(t);else{L=eps(t);ep=eid?L.find(e=>e.id==eid):resumeEp(t,L);if(!ep)return toast('No episodes yet.');S=vsrc(t,ep)}
 if(!S.length)return toast('No playable file is attached yet.');S=S.slice().sort((a,b)=>QR[a.quality]-QR[b.quality]);
 if(keep)saveP(1);else closeAll();heroOff();warmOff();
-const b=tr?S[0]:best(S,t.id,window.vpCap?vpCap(t,S):null),p=!tr&&getP(pk(t.id,ep&&ep.id));CUR={t,ep,S,L,qi:S.indexOf(b),trailer:!!tr,at:p&&!p.done&&p.pos>10?p.pos:0,alt:0,bad:{},auto:!PICK[t.id],noNext:0,sub:'off',subs:[],st:[],hold:0};
+const b=tr?S[0]:best(S,t.id,window.vpCap?vpCap(t,S):null),p=!tr&&getP(pk(t.id,ep&&ep.id));CUR={t,ep,S,L,qi:S.indexOf(b),trailer:!!tr,pv,at:pv?0:window.vpAt||(p&&!p.done&&p.pos>10?p.pos:0),alt:0,bad:{},auto:!PICK[t.id],noNext:0,sub:'off',subs:[],st:[],hold:0};
 $('#ptt').textContent=t.title;$('#pst').textContent=ep?`S${sn(t)[ep.season_id]||1} E${ep.number}: ${ep.title}`:tr?'Trailer':sub1(t);
 const n=nextEp();if(n){$('#nxi').src=n.thumb_url||t.poster_url||'';$('#nxt').textContent=`E${n.number}: ${n.title}`}
 ['#nx','#skp','#mn','#ovt','#en','#wn'].forEach(s=>$(s).classList.add('hide'));PLR.classList.remove('hide','idle');try{vpOrient(1)}catch(e){}drClose();tlClose();DRS=null;if(TL.sl=='e')TL.sl='0';TL.A=TL.B=null;tlFx();$('#epb').classList.toggle('hide',!L);$('#epb').lastChild.textContent=t.kind=='volume'?'Volumes':'Episodes';document.body.style.overflow='hidden';
@@ -2051,13 +2051,13 @@ const socB=full=>Object.entries(SOC).map(([k,[n,s]])=>`<button class="gsb ${k}" 
 let PEND=null,PEL=0,PEN=0;
 function gClose(keep){const g=$('#gt');g&&g.classList.remove('on');if(!keep){PEND=null;clearInterval(PEL)}}
 function vpResume(){if(!PEND){clearInterval(PEL);return}if(++PEN>1300){PEND=null;return clearInterval(PEL)}
-if(U&&AP&&!$('#app').classList.contains('hide')&&['#su','#pk','#auth'].every(s=>$(s).classList.contains('hide'))){const p=PEND;PEND=null;clearInterval(PEL);setTimeout(()=>pl(p.id,p.eid),600)}}
-function guestGate(t,eid){PEND=t?{id:t.id,eid}:null;PEN=0;let g=$('#gt');
+if(U&&AP&&!$('#app').classList.contains('hide')&&['#su','#pk','#auth'].every(s=>$(s).classList.contains('hide'))){const p=PEND;PEND=null;clearInterval(PEL);setTimeout(()=>{window.vpAt=p.at||0;try{pl(p.id,p.eid)}finally{window.vpAt=0}},600)}}
+function guestGate(t,eid,at){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});PEND=t?{id:t.id,eid,at}:null;PEN=0;let g=$('#gt');
 if(!g){document.body.insertAdjacentHTML('beforeend','<div id="gt" role="dialog" aria-modal="true"><div class="gtc"></div></div>');g=$('#gt');
 g.onclick=e=>{const s=e.target.closest('[data-soc]');if(s)return toast(s.dataset.soc+' sign-in is coming soon');if(e.target.closest('[data-gup]')){gClose(1);return openSignup(e)}
 if(e.target.closest('[data-gin]')){gClose(1);const a=$('#auth');a.classList.remove('hide');a.style.opacity=1;return}if(e.target===g||e.target.closest('[data-gx]'))gClose()};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&g.classList.contains('on'))gClose()})}
-g.firstChild.innerHTML=`<button class="gtx" data-gx aria-label="Close">&times;</button><div class="gth">${t&&t.poster_url?`<img src="${esc(t.poster_url)}" alt="">`:''}<div><h3>Sign up or sign in to continue watching${t?` <b>${esc(t.title)}</b>`:''}</h3><p>It's free and quick. Trailers and previews stay open to guests.</p></div></div>${socB(1)}<div class="gor">or</div><button class="cta" data-gup>Sign up with email</button><p class="fine" style="margin-top:14px">Already have an account? <a class="lnk" data-gin style="cursor:pointer">Sign in</a> &middot; <a class="lnk" data-gx style="cursor:pointer">Keep browsing</a></p>`;
+g.firstChild.innerHTML=`<button class="gtx" data-gx aria-label="Close">&times;</button><div class="gth">${t&&t.poster_url?`<img src="${esc(t.poster_url)}" alt="">`:''}<div><h3>${at?'Don’t stop now!':'The story continues…'}${t?` <b>${esc(t.title)}</b>`:''}${at?' is just getting started.':''}</h3><p>Sign up or log in to keep watching. It’s <b>FREE</b>!</p></div></div>${socB(1)}<div class="gor">or</div><button class="cta" data-gup>Keep watching for free</button><p class="fine" style="margin-top:14px">Already have an account? <a class="lnk" data-gin style="cursor:pointer">Sign in</a> &middot; <a class="lnk" data-gx style="cursor:pointer">Keep browsing</a></p>`;
 requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add('on')));clearInterval(PEL);if(PEND)PEL=setInterval(vpResume,700)}
 $('#gst').insertAdjacentHTML('afterend','<div class="gor">or continue with</div><div>'+socB(1)+'</div>');
 $('#auth').addEventListener('click',e=>{const s=e.target.closest('[data-soc]');if(s)toast(s.dataset.soc+' sign-in is coming soon')});
@@ -2152,7 +2152,7 @@ V.addEventListener('loadedmetadata',()=>{if(CUR&&CUR.at>0&&CUR.at<V.duration-5)V
 V.addEventListener('seeking',()=>{if(CUR)CUR.seekT=Date.now();spin(1)});V.addEventListener('waiting',onWait);['canplay','playing','seeked'].forEach(x=>V.addEventListener(x,()=>spin(0)));
 V.addEventListener('playing',()=>{if(CUR){CUR.started=1;CUR.loading=0;CUR.okSrc=V.getAttribute('src');CUR.net=0}$('#ovt').classList.add('hide');ppi()});V.addEventListener('play',ppi);V.addEventListener('pause',()=>{ppi();saveP(1)});
 V.addEventListener('ended',()=>{saveP(1);const n=nextEp();if(n&&!CUR.noNext)return pl(CUR.t.id,n.id,null,1);enShow();const c=CUR;if(c.recs&&c.recs.length&&!c.noNext&&!c.trailer){let k=8;const b=$('#wnp');b.textContent='Play now ('+k+')';c.cd=setInterval(()=>{if(CUR!==c||c.noNext){clearInterval(c.cd);return}k--;b.textContent='Play now ('+k+')';if(k<=0){clearInterval(c.cd);pl(c.recs[0].id)}},1000)}});
-V.addEventListener('error',onErr);V.addEventListener('timeupdate',()=>{saveP();marks()});V.addEventListener('volumechange',vi);
+V.addEventListener('error',onErr);V.addEventListener('timeupdate',()=>{const c=CUR;let b=$('#vppv');if(!c||!c.pv||U){b&&b.remove();return}if(c.ip)return;const left=Math.ceil(60-V.currentTime);if(left<=0){const t=c.t,eid=c.ep&&c.ep.id;V.pause();stopPlayer();detL(t.id);return guestGate(t,eid,60)}if(!b){$('#pl').insertAdjacentHTML('beforeend','<div id="vppv" style="position:absolute;z-index:20;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));padding:8px 14px;border-radius:99px;background:#000b;color:#fff;font:700 13px system-ui;white-space:nowrap;pointer-events:none"></div>');b=$('#vppv')}b.textContent=`Free preview · ${left}s left`});V.addEventListener('timeupdate',()=>{saveP();marks()});V.addEventListener('volumechange',vi);
 V.addEventListener('click',()=>{if(drOn()||tlOn()){drClose();tlClose();return}if(clk){clearTimeout(clk);clk=0;fs()}else clk=setTimeout(()=>{clk=0;tgp()},250)});
 $('#ppb').onclick=tgp;$('#b10').onclick=()=>sk(-10);$('#f10').onclick=()=>sk(10);$('#vl').onclick=()=>{V.muted=!V.muted};$('#vs').oninput=e=>{V.volume=+e.target.value;V.muted=V.volume==0};$('#fs').onclick=fs;
 $('#pip').onclick=()=>{if(document.pictureInPictureElement)document.exitPictureInPicture();else if(V.requestPictureInPicture)V.requestPictureInPicture().catch(()=>toast('Picture-in-picture is not available'));else toast('Picture-in-picture is not supported here')};
