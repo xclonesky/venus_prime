@@ -58,7 +58,7 @@ function page(res, { name, desc, url, img, ld, body, noindex, status }) {
 function footer(list, t) {
   const about = t ? `<img src="${esc(image(t))}" alt="${esc(t.title)} poster" loading="lazy" style="max-width:240px;border-radius:12px">` +
     `<h2>Watch ${esc(t.title)}${t.year ? ` (${esc(t.year)})` : ''} on Venus Prime</h2><p>${esc(t.synopsis || '')}</p>` : '<h2>Watch on Venus Prime</h2>';
-  return `<footer id="vpseo" style="padding:32px 20px 96px;max-width:1000px;margin:auto;font-size:13px;opacity:.75">${about}` +
+  return `<style>body:has(#app.hide) #vpseo{display:none}</style><footer id="vpseo" style="padding:32px 20px 96px;max-width:1000px;margin:auto;font-size:13px;opacity:.75">${about}` +
     `<nav>${list.map(x => `<a href="${esc(link(x))}" style="color:inherit;display:inline-block;margin:0 14px 8px 0">${esc(x.title)}</a>`).join('')}</nav></footer>`;
 }
 
