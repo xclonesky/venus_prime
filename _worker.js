@@ -73,8 +73,9 @@ export default {
     if (path === '/sitemap.xml') {
       try {
         const list = await titles();
-        const urls = [ORIGIN + '/', ...list.map(link)].map(u => `<url><loc>${esc(u)}</loc></url>`).join('');
-        return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`,
+        const pics = t => [...new Set([t.poster_url, t.backdrop_url])].filter(u => /^https?:/i.test(u || '')).map(u => `<image:image><image:loc>${esc(u)}</image:loc></image:image>`).join('');
+        const urls = `<url><loc>${ORIGIN}/</loc></url>` + list.map(t => `<url><loc>${esc(link(t))}</loc>${pics(t)}</url>`).join('');
+        return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls}</urlset>`,
           { headers: { 'content-type': 'application/xml; charset=utf-8' } });
       } catch (e) { return new Response('Temporarily unavailable', { status: 503 }); }
     }
