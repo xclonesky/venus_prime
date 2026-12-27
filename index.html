@@ -1,4 +1,34 @@
-<!DOCTYPE html><html lang="en"><head><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ylvcxznoyzcmuiqyyxwm.supabase.co" crossorigin><link rel="preconnect" href="https://venusprime-media.fragilekingx.workers.dev" crossorigin><link rel="preconnect" href="https://archive.org" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Venus Prime | Unlimited Stories</title>
+<!DOCTYPE html><html lang="en"><head>
+<script id="vperr">
+/* v69: every failed database request, with code, details and hint, in one copyable report */
+(()=>{
+const L=[],F=window.fetch.bind(window);let box,chip;
+const staff=()=>{try{return !!P&&['developer','director','artist'].includes(P.role)}catch(e){return false}};
+const text=()=>L.map((x,i)=>`#${i+1} ${x}`).join('\n\n');
+const inStudio=()=>!!document.querySelector('#sd.on');
+const vis=()=>{if(!box)return;const on=inStudio();chip.style.display=on&&L.length?'block':'none';if(!on||!L.length)box.style.display='none'};
+function ui(){if(box||!document.body)return;
+ chip=document.createElement('button');chip.id='vperr';chip.style.cssText='position:fixed;left:12px;bottom:12px;z-index:10000;display:none;padding:9px 14px;border-radius:99px;border:1px solid #ff6b7a88;background:#2a0d14;color:#fff;font:600 12px system-ui;cursor:pointer';
+ box=document.createElement('div');box.style.cssText='position:fixed;inset:auto 12px 58px 12px;max-width:680px;z-index:10000;display:none;padding:14px;border-radius:16px;background:#141018;border:1px solid #ff6b7a66;box-shadow:0 20px 60px #000c;color:#fff;font:13px system-ui';
+ box.innerHTML='<b>Error report</b><textarea readonly spellcheck="false" style="display:block;width:100%;box-sizing:border-box;height:min(280px,45vh);margin:10px 0;padding:10px;border-radius:10px;border:1px solid #fff2;background:#08060a;color:#ffd7dc;font:12px/1.5 ui-monospace,monospace;user-select:text"></textarea>'+['Copy all','Clear','Close'].map(n=>`<button style="margin-right:8px;padding:8px 14px;border-radius:9px;border:1px solid #fff3;background:#ffffff14;color:#fff;cursor:pointer">${n}</button>`).join('');
+ const[c,x,z]=box.querySelectorAll('button'),ta=box.querySelector('textarea');
+ c.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}c.textContent='Copied';setTimeout(()=>c.textContent='Copy all',1500)};
+ x.onclick=()=>{L.length=0;box.style.display=chip.style.display='none'};z.onclick=()=>box.style.display='none';
+ chip.onclick=()=>box.style.display=box.style.display=='none'?'block':'none';
+ box.onkeydown=e=>e.stopPropagation();document.body.append(box,chip);
+ const sd=document.getElementById('sd');if(sd)new MutationObserver(vis).observe(sd,{attributes:true,attributeFilter:['class']})}
+function add(msg,open){L.push(new Date().toLocaleTimeString()+'  '+msg);if(L.length>50)L.shift();
+ if(!staff())return;ui();if(!box)return;box.querySelector('textarea').value=text();chip.textContent='⚠ Errors ('+L.length+')';vis();if(open&&inStudio())box.style.display='block'}
+window.vpErrors=text;
+window.fetch=async(u,o)=>{const r=await F(u,o);try{const url=String(u&&u.url||u),m=((o&&o.method)||(u&&u.method)||'GET').toUpperCase(),p=url.match(/\/(rest|functions|storage)\/v1\/([^?]*)/);
+ if(!r.ok&&p){r.clone().text().then(t=>{let j={};try{j=JSON.parse(t)}catch(e){}
+  add([`${m} ${p[2]} → HTTP ${r.status}`,'message: '+(j.message||j.error||t.slice(0,600)),j.code&&'code: '+j.code,j.details&&'details: '+j.details,j.hint&&'hint: '+j.hint].filter(Boolean).join('\n'),
+  p[1]=='rest'&&(m=='PATCH'||m=='DELETE'||(m=='POST'&&/^(titles|episodes|seasons)\b/.test(p[2]))))})}}catch(e){}return r};
+addEventListener('error',e=>e.message&&add('script: '+e.message+' (line '+e.lineno+')'));
+addEventListener('unhandledrejection',e=>add('promise: '+((e.reason&&(e.reason.stack||e.reason.message))||e.reason)));
+})();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ylvcxznoyzcmuiqyyxwm.supabase.co" crossorigin><link rel="preconnect" href="https://venusprime-media.fragilekingx.workers.dev" crossorigin><link rel="preconnect" href="https://archive.org" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Venus Prime | Unlimited Stories</title>
 <meta name="description" content="Venus Prime is your home for unlimited stories: stream movies, series and originals, build playlists and watch anywhere, on any screen.">
 <meta name="application-name" content="Venus Prime"><meta name="apple-mobile-web-app-title" content="Venus Prime"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07060e"><meta name="color-scheme" content="dark"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Xclone Studios"><meta name="format-detection" content="telephone=no">
@@ -894,6 +924,30 @@ for(let k=0,n=Math.min(700,W*H/1800);k<n;k++)star(R()*W,R()*H,R()**4*1.5+.3,.25+
 for(let k=0;k<500;k++){const t=R();star(t*W,H*(.8-.65*t)+(R()+R()+R()-1.5)*H*.14,R()*.6+.2,.12+R()*.3)}
 I.querySelector('.ik-tw').innerHTML=Array.from({length:30},()=>`<i style="left:${R()*100}%;top:${R()*100}%;--t:${.7+R()*1.4}s;--d:-${R()*2}s"></i>`).join('')})();
 try{if(localStorage.vp_seen)document.getElementById("intro").classList.add("fast");localStorage.vp_seen=1}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+<style id="v68css">
+#vpmx{position:absolute;left:0;right:0;bottom:clamp(70px,12vh,130px);margin:0 auto;width:max-content;max-width:92vw;text-align:center;pointer-events:none;z-index:7;filter:drop-shadow(0 0 12px #f2c46d88)}
+#vpmx b{display:block;padding:0 14px;font:400 clamp(36px,6vw,68px)/1.35 'Great Vibes','Segoe Script',cursive;white-space:nowrap;background:linear-gradient(100deg,#fff6dc,#f2c46d 50%,#fff0c4);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(-20% 100% -20% 0)}
+#vpmx i{position:absolute;left:0;top:44%;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #ffd98a;opacity:0}
+#vpmx svg{display:block;width:76%;height:16px;margin:-8px auto 0;overflow:visible}
+#vpmx path{fill:none;stroke:#f2c46d;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+#vpmx.go b{animation:vpwr 2.1s .7s cubic-bezier(.45,.1,.55,.9) forwards}
+#vpmx.go i{animation:vppen 2.1s .7s cubic-bezier(.45,.1,.55,.9),vpbob .28s .7s 7 alternate}
+#vpmx.go path{animation:vpdr .5s 2.75s ease forwards}
+#intro.fast #vpmx.go b{animation-duration:1s;animation-delay:.1s}
+#intro.fast #vpmx.go i{animation-duration:1s,.2s;animation-delay:.1s}
+#intro.fast #vpmx.go path{animation-delay:1s;animation-duration:.3s}
+@keyframes vpwr{to{clip-path:inset(-20% -4% -20% 0)}}
+@keyframes vppen{0%{left:2%;opacity:1}92%{opacity:1}100%{left:96%;opacity:0}}
+@keyframes vpbob{to{transform:translateY(-12px)}}
+@keyframes vpdr{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#vpmx b{clip-path:none;animation:none!important}#vpmx i{display:none}#vpmx path{stroke-dashoffset:0}}
+</style>
+<script>(()=>{const d=new Date(),m=d.getMonth(),n=d.getDate(),I=document.getElementById('intro');let off=0;try{off=localStorage.getItem('vp_festive')=='off'}catch(e){}
+if(off||!I||!(m==11||(m==0&&n<=6)))return;window.VPXM=1;
+const e=document.createElement('div');e.id='vpmx';e.innerHTML='<b>'+(m==0?'Happy New Year':'Merry Christmas')+'</b><i></i><svg viewBox="0 0 300 16" preserveAspectRatio="none"><path pathLength="1" d="M4 10C70 0 130 16 190 8S270 2 296 6"/></svg>';I.appendChild(e);
+const go=()=>e.classList.add('go');Promise.race([document.fonts?document.fonts.load('40px "Great Vibes"'):0,new Promise(r=>setTimeout(r,900))]).then(go,go)})();</script>
+
 
 <div id="auth" class="hide"><div class="vis"><div id="sl"></div><div class="cap"><h3 id="ct"></h3><p id="cg"></p><div class="seg" id="sg"></div></div></div>
 <div class="fm"><div class="card"><div class="brand"><svg viewBox="0 0 100 100"><use href="#vpm"/></svg><span class="wmk"><b>VENUS</b>PRIME</span></div>
@@ -1045,12 +1099,12 @@ const UL=()=>W.kind=='series'?['Season','Episode']:['Volume','Part'];
 const sel=(p,o,v)=>`<select data-b="${p}">${o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${esc(a)}"${a==v?' selected':''}>${esc(b)}</option>`}).join('')}</select>`;
 const dz=(c,p,f,l)=>f?`<label class="dz ${c}" style="background-image:url(${objUrl(f)})"><input type="file" hidden accept="image/*" data-fi="img:${p}"></label>`:`<div class="dz ${c} em"><b class="dzt">${esc(l)}</b><span class="dzh">Drop an image here</span><div class="dzb"><label class="dzf">Choose from device<input type="file" hidden accept="image/*" data-fi="img:${p}"></label><button type="button" class="pzb" data-pz>Paste</button></div></div>`;
 const chip=(k,n,s)=>`<button class="${s.has(n)?'on':''}" data-sa="chip:${k}:${esc(n)}">${esc(n)}</button>`;
-const vrow=(p,v,rm)=>`<div class="rowc">${v.mode=='file'?`<label class="sbtn">${v.file?esc(v.file.name)+' ('+(v.file.size/1048576).toFixed(0)+' MB)':'Choose video file'}<input type="file" hidden accept="video/*,.mkv" data-fi="vid:${p}"></label>`:`<input class="gr1" data-b="${p}.url" value="${esc(v.url)}" placeholder="https://archive.org/download/item/movie.mp4">`}${sel(p+'.mode',[['file','Upload to Internet Archive'],['link','Link a hosted file']],v.mode)}${sel(p+'.q',QL,v.q)}${rm?`<button class="sbtn" data-sa="${rm}">Remove</button>`:''}${v.up?upRow(v.up):''}${v.mode=='file'&&v.file?`<div class="xrw"><span class="tqb"><b class="${v.q=='SD'?'lo':''}">${v.q}</b>${v.w?v.w+'x'+v.h+' detected':'detected from file'}</span>${(v.xr||[]).map((x,i)=>`<span class="tqb xr"><b>${x.q}</b>${x.w?x.w+'x'+x.h+' · ':''}${(x.file.size/1048576).toFixed(0)} MB<button class="sbtn" data-sa="rmxr:${p}:${i}">Remove</button>${x.up?upRow(x.up):''}</span>`).join('')}<label class="sbtn">+ Add other resolution<input type="file" hidden accept="video/*,.mkv" data-fi="xr:${p}"></label></div>`:''}${v.warn?'<small class="err" style="flex-basis:100%;margin:0">This MP4 is not streaming-optimised, so it may buffer. Fix it with: ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4</small>':''}</div>`;
+const vrow=(p,v,rm)=>`<div class="rowc">${v.mode=='file'?`<label class="sbtn">${v.file?esc(v.file.name)+' ('+(v.file.size/1048576).toFixed(0)+' MB)':'Choose video file'}<input type="file" hidden accept="video/*,.mkv" data-fi="vid:${p}"></label>`:`<input class="gr1" data-b="${p}.url" value="${esc(v.url)}" placeholder="https://example.com/movie.mp4">`}${sel(p+'.mode',[['file','Upload to cloud storage'],['link','Link a hosted file']],v.mode)}${sel(p+'.q',QL,v.q)}${rm?`<button class="sbtn" data-sa="${rm}">Remove</button>`:''}${v.up?upRow(v.up):''}${v.mode=='file'&&v.file?`<div class="xrw"><span class="tqb"><b class="${v.q=='SD'?'lo':''}">${v.q}</b>${v.w?v.w+'x'+v.h+' detected':'detected from file'}</span>${(v.xr||[]).map((x,i)=>`<span class="tqb xr"><b>${x.q}</b>${x.w?x.w+'x'+x.h+' · ':''}${(x.file.size/1048576).toFixed(0)} MB<button class="sbtn" data-sa="rmxr:${p}:${i}">Remove</button>${x.up?upRow(x.up):''}</span>`).join('')}<label class="sbtn">+ Add other resolution<input type="file" hidden accept="video/*,.mkv" data-fi="xr:${p}"></label></div>`:''}${v.warn?'<small class="err" style="flex-basis:100%;margin:0">This MP4 is not streaming-optimised, so it may buffer. Fix it with: ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4</small>':''}</div>`;
 const vlist=()=>W.kind=='movie'?W.vids:W.seasons.flatMap(s=>s.eps.map(e=>e.vid));
 const s0=()=>`<div class="fld"><label class="f w2">Title<input data-b="title" value="${esc(W.title)}" placeholder="Name of the movie or series"></label><label class="f">Category${sel('kind',[['movie','Movie'],['series','Series'],['volume','Volumes']],W.kind)}</label><label class="f">Age rating${sel('age',RATE.map(r=>r[0]).filter(r=>!W.tags.has('Kids')||AGE(r)<=KIDMAX),W.age)}</label><div class="cmf w2 kfr"><label><input type="checkbox" data-b="kidsOK"${W.tags.has('Kids')?' checked':''}><span><b>Kids-friendly</b> Shows in Kids profiles. Rating is limited to All or 7+ and the Kids tag is added for you.</span></label></div><label class="f w2">Synopsis<textarea data-b="synopsis">${esc(W.synopsis)}</textarea></label><label class="f">Year<input type="number" data-b="year" value="${W.year}"></label>${W.kind=='movie'?`<label class="f">Runtime (minutes)<input type="number" data-b="runtime" value="${esc(W.runtime)}"></label>`:''}<label class="f">Language<input data-b="lang" value="${esc(W.lang)}"></label><div class="f w2 cty">Country <span style="opacity:.7">(search, pick up to 4)</span><div class="ctyb"><span id="ctyc"></span><input id="ctyq" autocomplete="off" spellcheck="false"></div><div class="ctyl hide" id="ctyl"></div></div><label class="f">Region${sel('region',REG,W.region)}</label><label class="f">Licence${sel('license',LIC,W.license)}</label>${window.vxAtBlock?window.vxAtBlock(W.tid,W.license):''}${isMaker()?`<div class="cmf w2"><label><input type="checkbox" data-b="ai"${W.ai?' checked':''}>AI-generated or AI-assisted. Show it in the AI Hub with an AI badge.</label>${W.ai?`<input data-b="aiTools" value="${esc(W.aiTools||'')}" placeholder="Made with (optional), e.g. Veo, Kling, Sora">`:''}</div>`:''}<label class="f w2" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-b="rights" style="width:auto;margin-top:3px"${W.rights?' checked':''}>I own this work or have the right to share it, and it carries no copyright claim.</label></div>`;
 const s1=()=>`<h3 class="h3">Tags</h3><p class="mu0">Pick everything that fits, or add your own.</p>${tagHtml()}<div class="rowc" style="margin-top:14px"><input id="nt" class="gr1" placeholder="Custom tag"><button class="sbtn" data-sa="newtag">Add tag</button></div>${window.AUR?AUR.wiz():''}<h3 class="h3">Viewer discretion</h3>${W.tags.has('Kids')?'<p class="mu0">Not needed for Kids titles.</p>':`<div class="chs">${ADV.map(n=>chip('adv',n,W.adv)).join('')}</div>`}`;
 const s2=()=>`${ordB()}<h3 class="h3">Artwork</h3><p class="mu0">Upload one image and it fills both the poster and the landscape. To use different pictures, upload a second image on either side. Drag the poster to choose its centre of interest.</p><div class="art"><div><h4 class="gh4" style="padding:0 0 8px">Poster (2:3)</h4>${W.poster?`<div class="dz p fx" id="pfx" style="background-image:url(${objUrl(W.poster)});background-position:${W.px}% ${W.py}%"><label class="rpl">Replace<input type="file" hidden accept="image/*" data-fi="img:poster"></label><span class="fxh">Drag to reposition${W.pAuto?' · same image as landscape':''}</span></div><button class="sbtn" style="margin-top:10px" data-sa="pfxreset">Centre</button>`:dz('p','poster',null,'Choose poster')}</div><div><h4 class="gh4" style="padding:0 0 8px">Landscape (16:9)</h4>${dz('b','back',W.back,'Choose landscape image')}${W.bAuto?'<small class="mu0" style="display:block;margin-top:8px">Using the same image as the poster. Choose another to replace it.</small>':''}</div></div>${frameBox()}`;
-const s3=()=>`<h3 class="h3">Trailers</h3><p class="mu0">Add as many as you like, up to 4 minutes (240 seconds) each. Quality is detected from the file. They upload to Internet Archive in the background as soon as you add them.</p>${W.trailers.map((t,i)=>`<div class="rowc"><input class="gr1" data-b="trailers.${i}.label" value="${esc(t.label)}"><span class="tqb">${t.q?`<b class="${t.q=='SD'?'lo':''}">${t.q}</b>`:''}${t.w?`${t.w}x${t.h} · `:''}${tf(t.dur)}${t.mb?` · ${t.mb.toFixed(1)} MB`:''}${t.q=='SD'?'<i>Low resolution. 720p or higher looks best.</i>':''}</span><button class="sbtn" data-sa="rmtr:${i}">Remove</button>${t.up?upRow(t.up):''}</div>`).join('')}<label class="sbtn">+ Add trailer<input type="file" hidden accept="video/*" data-fi="trailer:"></label>`;
+const s3=()=>`<h3 class="h3">Trailers</h3><p class="mu0">Add as many as you like, up to 4 minutes (240 seconds) each. Quality is detected from the file. They upload to cloud storage in the background as soon as you add them.</p>${W.trailers.map((t,i)=>`<div class="rowc"><input class="gr1" data-b="trailers.${i}.label" value="${esc(t.label)}"><span class="tqb">${t.q?`<b class="${t.q=='SD'?'lo':''}">${t.q}</b>`:''}${t.w?`${t.w}x${t.h} · `:''}${tf(t.dur)}${t.mb?` · ${t.mb.toFixed(1)} MB`:''}${t.q=='SD'?'<i>Low resolution. 720p or higher looks best.</i>':''}</span><button class="sbtn" data-sa="rmtr:${i}">Remove</button>${t.up?upRow(t.up):''}</div>`).join('')}<label class="sbtn">+ Add trailer<input type="file" hidden accept="video/*" data-fi="trailer:"></label>`;
 const s4=()=>{if(W.kind=='movie')return`${ordB()}<h3 class="h3">Video files</h3><p class="mu0">One file per quality. Quality is detected from the file and you can change it.</p>${W.vids.map((v,i)=>vrow('vids.'+i,v,W.vids.length>1?'rmvid:'+i:'')).join('')}<button class="sbtn" data-sa="addvid">+ Add another quality</button>`;
 const[a,b]=UL();return ordB()+W.seasons.map((s,si)=>`<div class="rowc" style="background:none;padding:0;margin-top:18px"><input class="gr1" data-b="seasons.${si}.title" value="${esc(s.title)}" style="font-weight:700">${W.seasons.length>1?`<button class="sbtn" data-sa="rmseason:${si}">Remove ${a.toLowerCase()}</button>`:''}</div>${s.eps.map((e,ei)=>{const p=`seasons.${si}.eps.${ei}`;return`<div class="ep2"><div>${dz('t',p+'.thumb',e.thumb,'Thumbnail')}${e.vid.file?`<button class="sbtn" style="margin-top:8px;width:100%" data-sa="frme:${si}.${ei}">Frame from video</button>`:''}</div><div class="fld" style="gap:10px"><label class="f w2">${b} ${ei+1} title<input data-b="${p}.title" value="${esc(e.title)}"></label><label class="f w2">Description<textarea data-b="${p}.synopsis">${esc(e.synopsis)}</textarea></label><div class="w2" style="grid-column:1/-1">${vrow(p+'.vid',e.vid)}</div><div class="w2" style="grid-column:1/-1">${mkBtn(p,e)}</div><label class="f">Intro starts (sec)<input type="number" data-b="${p}.intro_start" value="${esc(e.intro_start)}"></label><label class="f">Intro ends (sec)<input type="number" data-b="${p}.intro_end" value="${esc(e.intro_end)}"></label><label class="f">Credits start (sec)<input type="number" data-b="${p}.credits_start" value="${esc(e.credits_start)}"></label><label class="f">Credits end (sec)<input type="number" data-b="${p}.credits_end" value="${esc(e.credits_end)}"></label>${s.eps.length>1?`<div><button class="sbtn" data-sa="rmep:${si}.${ei}">Remove ${b.toLowerCase()}</button></div>`:''}</div></div>`}).join('')}<button class="sbtn" data-sa="addep:${si}">+ Add ${b.toLowerCase()}</button>`).join('')+`<div style="margin-top:20px"><button class="sbtn" data-sa="addseason">+ Add ${a.toLowerCase()}</button></div>`};
 const s5=()=>`<h3 class="h3">Release</h3><div class="chs">${[['publish','Publish now'],['draft','Save as draft'],['soon','Coming soon']].map(([k,n])=>`<button class="${W.when==k?'on':''}" data-sa="when:${k}">${n}</button>`).join('')}</div>${W.when=='soon'?`<label class="f" style="margin-top:14px;max-width:320px">Release date and time<input type="datetime-local" data-b="date" value="${W.date}"></label><p class="mu0" style="margin-top:8px">It shows as Coming soon until then.</p>`:''}${W.kind!='movie'?`<div class="cmf"><label><input type="checkbox" data-b="coming"${W.coming?' checked':''}>More ${W.kind=='volume'?'volumes':'episodes or seasons'} are coming. Show viewers a "coming" button.</label><input data-b="note" value="${esc(W.note)}" placeholder="Optional note, e.g. New episodes every Friday" maxlength="80"></div>`:''}<h3 class="h3">Summary</h3><div class="tk"><div><b>${esc(W.title)}</b>, ${W.kind}, rated ${W.age}. ${W.tags.size} tags, ${W.trailers.length} trailers, ${vlist().filter(v=>v.file||v.url.trim()).length} video files.</div></div>`;
@@ -1076,7 +1130,7 @@ rr()}
 async function loadTags(){try{const[a,b]=await Promise.all([sb.from('tags').select('id,name').order('name'),sb.from('advisories').select('id,name').order('id')]);if(a.data&&a.data.length){TAGMAP={};a.data.forEach(r=>TAGMAP[r.name]=r.id);TAGS=a.data.map(r=>r.name)}EXTRA_TAGS.forEach(n=>{if(!TAGS.includes(n))TAGS.push(n)});TAGS.sort((x,y)=>x.localeCompare(y));if(b.data&&b.data.length){ADVMAP={};b.data.forEach(r=>ADVMAP[r.name]=r.id);ADV=b.data.map(r=>r.name)}}catch(e){}render()}
 async function newTag(){const n=$('#nt').value.trim();if(!n)return;if(!TAGMAP[n]){const r=await sb.from('tags').insert({name:n,slug:slug(n),kind:'genre'}).select().single();if(r.error)return toast(r.error.message);TAGMAP[n]=r.data.id;TAGS.push(n)}W.tags.add(n);render()}
 /* uploads */
-const xhr=(m,u,h,body,onp)=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open(m,u);Object.entries(h||{}).forEach(([k,v])=>x.setRequestHeader(k,v));if(onp)x.upload.onprogress=e=>e.lengthComputable&&onp(Math.round(e.loaded/e.total*100));x.onload=()=>x.status<300?res(x.responseText):rej(new Error('Upload failed ('+x.status+'). '+x.responseText.slice(0,160)));x.onerror=()=>rej(new Error('The upload was blocked or the connection dropped (often CORS). If this is Internet Archive, use "Link a hosted file" for now.'));x.send(body)});
+const xhr=(m,u,h,body,onp)=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open(m,u);Object.entries(h||{}).forEach(([k,v])=>x.setRequestHeader(k,v));if(onp)x.upload.onprogress=e=>e.lengthComputable&&onp(Math.round(e.loaded/e.total*100));x.onload=()=>x.status<300?res(x.responseText):rej(new Error('Upload failed ('+x.status+'). '+x.responseText.slice(0,160)));x.onerror=()=>rej(new Error('The upload was blocked or the connection dropped (often CORS). If this is cloud storage, use "Link a hosted file" for now.'));x.send(body)});
 const rr=()=>stTab=='eps'?aeDraw():render(),prog=(t,p)=>{const a=$('#tkt');if(!a)return;a.textContent=t;$('#tkb').style.width=(p||0)+'%'},okl=t=>$('#tkl').insertAdjacentHTML('beforeend',`<div>${ic('check')} ${esc(t)}</div>`);
 async function toStore(bucket,file,name,label){const tok=(await sb.auth.getSession()).data.session.access_token,path=`${U.id}/${Date.now()}-${name}.${(file.name.split('.').pop()||'bin').toLowerCase()}`;
 if(MEDIA){const to=`${MEDIA}/${bucket}/${path}`;await xhr('PUT',to,{Authorization:'Bearer '+tok,'Content-Type':file.type||'application/octet-stream'},file,p=>prog(label,p));return to}
@@ -1089,7 +1143,7 @@ fmtT=x=>!isFinite(x)||x<=0?'--':x<60?Math.ceil(x)+'s':x<3600?Math.floor(x/60)+'m
 jSpeed=j=>{const a=j.sm;if(j.state!='up'||a.length<2)return 0;const f=a[0],l=a[a.length-1],dt=(l[0]-f[0])/1000;return dt>.5?Math.max(0,(l[1]-f[1])/dt):0},
 upRow=j=>`<span class="upi" data-uj="${j.id}"><u><i></i></u><em></em></span>`,
 vident=(tid,eid)=>'vp-'+tid.slice(0,8)+(eid?'-'+eid.slice(0,6):''),
-keys=()=>{const c=SET();if(!c.iaA||!c.iaS)throw new Error('Add your Internet Archive keys in Settings first, or choose "Link a hosted file".')};
+keys=()=>{const c=SET();if(!c.iaA||!c.iaS)throw new Error('Add your cloud storage keys in Settings first, or choose "Link a hosted file".')};
 /* v42: resumable uploads. Large files go up in parts, so a dropped connection only repeats the current part. */
 const UPMIN=5242880,sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function md5(buf){const b=new Uint8Array(buf),n=b.length,w=new Uint32Array(((n+8>>>6)+1)*16);for(let i=0;i<n;i++)w[i>>2]|=b[i]<<(i%4*8);w[n>>2]|=128<<(n%4*8);w[w.length-2]=n*8>>>0;w[w.length-1]=Math.floor(n/536870912);
@@ -1107,20 +1161,20 @@ upPc=j=>j.total?Math.floor(j.loaded/j.total*100):0,
 upMark=(j,l)=>{const n=Date.now();j.lastP=n;j.loaded=l;j.sm.push([n,l]);while(j.sm.length>2&&n-j.sm[0][0]>6000)j.sm.shift();upPaint()};
 function upStop(j){if(!j.stopped)return false;j.state='abort';j.no(new Error('cancelled'));upPaint(1);return true}
 function upOK(j){j.state='done';j.loaded=j.total;j.err='';j.ok();upPaint(1)}
-async function upWhy(){try{const r=await fetch(`${window.IA_S3||'https://s3.us.archive.org'}/?check_limit=1&accesskey=${encodeURIComponent(SET().iaA||'')}&bucket=kinetix-test`,{cache:'no-store',signal:AbortSignal.timeout(8000)}),t=await r.text();return/"over_limit"\s*:\s*1/.test(t)?'Internet Archive says it is overloaded right now.':'Internet Archive is reachable (reply '+r.status+'), but it stopped this upload.'}catch(e){return'This browser cannot reach s3.us.archive.org right now.'}}
+async function upWhy(){try{const r=await fetch(`${window.IA_S3||'https://s3.us.archive.org'}/?check_limit=1&accesskey=${encodeURIComponent(SET().iaA||'')}&bucket=kinetix-test`,{cache:'no-store',signal:AbortSignal.timeout(8000)}),t=await r.text();return/"over_limit"\s*:\s*1/.test(t)?'Cloud storage says it is overloaded right now.':'Cloud storage is reachable (reply '+r.status+'), but it stopped this upload.'}catch(e){return'This browser cannot reach s3.us.archive.org right now.'}}
 async function upFail(j,r,sent){const at=sent!=null?sent:j.loaded,pc=j.total?Math.floor(at/j.total*100):0;let m;
 if(!r.s&&navigator.onLine){j.state='check';upPaint(1);m=(at?'The upload stopped at '+pc+'%. ':'The upload could not start: no data got through. ')+await upWhy();if(upStop(j))return}
-else m=r.s>=500&&r.s!=503?'Internet Archive had a server error.':upNice(r.s,r.t);
+else m=r.s>=500&&r.s!=503?'Cloud storage had a server error.':upNice(r.s,r.t);
 j.state='err';j.err=m+(j.mp&&j.loaded?' Retry continues from '+upPc(j)+'%.':'')+' [code '+r.s+' at '+pc+'%, '+(j.mp?'parts':'single')+']';j.no(new Error(j.err));upPaint(1)}
 function upOneNow(j){j.noParts=1;j.mp=null;j.loaded=0;j.clearN=0;j.q503=0;j.err='';j.state='up';return upOne(j)}
 const upQ=j=>{j.q503=j.q503||Date.now();return Date.now()-j.q503<10800000};
-/* Internet Archive says its upload queue is full (503 SlowDown). Nothing is re-sent: wait until its own check says it is clear, then carry on. */
+/* cloud storage says its upload queue is full (503 SlowDown). Nothing is re-sent: wait until its own check says it is clear, then carry on. */
 function upQueue(j){if(j.qw)return j.qw;return j.qw=(async()=>{const back=j.state,t0=Date.now();j.state='wait';let k=0;
- try{for(;;){const ms=window.UP_Q||Math.min(60,15+k*5);for(let s=ms;s>0&&!j.stopped;s--){j.err=(j.qs||'Internet Archive refused this step (SlowDown).')+' Your file is safe. Checking again in '+s+'s (waiting '+Math.floor((Date.now()-t0)/60000)+' min so far)';upPaint(1);await sleep(1000)}
- if(j.stopped)return false;k++;let over=0;try{const r=await fetch(`${window.IA_S3||'https://s3.us.archive.org'}/?check_limit=1&accesskey=${encodeURIComponent(SET().iaA||'')}&bucket=${encodeURIComponent(j.ident)}`,{cache:'no-store',signal:AbortSignal.timeout(8000)});over=/"over_limit"\s*:\s*1/.test(await r.text())?1:0;j.qs=over?'Internet Archive reports its upload queue is full.':'Internet Archive reports its queue is clear but still refused this step.';j.clearN=over?0:(j.clearN||0)+1}catch(e){j.qs='Could not read Internet Archive\u2019s status.'}
+ try{for(;;){const ms=window.UP_Q||Math.min(60,15+k*5);for(let s=ms;s>0&&!j.stopped;s--){j.err=(j.qs||'Cloud storage refused this step (SlowDown).')+' Your file is safe. Checking again in '+s+'s (waiting '+Math.floor((Date.now()-t0)/60000)+' min so far)';upPaint(1);await sleep(1000)}
+ if(j.stopped)return false;k++;let over=0;try{const r=await fetch(`${window.IA_S3||'https://s3.us.archive.org'}/?check_limit=1&accesskey=${encodeURIComponent(SET().iaA||'')}&bucket=${encodeURIComponent(j.ident)}`,{cache:'no-store',signal:AbortSignal.timeout(8000)});over=/"over_limit"\s*:\s*1/.test(await r.text())?1:0;j.qs=over?'Cloud storage reports its upload queue is full.':'Cloud storage reports its queue is clear but still refused this step.';j.clearN=over?0:(j.clearN||0)+1}catch(e){j.qs='Could not read cloud storage\u2019s status.'}
  if(!over||Date.now()-t0>10800000)return true}}finally{if(!j.stopped)j.state=back=='wait'?'up':back;j.err='';j.qw=null}})()}
 function upSlow(){UQ.slow=1;UQ.max=Math.min(UQ.max,2);clearTimeout(UQ.slowT);UQ.slowT=setTimeout(()=>{UQ.slow=0;UQ.max=4},600000)}
-async function upPause(j,n,busy){const back=j.state;j.state='wait';for(let k=Math.min(busy?90:(window.UP_BACK||30),2**n);!j.stopped&&(k>0||!navigator.onLine);k--){const at=j.loaded?'Will resume from '+upPc(j)+'%':'Will try again';j.err=navigator.onLine?(busy?'Internet Archive is busy (SlowDown). Trying again in '+Math.max(1,k)+'s':'Connection dropped. '+at+' in '+Math.max(1,k)+'s'):'You are offline. '+at+' when your internet is back.';upPaint(1);await sleep(1000)}
+async function upPause(j,n,busy){const back=j.state;j.state='wait';for(let k=Math.min(busy?90:(window.UP_BACK||30),2**n);!j.stopped&&(k>0||!navigator.onLine);k--){const at=j.loaded?'Will resume from '+upPc(j)+'%':'Will try again';j.err=navigator.onLine?(busy?'Cloud storage is busy (SlowDown). Trying again in '+Math.max(1,k)+'s':'Connection dropped. '+at+' in '+Math.max(1,k)+'s'):'You are offline. '+at+' when your internet is back.';upPaint(1);await sleep(1000)}
 if(!j.stopped){j.state=back;j.err='';j.sm=[];upPaint(1)}}
 /* the normal upload, used first */
 async function upOne(j){for(let n=0;;){j.state='up';j.loaded=0;j.sm=[];j.lastP=Date.now();const r=await upReq(j,'PUT',upUrl(j),upMeta(j),j.file,l=>upMark(j,l),900000);if(upStop(j))return;if(upGood(r))return upOK(j);
@@ -1191,12 +1245,12 @@ if(r.error)return toast(/trailers_duration_s_check/.test(r.error.message)?'Run t
 if(DBM[tid])(DBM[tid].trailers=DBM[tid].trailers||[]).push(r.data);toast('Trailer added'+(q?' · '+q:''));try{loadFresh()}catch(e){}};i.click()}
 function upTr(tr){upAbort(tr);keys();tr.up=upJob({file:tr.file,ident:vident(W.tid)+'-trailers',fn:Date.now().toString(36)+'-'+tr.file.name.replace(/[^\w.\-]+/g,'_'),title:(W.title||'')+' trailers'});return tr.up}
 function upPaint(f){const n=Date.now();if(!f&&n-UQ.lp<200)return;UQ.lp=n;const J=[...UQ.jobs].filter(j=>j.state!='abort'),live=J.filter(j=>j.state!='done');
-J.forEach(j=>{$$(`[data-uj="${j.id}"]`).forEach(e=>{const p=j.total?Math.floor(j.loaded/j.total*100):0;e.firstChild.firstChild.style.width=(j.state=='done'?100:p)+'%';e.lastChild.textContent=j.state=='done'?'Uploaded':j.state=='err'||j.state=='wait'?j.err:j.state=='check'?(j.mp?'Finishing up…':'Checking whether it already arrived…'):j.state=='queued'?'Waiting for a free upload slot':p+'%  ·  '+fmtB(jSpeed(j))+'/s'+(j.busy>Date.now()?' · Internet Archive is busy, waiting a moment…':'')})});
+J.forEach(j=>{$$(`[data-uj="${j.id}"]`).forEach(e=>{const p=j.total?Math.floor(j.loaded/j.total*100):0;e.firstChild.firstChild.style.width=(j.state=='done'?100:p)+'%';e.lastChild.textContent=j.state=='done'?'Uploaded':j.state=='err'||j.state=='wait'?j.err:j.state=='check'?(j.mp?'Finishing up…':'Checking whether it already arrived…'):j.state=='queued'?'Waiting for a free upload slot':p+'%  ·  '+fmtB(jSpeed(j))+'/s'+(j.busy>Date.now()?' · cloud storage is busy, waiting a moment…':'')})});
 let d=$('#upd');if(!J.length){d&&d.classList.remove('on');return}
 if(!d){d=document.createElement('div');d.id='upd';d.innerHTML='<div class="uph"><b id="upt"></b><span id="upn"></span><button type="button" id="upm" aria-label="Minimise upload panel"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div><div class="upbar"><i id="upb"></i></div><div class="ups"><span id="upp"></span><span id="ups"></span><span id="upe"></span></div><div id="upl"></div>';try{const s=localStorage.getItem('vp_upmn');if(s=='1'||(s==null&&innerWidth<700))d.classList.add('mn')}catch(e){}document.body.appendChild(d)}
 const tot=J.reduce((a,j)=>a+j.total,0),ld=J.reduce((a,j)=>a+j.loaded,0),sp=J.reduce((a,j)=>a+jSpeed(j),0);UQ.sp=live.length?(UQ.sp?UQ.sp*.7+sp*.3:sp):0;
 const pct=tot?Math.floor(ld/tot*100):0,err=J.find(j=>j.state=='err');d.classList.add('on');d.classList.toggle('dn',!live.length);
-$('#upt').textContent=err?'Upload problem':live.length?'Uploading to Internet Archive':'All uploads finished';$('#upn').textContent=live.length?(d.classList.contains('mn')?pct+'% \u00b7 '+(UQ.sp?fmtB(UQ.sp)+'/s \u00b7 ':''):'')+live.length+' file'+(live.length>1?'s':'')+' left':(d.classList.contains('mn')?pct+'%':'');
+$('#upt').textContent=err?'Upload problem':live.length?'Uploading to cloud storage':'All uploads finished';$('#upn').textContent=live.length?(d.classList.contains('mn')?pct+'% \u00b7 '+(UQ.sp?fmtB(UQ.sp)+'/s \u00b7 ':''):'')+live.length+' file'+(live.length>1?'s':'')+' left':(d.classList.contains('mn')?pct+'%':'');
 $('#upb').style.width=pct+'%';$('#upp').textContent=pct+'%';$('#ups').textContent=live.length?(UQ.sp?fmtB(UQ.sp)+'/s':'measuring'):fmtB(tot);$('#upe').textContent=live.length&&UQ.sp?'About '+fmtT((tot-ld)/UQ.sp)+' left':'';
 const LH=J.slice(-4).map(j=>`<div><span>${esc(j.file.name)}</span><em style="font-style:normal">${j.state=='done'?'Done':j.state=='err'?'Failed':j.state=='check'?'Checking':j.state=='wait'?'Retrying':j.state=='queued'?'Queued':Math.floor(j.loaded/j.total*100)+'%'}${j.state=='err'?`<button data-ur="${j.id}">Retry</button>`:''}</em>${j.state=='err'||j.state=='wait'?`<small class="uperr">${esc(j.err)}</small>`:''}</div>`).join('');if(UQ.lh!==LH){UQ.lh=LH;$('#upl').innerHTML=LH}
 if(!live.length){clearTimeout(UQ.hide);UQ.hide=setTimeout(()=>{const x=$('#upd');if(x&&![...UQ.jobs].some(j=>j.state!='done'))x.classList.remove('on')},4500)}
@@ -1221,14 +1275,14 @@ if(d.teaser){}else if(d.kind=='movie'){{const vl=d.vids.filter(v=>v.file||v.url.
 else{const TM=new Map();await Promise.all(d.seasons.flatMap(s=>s.eps).filter(e=>e.thumb).map(async e=>TM.set(e,await upImg(e.thumb,'thumbnail'))));for(const[si,s]of d.seasons.entries()){const sr=chk(await sb.from('seasons').insert({title_id:t.id,number:si+1,title:s.title}).select().single());
 for(const[ei,e]of s.eps.entries()){const th=TM.get(e)||null;const er=chk(await sb.from('episodes').insert({id:e.id,title_id:t.id,season_id:sr.id,number:ei+1,title:e.title,synopsis:e.synopsis,thumb_url:th,intro_start:num(e.intro_start),intro_end:num(e.intro_end),credits_start:num(e.credits_start),...(num(e.credits_end)?{credits_end:num(e.credits_end)}:{}),status:'published'}).select().single());e.vid._url=await putVideo(e.vid,t,er,s.title+', '+e.title);await capUnit(t,er,[e.vid]);spEnqUnit(t,er,[e.vid],d.title+' · '+e.title)}}}
 chk(await sb.from('titles').update({status:st,release_at:(d.teaser||d.when=='soon')&&d.date?new Date(d.date).toISOString():null}).eq('id',t.id));prog('Done',100);d.sub=0;
-z.insertAdjacentHTML('beforeend',`<p class="mu0" style="margin-top:16px">${st=='published'?'Your title is live.':st=='scheduled'?(d.teaser?'Your trailer is live under Coming soon. Add the video later from My titles.':'Your release is scheduled.'):'Saved as a draft.'}</p><button class="pb" data-sa="again">Go to My titles</button><div id="cpl" style="margin-top:18px"></div>`);loadFresh();if(CAPQ)capPoll(t.id)}
+z.insertAdjacentHTML('beforeend',`<p class="mu0" style="margin-top:16px">${st=='published'?(setTimeout(()=>window.vpFb&&vpFb(),1500),'Your title is live.'):st=='scheduled'?(d.teaser?'Your trailer is live under Coming soon. Add the video later from My titles.':'Your release is scheduled.'):'Saved as a draft.'}</p><button class="pb" data-sa="again">Go to My titles</button><div id="cpl" style="margin-top:18px"></div>`);loadFresh();if(CAPQ)capPoll(t.id)}
 catch(e){d.sub=0;z.insertAdjacentHTML('beforeend',`<p class="err">${esc(e.message||e)}</p><p class="mu0">Whatever uploaded before the error is kept as an unfinished title in My titles. Delete it there and try again.</p><button class="sbtn" data-sa="tab:titles">Go to My titles</button>`)}}
 /* tabs */
 async function tTitles(){const z=$('#wz');z.innerHTML='<p class="mu0">Loading</p>';const r=await (()=>{const q=sb.from('titles').select('id,title,kind,status,release_at,poster_url,aura,created_by');return(P&&(P.role=='developer'||P.role=='director')?q.or('created_by.eq.'+U.id+',status.eq.hidden'):q.eq('created_by',U.id)).order('created_at',{ascending:false})})();
 if(r.error)return z.innerHTML=`<p class="err">${esc(r.error.message)}</p>`;
 const RQ={};try{const vr=await sb.from('video_sources').select('title_id,quality').in('title_id',r.data.map(t=>t.id));(vr.data||[]).forEach(x=>(RQ[x.title_id]=RQ[x.title_id]||new Set()).add(x.quality))}catch(e){}
 z.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 class="h3" style="margin:0">My titles</h3><button class="sbtn" data-ex="creators">Creators and credits</button></div>'+(r.data.length?r.data.map(t=>`<div class="tl"><img src="${esc(t.poster_url||'')}" alt=""><div class="gr1"><b>${esc(t.title)}</b>${RQ[t.id]?`<div class="rsc">${[...RQ[t.id]].sort((a,b)=>QR[b]-QR[a]).map(q=>`<i class="${QR[q]>=3?'u':''}">${esc(q)}</i>`).join('')}</div>`:''}<div class="mu0" style="margin:0">${t.kind}${t.status=='scheduled'&&t.release_at?', releases '+new Date(t.release_at).toLocaleString():''}${t.status=='hidden'?' \u00b7 unpublished'+(t.aura&&t.aura.td?' '+new Date(t.aura.td.at).toLocaleDateString()+(t.aura.td.why?': '+esc(t.aura.td.why):''):'')+(t.created_by&&t.created_by!=U.id?' (another creator)':''):''}</div></div><span class="stt ${t.status}">${t.status=='hidden'?'unpublished':t.status}</span>${t.kind!='movie'?`<button class="sbtn" data-sa="aeopen:${t.id}">Add episodes</button>`:''}<button class="sbtn" data-sa="addtr:${t.id}">+ Trailer</button>${RQ[t.id]?`<button class="sbtn" data-sa="addres:${t.id}">+ Resolution</button>`:''}${t.kind=='movie'&&DBAM[t.id]&&!(DBAM[t.id].video_sources||[]).length?`<button class="sbtn" data-sa="addmain:${t.id}">+ Video</button>`:''}<button class="sbtn" data-sa="kidtog:${t.id}">${DBAM[t.id]&&(DBAM[t.id].tags||[]).includes('Kids')?'Kids: on':'Add to Kids'}</button><button class="sbtn" data-sa="pvg:${t.id}">Previews</button><button class="sbtn" data-crd="${t.id}">${DBAM[t.id]&&DBAM[t.id].attribution?"Credits":"+ Credits"}</button><button class="sbtn" data-sa="awd:${t.id}">Awards</button><button class="sbtn" data-sa="aitog:${t.id}">${DBM[t.id]&&DBM[t.id].is_ai?'AI: on':'Mark as AI'}</button><button class="sbtn" data-sa="pub:${t.id}:${t.status}">${t.status=='published'||t.status=='scheduled'?'Unpublish':t.status=='hidden'?'Republish':'Publish'}</button>${DBAM[t.id]&&((DBAM[t.id].video_sources||[]).length||(DBAM[t.id].episodes||[]).some(e=>(e.video_sources||[]).length))?`<button class="sbtn" data-sa="cc:${t.id}">Compatibility</button>`:''}<button class="sbtn" data-sa="caps:${t.id}">Captions</button>${t.kind!='movie'?`<button class="sbtn" data-em="${t.id}">Manage episodes</button>`:''}${window.AUR?AUR.editBtn(t.id):''}<button class="sbtn" data-sa="del:${t.id}" style="color:#ff8f80">Delete forever</button></div>`).join(''):'<p class="mu0">No titles yet. Start with New upload.</p>')}
-const tSet=()=>{const c=SET();$('#wz').innerHTML=`<h3 class="h3">Storage settings</h3><p class="mu0">Kept only in this browser and never sent to Supabase.</p><div class="fld"><label class="f">Internet Archive access key<input id="s3" value="${esc(c.iaA)}"></label><label class="f">Internet Archive secret<input id="s4" type="password" value="${esc(c.iaS)}"></label></div><div class="bt" style="margin-top:18px"><button class="pb" data-sa="savecfg">Save</button><button class="sbtn" data-sa="testia">Test Internet Archive</button></div><p id="sm" class="err hide"></p><p class="mu0" style="margin-top:16px">Videos and trailers go to Internet Archive. Uploads start in the background as soon as you choose a file, up to three at a time. Posters, backdrops and thumbnails use Supabase Storage.</p>`};
+const tSet=()=>{const c=SET();$('#wz').innerHTML=`<h3 class="h3">Storage settings</h3><p class="mu0">Kept only in this browser and never sent to Supabase.</p><div class="fld"><label class="f">Cloud storage access key<input id="s3" value="${esc(c.iaA)}"></label><label class="f">Cloud storage secret<input id="s4" type="password" value="${esc(c.iaS)}"></label></div><div class="bt" style="margin-top:18px"><button class="pb" data-sa="savecfg">Save</button><button class="sbtn" data-sa="testia">Test cloud storage</button></div><p id="sm" class="err hide"></p><p class="mu0" style="margin-top:16px">Videos and trailers go to cloud storage. Uploads start in the background as soon as you choose a file, up to three at a time. Posters, backdrops and thumbnails use Supabase Storage.</p>`};
 function drawStudio(){$('#stu').innerHTML=`<div class="sh"><a class="logo"><svg viewBox="0 0 100 100"><use href="#vpm"/></svg><span class="wmk"><b>VENUS</b>PRIME</span><small>Studio</small></a><div class="tb">${[['titles','My titles'],['new','New upload'],['eps','Add episodes']].concat(P&&P.role=='developer'?[['cur','Curate'],['ana','Analytics']]:[],[['set','Settings']]).map(([k,n])=>`<button class="${stTab==k?'on':''}" data-sa="tab:${k}">${n}</button>`).join('')}</div><button class="ib" style="margin-left:auto" data-x>${ic('x')}</button></div><div class="sb2"><div class="wz" id="wz"></div></div>`;stTab=='new'?render():stTab=='eps'?tAE():stTab=='titles'?tTitles():stTab=='cur'?tCur():stTab=='ana'?tAna():tSet()}
 function openStudio(){closeAll();heroPaused=1;try{heroOff()}catch(e){}upReset();W=newW();stTab='new';drawStudio();open('#sd');loadTags()}
 async function sa(a){const[k,...r]=a.split(':'),v=r.join(':');if(['pmtog','pmadd','pmdel','anr','ans','anp','sqlcopy','sqlrl','sqlshow'].includes(k))return devAct(k,v);
@@ -1264,14 +1318,14 @@ else if(k=='pub'){const[id,st0]=v.split(':'),live=st0=='published'||st0=='schedu
  else if(st0=='hidden'){if(!staff)return toast('Only a director or developer can republish a taken-down title.');if(!confirm('Republish this title? It returns to the grid exactly as it was.'))return;const a=await gA();delete a.td;up={status:'published',aura:a}}
  else up={status:'published'};
  let r=await sb.from('titles').update(up).eq('id',id);if(r.error&&up.aura&&/aura/i.test(r.error.message)){delete up.aura;r=await sb.from('titles').update(up).eq('id',id)}
- if(r.error)return toast(r.error.message);toast(live?'Unpublished. Nothing was deleted.':'Published');tTitles();loadFresh()} else if(k=='caps')tCaps(v);else if(k=='cgen')cGen(+v);else if(k=='ccan')cCancel(v);else if(k=='ccanall')cCancel(null);else if(k=='cdel')cDel(v);else if(k=='cmode'){W.caps.mode=v;render()}
+ if(r.error)return toast(r.error.message);toast(live?'Unpublished. Nothing was deleted.':'Published');live||window.vpFb&&vpFb();tTitles();loadFresh()} else if(k=='caps')tCaps(v);else if(k=='cgen')cGen(+v);else if(k=='ccan')cCancel(v);else if(k=='ccanall')cCancel(null);else if(k=='cdel')cDel(v);else if(k=='cmode'){W.caps.mode=v;render()}
 else if(k=='del'){const q=await sb.from('titles').select('title').eq('id',v).maybeSingle(),nm=(q.data&&q.data.title)||'this title';
  const typed=prompt('DELETE FOREVER\n\nThis permanently removes "'+nm+'" with all its episodes, captions, ratings and records. It cannot be undone.\nIf you only want it off the site (for example during a copyright review), cancel and use Unpublish instead.\n\nType the title to confirm:','');if(typed===null)return;if(typed.trim().toLowerCase()!=nm.trim().toLowerCase())return toast('The title did not match. Nothing was deleted.');
  const vq=await sb.from('video_sources').select('identifier,file_name,url,provider').eq('title_id',v),files=[],seen=new Set();(vq.data||[]).forEach(x=>{if(x.provider&&x.provider!='archive')return;let id=x.identifier,fn=x.file_name;const m=String(x.url||'').match(/archive\.org\/download\/([^/]+)\/([^?#]+)/);if(m){id=id||decodeURIComponent(m[1]);fn=fn||decodeURIComponent(m[2])}if(id&&fn&&!seen.has(id+'/'+fn)){seen.add(id+'/'+fn);files.push([id,fn])}});
- const failed=[];if(files.length&&confirm('Also delete the '+files.length+' video file(s) from Internet Archive?\n\nOK = delete them too (permanent).\nCancel = keep the files on archive.org and only remove this title from Venus Prime.')){const c=SET();toast('Deleting files from Internet Archive...');for(const[id,fn]of files){try{const r=await fetch('https://s3.us.archive.org/'+encodeURIComponent(id)+'/'+fn.split('/').map(encodeURIComponent).join('/'),{method:'DELETE',headers:{authorization:'LOW '+c.iaA+':'+c.iaS,'x-archive-cascade-delete':'1'}});if(!r.ok&&r.status!=404)failed.push(id)}catch(e){failed.push(id)}}
-  if(failed.length&&!confirm(failed.length+' file(s) could not be removed from Internet Archive ('+[...new Set(failed)].slice(0,3).join(', ')+').\nDelete the Venus Prime records anyway? Those files stay on archive.org until you remove them there.'))return}
+ const failed=[];if(files.length&&confirm('Also delete the '+files.length+' video file(s) from cloud storage?\n\nOK = delete them too (permanent).\nCancel = keep the files on archive.org and only remove this title from Venus Prime.')){const c=SET();toast('Deleting files from cloud storage...');for(const[id,fn]of files){try{const r=await fetch('https://s3.us.archive.org/'+encodeURIComponent(id)+'/'+fn.split('/').map(encodeURIComponent).join('/'),{method:'DELETE',headers:{authorization:'LOW '+c.iaA+':'+c.iaS,'x-archive-cascade-delete':'1'}});if(!r.ok&&r.status!=404)failed.push(id)}catch(e){failed.push(id)}}
+  if(failed.length&&!confirm(failed.length+' file(s) could not be removed from cloud storage ('+[...new Set(failed)].slice(0,3).join(', ')+').\nDelete the Venus Prime records anyway? Those files stay on archive.org until you remove them there.'))return}
  const r=await sb.from('titles').delete().eq('id',v);if(r.error)return toast(r.error.message);toast('Deleted forever'+(failed.length?'. Remove the leftover files on archive.org.':''));tTitles();loadFresh()} else if(k=='savecfg'){localStorage.setItem('kx_cfg',JSON.stringify({iaA:$('#s3').value.trim(),iaS:$('#s4').value.trim()}));toast('Settings saved')}
-else if(k=='testia'){const c=SET(),m=$('#sm');m.className='err';m.textContent='Testing';try{const r=await fetch(`https://s3.us.archive.org/?check_limit=1&accesskey=${encodeURIComponent(c.iaA||'')}&bucket=kinetix-test`);m.className='err ok';m.textContent='Your browser can reach Internet Archive. The first real upload will confirm uploads are allowed. Reply: '+(await r.text()).slice(0,90)}catch(e){m.textContent='Blocked by the browser (CORS). Use "Link a hosted file" for now; uploads will need the Node uploader.'}}}
+else if(k=='testia'){const c=SET(),m=$('#sm');m.className='err';m.textContent='Testing';try{const r=await fetch(`https://s3.us.archive.org/?check_limit=1&accesskey=${encodeURIComponent(c.iaA||'')}&bucket=kinetix-test`);m.className='err ok';m.textContent='Your browser can reach cloud storage. The first real upload will confirm uploads are allowed. Reply: '+(await r.text()).slice(0,90)}catch(e){m.textContent='Blocked by the browser (CORS). Use "Link a hosted file" for now; uploads will need the Node uploader.'}}}
 const stu=$('#stu');
 stu.addEventListener('input',e=>{const t=e.target,b=t.dataset.b;if(b)sp(W,b,t.type=='checkbox'?t.checked:t.value);if(t.id=='aeq'){AEQ=t.value;const q=AEQ.toLowerCase();$('#ael').innerHTML=aeRows(AEL.filter(x=>!q||x.title.toLowerCase().includes(q)))}});
 stu.addEventListener('change',e=>{const t=e.target,b=t.dataset.b;if(b=='kidsOK'){kidsSet(t.checked);rr();return}if(b){sp(W,b,t.type=='checkbox'?t.checked:t.value);if(/\.mode$/.test(b)){const o=gp(W,b.replace(/\.mode$/,''));if(o.mode=='link')upAbort(o);else if(o.file){try{upVid(o)}catch(x){toast(x.message)}}}if(b=='kind'||b=='ai'||b=='teaser'||/\.mode$/.test(b))rr()}if(t.dataset.fi)onFile(t)});
@@ -1315,7 +1369,7 @@ for(const[i,e]of a.eps.entries()){const th=e.thumb?await upImg(e.thumb,'thumbnai
 const er=chk(await sb.from('episodes').insert({id:e.id,title_id:t.id,season_id:sid,number:n0+i+1,title:e.title.trim(),synopsis:e.synopsis,thumb_url:th,intro_start:num(e.intro_start),intro_end:num(e.intro_end),credits_start:num(e.credits_start),...(num(e.credits_end)?{credits_end:num(e.credits_end)}:{}),status:'published'}).select().single());
 (t.episodes=t.episodes||[]).push(er);await putVideo(e.vid,t,er,label+', '+e.title);spEnqUnit(t,er,[e.vid],t.title+' · '+e.title)}
 if(a.coming!==!!t.more_coming||(a.note||'').trim()!==(t.more_coming_note||'')){const r=await sb.from('titles').update({more_coming:a.coming,more_coming_note:(a.note||'').trim()||null}).eq('id',t.id);if(r.error)toast('Saved, but the "coming" button needs the updated venusprime_setup.sql.');else{t.more_coming=a.coming;t.more_coming_note=(a.note||'').trim()}}
-prog('Done',100);W.sub=0;z.insertAdjacentHTML('beforeend',`<p class="mu0" style="margin-top:16px">${a.eps.length} ${en}${a.eps.length>1?'s':''} added to ${esc(t.title)}. Videos can take a few minutes to finish processing on Internet Archive.</p><div class="bt"><button class="pb" data-sa="aeagain:${t.id}">Add more</button><button class="sbtn" data-sa="tab:titles">My titles</button></div>`);loadFresh()}
+prog('Done',100);W.sub=0;z.insertAdjacentHTML('beforeend',`<p class="mu0" style="margin-top:16px">${a.eps.length} ${en}${a.eps.length>1?'s':''} added to ${esc(t.title)}. Videos can take a few minutes to finish processing on cloud storage.</p><div class="bt"><button class="pb" data-sa="aeagain:${t.id}">Add more</button><button class="sbtn" data-sa="tab:titles">My titles</button></div>`);loadFresh()}
 catch(e){W.sub=0;z.insertAdjacentHTML('beforeend',`<p class="err">${esc(e.message||e)}</p><button class="sbtn" data-sa="aeagain:${t.id}">Back</button>`)}}
 /* ===== Live catalogue ===== */
 let DB=[],DBM={},LIVE=false,LV=null,MY=new Set(),WDB=new Set(),PRG={},LP;try{LP=JSON.parse(localStorage.getItem('kx_prog')||'{}')}catch(e){LP={}}
@@ -1350,7 +1404,7 @@ function proTile(live){let mv=0,sr=0,vl=0,ep=0;live.forEach(t=>{if(t.kind=='movi
 const c=[[mv,'Movies'],[sr,'Series'],[ep,'Episodes'],[vl,'Volumes']].filter(x=>x[0]>0),bits=c.map(([n,l])=>n+' '+l.toLowerCase()).join(', ');
 return`<section class="lvb"><div><small>Live on VenusPrime</small><h3>${bits?esc(bits)+',':'Fresh stories,'} <em>and counting.</em></h3><p>New titles land every week. Have a story of your own? Register as a director and publish it here, free.</p><button class="pb" data-cr>Become a director</button></div><div class="vprn">${(c.length?c:[[0,'Titles']]).slice(0,4).map(([n,l])=>`<div><b data-n="${n}">${n}</b><span>${l}</span></div>`).join('')}<div class="lvs" id="lvs"${window.__vpGB?'':' hidden'}><i class="lsd"></i><b id="lsn">${window.__vpGB||''}</b><span>in the VenusPrime vault</span><em id="lsg"${window.__vpTD?'':' hidden'}>${window.__vpTD||''}</em></div></div></section>`}
 function proCount(){const e=document.querySelector('.lvb');if(!e||e.__c)return;e.__c=1;const run=()=>{e.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};if('IntersectionObserver'in window){const io=new IntersectionObserver(a=>{if(a[0].isIntersecting){io.disconnect();run()}});io.observe(e)}}
-function renderLive(){if(!LIVE)return emptyLive();const live=DB.filter(t=>t.status=='published'&&!sensHide(t)),soon=DB.filter(t=>t.status=='scheduled'&&!sensHide(t)),dc=(a,cl,f)=>a.map((t,i)=>dcard(t,cl,f?f(t,i):'')).join('');
+function renderLive(){if(!LIVE)return emptyLive();const live=DB.filter(t=>t.status=='published'&&!sensHide(t)),soon=DB.filter(t=>t.status=='scheduled'),dc=(a,cl,f)=>a.map((t,i)=>dcard(t,cl,f?f(t,i):'')).join('');
 const top=[R(isKid()?"What do you feel like?":"What's the vibe tonight?",(isKid()?KMOODS:MOODS).map(([a,q])=>`<button class="ch" data-q="${q}">${a}</button>`).join(''))],full=[],thin=[];top.push(ogRow(live));
 const put=(n,html,keep,ex)=>{if(!html)return;if(n<3&&!ex)return;if(keep)top.push(html);else full.push(html)},fill=(html,n,min,o)=>html+(n<min&&!isKid()?[...Array(min-n)].map((_,i)=>card((i*3+(o||0))%T.length,'p')).join(''):''),
 cont=Object.values(PRG).concat(Object.values(LP)).filter(p=>!p.done&&p.pos>10&&DBM[p.t]).sort((a,b)=>new Date(b.at)-new Date(a.at)),seen={},cu=cont.filter(p=>!seen[p.t]&&(seen[p.t]=1));
@@ -1360,8 +1414,9 @@ if(live.length){const a=ranked(live.slice(0,24)).slice(0,16);put(a.length,R('New
 {const aw=awRow(live);if(aw)put(aw.n,aw.html,1)}
 PRM.filter(p=>p.row_on).forEach(p=>{const a=ranked(live.filter(t=>(t.promos||[]).some(q=>q.id==p.id)));if(a.length)put(a.length,R(esc(p.name),dc(a.slice(0,16),'p')))});
 put(nai,ai);
-const tr=trendList(),ptn=PRM.some(p=>/trending/i.test(p.name));if(!ptn&&tr.length)put(tr.length,R('Trending now',dc(tr.slice(0,12),'p',(t,i)=>`<em class="rk">#${i+1}</em>`)));{const hs=new Set(ptn?[]:tr.slice(0,12)),lv=lovedList().filter(t=>!hs.has(t));if(lv.length)put(lv.length,R('Most loved',dc(lv.slice(0,12),'p')))}
-if(live.length>=3)put(live.length,R('Top 10 today',topList(live).slice(0,10).map((t,i)=>`<div class="t"><b>${i+1}</b>${dcard(t)}</div>`).join('')));
+let tr=trendList();if(tr.length<3)tr=tr.concat(topList(live).filter(t=>!tr.includes(t))).slice(0,12);const ptn=PRM.some(p=>/trending/i.test(p.name));if(!ptn&&tr.length)put(tr.length,R('Trending now',dc(tr.slice(0,12),'p',(t,i)=>`<em class="rk">#${i+1}</em>`)),1);{const hs=new Set(ptn?[]:tr.slice(0,12)),lv=lovedList().filter(t=>!hs.has(t));if(lv.length)put(lv.length,R('Most loved',dc(lv.slice(0,12),'p')))}
+if(live.length>=3)put(live.length,R('Top 10 today',topList(live).slice(0,10).map((t,i)=>`<div class="t"><b>${i+1}</b>${dcard(t)}</div>`).join('')),1);
+window.vpRows&&vpRows(live,dc,put);
 const upl=live.filter(t=>upc(t).length||t.more_coming);if(upl.length)put(upl.length,R('New episodes coming',dc(upl,'p',t=>{const u=upc(t)[0];return`<em class="nw">${u?esc(u.label)+' · '+upw(u):'More coming'}</em>`})));
 if(soon.length)put(soon.length,R('Coming soon',dc(soon,'p',t=>`<em class="nw">${relTxt(t.release_at)}</em>`)));
 const mine=DB.filter(t=>MY.has(t.id));if(mine.length)put(mine.length,R('Your list',dc(mine,'p')),0,1);
@@ -1376,7 +1431,7 @@ if(!window.__hlr&&LIVE&&$('#app')&&!$('#app').classList.contains('hide')&&$('#pl
 function resumeOf(t){const es=Object.values(PRG).concat(Object.values(LP)).filter(p=>p.t==t.id&&!p.done&&p.pos>10).sort((a,b)=>new Date(b.at)-new Date(a.at));return es[0]||null}
 function resumeEp(t,L){const r=resumeOf(t);if(r&&r.e){const e=L.find(x=>x.id==r.e);if(e)return e}const d=L.map((e,i)=>{const p=getP(pk(t.id,e.id));return p&&p.done?i:-1});return L[Math.max(...d)+1]||L[0]}
 function detL(id){const t=DBM[id];if(!t)return;ovClose();const soon=isSoon(t),L=t.kind=='movie'?[]:eps(t),m=sn(t),cmb=cmbOf(t),m_=0,tr=(t.trailers||[])[0],rp=resumeOf(t);
-const sim=DB.filter(x=>x.id!=t.id&&!sensHide(x,t)&&x.tags.some(g=>t.tags.includes(g))).slice(0,6);
+const sim=DB.filter(x=>x.id!=t.id&&(isSens(t)||!sensHide(x))&&x.tags.some(g=>t.tags.includes(g))).slice(0,6);
 $('#mdb').innerHTML=`<div class="dh" style="background-image:url(${esc(t.backdrop_url||t.poster_url)})"><video class="dv" id="dv" muted playsinline preload="auto"></video><i class="dvs"></i><div class="dvb"><i class="rec"></i>Live preview<button class="ib" id="dvm" aria-label="Sound">${ic('mute')}</button></div><button class="xb" data-x>${ic('x')}</button><div class="dg"><h2>${esc(t.title)}</h2><div class="bt">${soon?`<button class="pb" data-rm="${t.id}">Remind me${t.release_at?', '+relTxt(t.release_at):''}</button>`:`<button class="pb" data-dp="${t.id}">${ic('play')}${rp?'Resume':'Play'}</button>`}<button class="sb" data-ml="${t.id}">${ic('plus')}My list</button><button class="sb" data-wd="${t.id}" id="wdb">${ic('check')}${WDB.has(t.id)?'Watched':'Mark as watched'}</button>${tr?`<button class="sb" data-tr="${t.id}">Trailer</button>`:''}</div></div></div>
 <div class="db"><div class="mt"><span>${t.year||''}</span><span class="rt">${esc(t.age_rating)}</span><span>${KL[t.kind]}</span>${window.AUR?AUR.upSpan(t):''}${t.runtime_min?`<span>${Math.floor(t.runtime_min/60)}h ${t.runtime_min%60}m</span>`:''}<span>${esc([t.country,t.region!='Global'?t.region:''].filter(Boolean).join(', '))}</span></div><div class="rt2">${t.rating_count?`★ ${(+t.rating_avg).toFixed(1)}<small>${t.rating_count} rating${t.rating_count==1?'':'s'}</small>`:'<small>Be the first to rate</small>'}<span class="stars" data-rt="${t.id}:">${stars(myR(t.id,null))}</span></div>${t.synopsis?`<p>${esc(t.synopsis)}</p>`:''}${awDet(t)}${cmb}
 <div class="chs" style="margin-top:14px">${t.tags.map(g=>`<button data-q="${esc(g)}">${esc(g)}</button>`).join('')}</div>${(t.viewer_discretion||[]).length?`<p style="color:var(--mu)">Viewer discretion: ${esc(t.viewer_discretion.join(', '))}</p>`:''}
@@ -1704,12 +1759,12 @@ async function fileState(u){if(!navigator.onLine)return'offline';const a=new Abo
 async function playFail(why){const c=CUR;if(!c)return;if(c.ip)icEnd(1);cancelHold();spin(0);const u=(c.S[c.qi]||{}).url||'',code=V.error?V.error.code:0,mkv=/\.mkv($|\?)/i.test(u),n=c.failN=(c.failN||0)+1;
 const st=why=='offline'?'offline':await fileState(u);if(CUR!==c||n!==c.failN||(!V.paused&&V.readyState>=3))return;
 const X=st=='offline'?['VP-101','You are offline.','Playback retries by itself when your connection is back.']:
-st=='unreachable'?['VP-102','We could not reach the video server.','Your connection or Internet Archive may be down for a moment. Press Try again.']:
-st==404||st==403||st==401?['VP-104','Internet Archive says this file is missing or private ('+st+').','The uploader needs to check the file. If it was just uploaded, wait a few minutes.']:
-st==429||st>=500?['VP-107','Internet Archive is busy or having trouble ('+st+').','Nothing is wrong with your device. Try again in a few minutes.']:
+st=='unreachable'?['VP-102','We could not reach the video server.','Your connection or cloud storage may be down for a moment. Press Try again.']:
+st==404||st==403||st==401?['VP-104','Cloud storage says this file is missing or private ('+st+').','The uploader needs to check the file. If it was just uploaded, wait a few minutes.']:
+st==429||st>=500?['VP-107','Cloud storage is busy or having trouble ('+st+').','Nothing is wrong with your device. Try again in a few minutes.']:
 why=='stall'||why=='net'?['VP-105','The video keeps stopping and could not be resumed.','Your connection may be too slow right now. Press Try again, or pick a lower quality.']:
 st=='unknown'?['VP-108','The video would not play and we could not check why.','Press Try again. If only this title fails, tell the uploader.']:
-mkv?['VP-106','This MKV would not play here, and no converted MP4 copy worked.','Internet Archive may still be converting it. Try later, or upload an MP4 (H.264 + AAC).']:
+mkv?['VP-106','This MKV would not play here, and no converted MP4 copy worked.','Cloud storage may still be converting it. Try later, or upload an MP4 (H.264 + AAC).']:
 code==3?['VP-103','The file is there, but this browser could not decode it.','It is likely HEVC/H.265 or AC3/DTS audio, or the file is damaged. Re-upload as MP4 (H.264 + AAC).']:
 ['VP-103','The file is there, but this browser cannot play its format.','Re-upload it as MP4 (H.264 + AAC).'];
 c.failCode=X[0];try{track('play_error',c.t&&c.t.id,0)}catch(e){}ovt(X[1],{c:X[0],m:X[1],f:X[2]})}
@@ -1727,18 +1782,17 @@ if(want){if(spX){clearTimeout(spX);spX=0;e.classList.add('hide');clearInterval(s
 if(e.classList.contains('hide')&&!spT)spT=setTimeout(()=>{spT=0;vpShow()},CUR&&CUR.started?400:0)}
 else{clearTimeout(spT);spT=0;if(spX)return;e.classList.add('hide');clearInterval(spI);spI=0}}
 function vpShow(){const e=$('#spn');if(!CUR||CUR.gate||!e.classList.contains('hide'))return;spD=0;spS=Date.now();spTi=-1;e.classList.remove('hide');clearInterval(spI);spI=setInterval(vpTick,60);vpTick()}
-function vpPaint(d,txt){$('#spp').textContent=Math.min(100,Math.floor(d*100+(d>=1?.5:0)))+'%';$('#spt').textContent=txt}
+function vpPaint(d,txt){$('#spp').textContent=CUR&&CUR.started?'':Math.min(100,Math.floor(d*100+(d>=1?.5:0)))+'%';$('#spt').textContent=txt}
 function vpDone(){const e=$('#spn');clearTimeout(spT);spT=0;if(e.classList.contains('hide'))return;spD=1;vpPaint(1,'Starting playback');$('#spt2').textContent='';clearTimeout(spX);spX=setTimeout(()=>{spX=0;if(!(CUR&&CUR.hold)){e.classList.add('hide');clearInterval(spI);spI=0}},520)}
-function vpTick(){const c=CUR;if(!c)return vpSpin(0);if(c.gate||spX)return;const tgt=c.tgt||4,a=ahead(),ratio=Math.min(1,a/tgt),meta=V.readyState>=1,real=c.started?ratio:meta?.12+.88*ratio:Math.min(.1,(Date.now()-spS)/30000);
-spD=Math.min(.99,Math.max(spD,spD+(real-spD)*.35));const p=spD*100;
-vpPaint(spD,!meta&&!c.started?'Connecting to the stream':p<40?'Getting your show ready':p<80?'Warming up the stream':'Almost there');
-{const ti=Math.floor((Date.now()-spS)/3200)%TIPS.length;if(ti!==spTi){spTi=ti;const x=$('#spx');x.textContent=TIPS[ti];x.classList.remove('f');void x.offsetWidth;x.classList.add('f')}}
-$('#spt2').textContent=meta||c.started?(ratio>=1?tgt.toFixed(1):Math.min(a,tgt).toFixed(1))+'s of '+tgt+'s ready':''}
+function vpTick(){const c=CUR;if(!c)return vpSpin(0);if(c.gate||spX)return;const tgt=c.tgt||4,a=ahead(),n=Date.now();if(c.pk!==V.src){c.pk=V.src;c.pd=0;c.mt=0}
+if(!c.started){const real=V.readyState>=1?.12+.88*Math.min(1,a/tgt):Math.min(.1,(n-spS)/30000);spD=Math.max(spD,c.pd||0);spD=c.pd=Math.min(.99,Math.max(spD,Math.min(real,spD+.012)))}
+if(n-(c.mt||0)>4000){c.mt=n;c.msg=window.__slow?'Slow network, hang on':c.started?'Buffering':'Loading your show'}
+vpPaint(spD,c.msg);$('#spx').textContent='';$('#spt2').textContent=''}
 function hold(tgt){const c=CUR;if(c.hold)return;c.hold=1;c.tgt=c.started&&window.vpTgt?vpTgt(tgt):tgt;c.t0=Date.now();clearInterval(c.hi);spin(1);V.pause();
 c.mx=0;c.gw=Date.now();
 c.chk=()=>{if(CUR!==c||!c.hold){clearInterval(c.hi);return 1}const n=Date.now();if(c.gate){c.gw=n;return 0}const d=V.duration,a=ahead();if(a>c.mx+.05){c.mx=a;c.gw=n}
 /* resume on a real buffer, not on the browser's optimistic readyState */
-if(a>=c.tgt||(d&&V.currentTime+a>=d-1)||(!c.started&&V.readyState>=4&&a>=3)||(V.readyState>=3&&n-c.gw>6000)||(a>=1.5&&n-Math.max(c.t0,c.gt||0)>25000)){clearInterval(c.hi);c.hold=0;vpDone();V.play().catch(()=>{});return 1}return 0};
+if(a>=c.tgt||(d&&V.currentTime+a>=d-1)||(!c.started&&V.readyState>=4&&a>=3)||(V.readyState>=3&&n-c.gw>12000&&a>=3)||(V.readyState>=3&&n-c.gw>20000&&a>.5)||(a>=3&&n-Math.max(c.t0,c.gt||0)>30000)){clearInterval(c.hi);c.hold=0;vpDone();V.play().catch(()=>{});return 1}return 0};
 c.hi=setInterval(c.chk,150)}
 /* ===== VenusPrime: live preview in pop-up (warmed, buffer-gated, frame-accurate reveal) ===== */
 let dvT=0,dvP=0,dvR=0,dvPoll=0,dvPv=0,WV=null,WU='',wmT=0,wmX=0;
@@ -1911,7 +1965,7 @@ let DRT='ep',DRS=null,drT=0,drK=0;
 function drOn(){const d=$('#dr');return !!d&&d.classList.contains('on')}
 function drClose(){const d=$('#dr');d&&d.classList.remove('on')}
 function drOpen(tab){if(!CUR)return;DRT=tab;$('#dr').classList.add('on');PLR.classList.remove('idle');drDraw()}
-const related=t=>DB.filter(x=>x.id!=t.id&&x.status=='published'&&!sensHide(x,t)).map(x=>[x,x.tags.filter(g=>t.tags.includes(g)).length*3+(x.kind==t.kind?1:0)+vsc(x)/40]).sort((a,b)=>b[1]-a[1]).slice(0,14).map(a=>a[0]);
+const related=t=>DB.filter(x=>x.id!=t.id&&x.status=='published'&&(isSens(t)||!sensHide(x))).map(x=>[x,x.tags.filter(g=>t.tags.includes(g)).length*3+(x.kind==t.kind?1:0)+vsc(x)/40]).sort((a,b)=>b[1]-a[1]).slice(0,14).map(a=>a[0]);
 function drDraw(){const c=CUR;if(!c)return;const t=c.t;if(DRT=='ep'&&!c.L)DRT='ml';$('#drb').classList.toggle('ml',DRT=='ml');
 $$('#dr [data-dr]').forEach(b=>b.classList.toggle('on',b.dataset.dr==DRT));const eb=$('#dr [data-dr="ep"]');eb.classList.toggle('hide',!c.L);eb.textContent=t.kind=='volume'?'Volumes':'Episodes';
 const cm=t.more_coming?`<span class="drc">${ic('bell')}${t.kind=='volume'?'New volumes are coming':'New episodes are coming'}</span>`:'';
@@ -2461,7 +2515,7 @@ else if(r.v=='av1')wr('AV1 video','Only newer devices can play it.');
 else if(r.v=='h264'&&r.vp>=110)wr('10-bit or 4:2:2 H.264','Some devices cannot play this profile.');
 const ba=r.a.filter(x=>['ac3','eac3','dts','truehd'].includes(x)),ok=r.a.some(x=>['aac','opus','mp3','vorbis'].includes(x));
 if(ba.length&&!ok)bad(ba.map(x=>AN[x]).join(' / ')+' sound','Chrome and Firefox often play this silent. The sound needs to be AAC.');else if(ba.length)wr(ba.map(x=>AN[x]).join(' / ')+' sound track also present','The first sound track is the one most players use. Make sure it is AAC.');
-if(r.box=='mkv'||['avi','wmv','flv','ts','mpg','mpeg'].includes(r.ext))wr((r.box=='mkv'?'MKV':r.ext.toUpperCase())+' container','Chrome and Edge play it directly (H.264 + AAC). Other browsers use the MP4 copy Internet Archive creates, which can take a while to appear. MP4 is the safest.');
+if(r.box=='mkv'||['avi','wmv','flv','ts','mpg','mpeg'].includes(r.ext))wr((r.box=='mkv'?'MKV':r.ext.toUpperCase())+' container','Chrome and Edge play it directly (H.264 + AAC). Other browsers use the MP4 copy cloud storage creates, which can take a while to appear. MP4 is the safest.');
 if(r.fast===false)wr('Not set up for streaming','The player may wait a long time before it starts. Conversion fixes this.');
 if(r.dur&&r.size){const mb=r.size*8/r.dur/1e6;if(mb>14)wr('Very high bitrate ('+mb.toFixed(0)+' Mbps)','It uploads slowly and viewers on slower internet will buffer. 4 to 6 Mbps looks great at 1080p.')}
 return L}
@@ -2555,15 +2609,15 @@ ovt('The picture cannot be shown on this device because the video format (often 
 async function ccOpen(tid){const t=DBAM[tid]||DBM[tid];if(!t)return;const rows=[...(t.video_sources||[]).map(s=>({s,n:'Movie'})),...(t.episodes||[]).flatMap(e=>(e.video_sources||[]).map(s=>({s,n:'E'+e.number+': '+e.title})))].filter(x=>x.s.provider=='archive'||/archive\.org/.test(x.s.url||''));
 const el=$('#sf9')||(document.body.insertAdjacentHTML('beforeend','<div id="sf9"><div class="sf9-c" id="sf9c"></div></div>'),$('#sf9'));SG9={done:()=>{}};el.classList.add('on');
 const draw=h=>{$('#sf9c').innerHTML=`<div class="sf9-h"><small>Compatibility</small><h2>${esc(t.title)}</h2></div>${h}<div class="sf9-b"><button class="sbtn" data-sf="no">Close</button></div>`};
-if(!rows.length)return draw('<p class="mu0">No Internet Archive files are attached to this title yet.</p>');
-draw('<p class="mu0">Looking for ready-made H.264 copies on Internet Archive…</p>');
+if(!rows.length)return draw('<p class="mu0">No cloud storage files are attached to this title yet.</p>');
+draw('<p class="mu0">Looking for ready-made H.264 copies on cloud storage…</p>');
 const seen={},out=[];
 for(const x of rows){const m=/archive\.org\/download\/([^/]+)\/(.+)$/.exec(x.s.url||'');if(!m)continue;const id=m[1],fn=decodeURIComponent(m[2]);
 if(!(id in seen)){try{const r=await fetch('https://archive.org/metadata/'+id);seen[id]=r.ok?await r.json():null}catch(e){seen[id]=null}}
 const j=seen[id];if(!j||!j.files){out.push({x,id,err:1});continue}
 const have=new Set(rows.map(y=>y.s.url)),c=j.files.filter(f=>f.source=='derivative'&&/^(h\.264|mpeg4)/i.test(f.format||'')&&f.name!=fn&&!have.has(`https://archive.org/download/${id}/${f.name}`)).sort((a,b)=>(/^h\.264/i.test(b.format)?1:0)-(/^h\.264/i.test(a.format)?1:0)||(+b.size||0)-(+a.size||0))[0];
 out.push({x,id,fn,c,done:rows.some(y=>j.files.some(f=>f.source=='derivative'&&y.s.url==`https://archive.org/download/${id}/${f.name}`))})}
-SG9.cc=out;draw(out.map((o,i)=>`<div class="sf9-f"><b>${esc(o.x.n)}</b><small>${esc(o.fn||o.x.s.file_name||'')}${o.x.s.quality?' · '+esc(o.x.s.quality):''}</small>${o.err?`<div class="sf9-i warn"><i></i><div><b>Could not read this item from the browser</b><span><a href="https://archive.org/details/${esc(o.id)}" target="_blank" rel="noopener">Open it on archive.org</a> and look for an H.264 or MPEG4 file.</span></div></div>`:o.c?`<div class="sf9-i ok"><i></i><div><b>Compatible copy found: ${esc(o.c.name)}</b><span>${o.c.size?fmtB(+o.c.size)+' · ':''}${o.c.height?o.c.width+'×'+o.c.height+' · ':''}plays on all devices</span></div><button class="sbtn" data-cc="${i}">Add as a source</button></div>`:o.done?'<div class="sf9-i ok"><i></i><div><b>A compatible copy is already added</b></div></div>':`<div class="sf9-i warn"><i></i><div><b>No ready-made copy yet</b><span>Internet Archive makes one a few hours after upload, sometimes longer for big files. Check again later, or convert and upload a new file.</span></div></div>`}</div>`).join('')||'<p class="mu0">Nothing to check.</p>')}
+SG9.cc=out;draw(out.map((o,i)=>`<div class="sf9-f"><b>${esc(o.x.n)}</b><small>${esc(o.fn||o.x.s.file_name||'')}${o.x.s.quality?' · '+esc(o.x.s.quality):''}</small>${o.err?`<div class="sf9-i warn"><i></i><div><b>Could not read this item from the browser</b><span><a href="https://archive.org/details/${esc(o.id)}" target="_blank" rel="noopener">Open it on archive.org</a> and look for an H.264 or MPEG4 file.</span></div></div>`:o.c?`<div class="sf9-i ok"><i></i><div><b>Compatible copy found: ${esc(o.c.name)}</b><span>${o.c.size?fmtB(+o.c.size)+' · ':''}${o.c.height?o.c.width+'×'+o.c.height+' · ':''}plays on all devices</span></div><button class="sbtn" data-cc="${i}">Add as a source</button></div>`:o.done?'<div class="sf9-i ok"><i></i><div><b>A compatible copy is already added</b></div></div>':`<div class="sf9-i warn"><i></i><div><b>No ready-made copy yet</b><span>Cloud storage makes one a few hours after upload, sometimes longer for big files. Check again later, or convert and upload a new file.</span></div></div>`}</div>`).join('')||'<p class="mu0">Nothing to check.</p>')}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-cc]');if(!b||!SG9||!SG9.cc)return;const o=SG9.cc[+b.dataset.cc],c=o.c;b.disabled=true;
 const q=c.height?qOf({h:+c.height,w:+c.width}):(o.x.s.quality||'HD'),r=await sb.from('video_sources').insert({title_id:o.x.s.title_id,episode_id:o.x.s.episode_id||null,provider:'archive',identifier:o.id,file_name:c.name,url:`https://archive.org/download/${o.id}/${c.name}`,quality:q,size_bytes:+c.size||null,status:'processing'});
 if(r.error){b.disabled=false;return toast(r.error.message)}toast('Added. Devices that cannot play the original will now use this copy.');$('#sf9').classList.remove('on');SG9=null;try{await loadFresh();tTitles()}catch(x){}});
@@ -2596,7 +2650,7 @@ const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(!bl)return toast(
 if(k=='thumb')sp(W,ep,f);else if(k=='both'){W.poster=W.back=f;W.pAuto=0;W.bAuto=1;W.px=W.py=50;W.pd=await imgDim(f)}else await setArt(k,f);toast('Frame added ('+W.fi.w+'×'+W.fi.h+')');rr()});
 
 /* ===== v20: upload resilience ===== */
-const upNice=(st,txt)=>navigator.onLine===false?'You went offline. Reconnect, then press Retry.':st==503?'Internet Archive kept answering that it is busy (SlowDown), even after the app waited and retried. Press Retry in a few minutes. Parts that already arrived are kept.':st>=400&&st<500?'Internet Archive refused the upload ('+st+'). If this keeps happening, check your keys in Settings. '+String(txt||'').slice(0,90):'The connection dropped before the upload finished. Your keys are fine. Press Retry.';
+const upNice=(st,txt)=>navigator.onLine===false?'You went offline. Reconnect, then press Retry.':st==503?'Cloud storage kept answering that it is busy (SlowDown), even after the app waited and retried. Press Retry in a few minutes. Parts that already arrived are kept.':st>=400&&st<500?'Cloud storage refused the upload ('+st+'). If this keeps happening, check your keys in Settings. '+String(txt||'').slice(0,90):'The connection dropped before the upload finished. Your keys are fine. Press Retry.';
 async function upVerify(j,tries,gap){tries=tries||4;gap=gap||6000;for(let i=0;i<tries;i++){if(j.stopped)return false;try{const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(j.ident),{cache:'no-store'});if(r.ok){const m=await r.json(),f=(m.files||[]).find(x=>x.name==j.fn);if(f&&+f.size==j.total)return true}}catch(e){}
 if(i<tries-1){for(let w=0;w<gap&&!j.stopped;w+=500)await sleep(500)}}return false}
 function upRetry(j){if(!j||j.state!='err')return;j.p=new Promise((a,b)=>{j.ok=a;j.no=b});j.p.catch(()=>{});j.tries=0;j.stopped=0;j.err='';j.loaded=0;j.sm=[];j.state='queued';if(!UQ.jobs.has(j))UQ.jobs.add(j);UQ.q.push(j);if(j.onretry){j.onretry();j.onretry=null}upPump()}
@@ -2771,7 +2825,7 @@ document.addEventListener('input',ev=>{const el=ev.target.closest&&ev.target.clo
 document.addEventListener('change',ev=>{const el=ev.target.closest&&ev.target.closest('[data-eef]');if(!el||!ED||!el.files[0])return;const x=ED.eps[+el.dataset.eef];x.nf=el.files[0];x.nu='';x.pv=URL.createObjectURL(x.nf);edEpsDraw()});
 document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.target.closest('[data-eia]');if(!b||!ED)return;const k=b.dataset.eia,vs=await edVs();let id=null;
  if(k.startsWith('ep:')){const x=ED.eps[+k.split(':')[1]],m=vs.find(v=>v.episode_id==x.id)||vs.find(v=>!v.episode_id)||vs[0];id=m&&m.identifier}else{const m=vs.find(v=>!v.episode_id)||vs[0];id=m&&m.identifier}
- if(!id)return toast('No Internet Archive video is linked to this yet.');const u=iaImg(id),inp=document.querySelector(`#mcb [data-elk="${k}"]`);if(inp){inp.value=u;inp.dispatchEvent(new Event('input',{bubbles:true}))}toast('Archive thumbnail selected. Press Save details.')});
+ if(!id)return toast('No cloud storage video is linked to this yet.');const u=iaImg(id),inp=document.querySelector(`#mcb [data-elk="${k}"]`);if(inp){inp.value=u;inp.dispatchEvent(new Event('input',{bubbles:true}))}toast('Archive thumbnail selected. Press Save details.')});
 /* v59: episode manager (reorder by dragging, move to another title, hide/show, replace, remove) */
 let EM=null,EMQ=Promise.resolve(),EMCH=0;
 const emKind=()=>EM&&EM.kind=='volume'?'Volume':'Season';
@@ -2824,7 +2878,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.targe
  if(a=='up'||a=='dn'){const g=EM.eps.filter(y=>y.sid==x.sid),i=g.indexOf(x),j=a=='up'?i-1:i+1;if(j<0||j>=g.length){if(a=='up'&&i==0){const si=EM.seasons.findIndex(s=>s.id==x.sid),ps=EM.seasons[si-1];if(ps){x.sid=ps.id;x.number=1e6}else return}else if(a=='dn'&&i==g.length-1){const si=EM.seasons.findIndex(s=>s.id==x.sid),ns=EM.seasons[si+1];if(ns){x.sid=ns.id;x.number=0}else return}else return}else{const y=g[j];const t=x.number;x.number=y.number;y.number=t}
   EM.eps.sort((p,q)=>emSn(p.sid)-emSn(q.sid)||p.number-q.number);emRenumber();emDraw(1);return emSave()}
  if(a=='vis'){const st=x.status=='published'?'draft':'published';const r=await sb.from('episodes').update({status:st}).eq('id',id);if(r.error)return toast(r.error.message);x.status=st;EMCH=1;return emDraw(1)}
- if(a=='rm'){if(!confirm('Remove "'+x.title+'" for good?\nThe episodes after it will move up one place. Its video file stays on Internet Archive.'))return;emStat('Removing\u2026');const r=await sb.from('episodes').delete().eq('id',id);if(r.error){emStat('');return toast(r.error.message)}EM.eps=EM.eps.filter(y=>y.id!=id);emRenumber();emDraw(1);return emSave()}
+ if(a=='rm'){if(!confirm('Remove "'+x.title+'" for good?\nThe episodes after it will move up one place. Its video file stays on cloud storage.'))return;emStat('Removing\u2026');const r=await sb.from('episodes').delete().eq('id',id);if(r.error){emStat('');return toast(r.error.message)}EM.eps=EM.eps.filter(y=>y.id!=id);emRenumber();emDraw(1);return emSave()}
  if(a=='rpo'){if(EM.open&&EM.open.id==id&&EM.open.k=='rp'){EM.open=null;return emDraw(1)}const others=EM.eps.filter(y=>y.id!=id).sort((p,q)=>(p.status=='published')-(q.status=='published'));
   EM.open={id,k:'rp',html:others.length?`<span>Put this one in its place and hide the current one:</span><select>${others.map(y=>`<option value="${y.id}">${esc(emLabel(y))}</option>`).join('')}</select><button class="pb" data-emgo="rp:${id}">Replace</button>`:'<span>There are no other episodes in this title to use.</span>'};return emDraw(1)}
  if(a=='mvo'){if(EM.open&&EM.open.id==id&&EM.open.k=='mv'){EM.open=null;return emDraw(1)}
@@ -3003,18 +3057,18 @@ m.innerHTML=`<div class="crm"><h3 class="h3">Credits and source</h3><p class="mu
 async function crSave(id){const r=attrOf({tid:id}),{data,error}=await sb.from('titles').update({attribution:r}).eq('id',id).select('id');if(error||!data||!data.length)return toast(error&&!/attribution/.test(error.message)?error.message:'Could not save. Run venusprime_v33.sql in Supabase first.');[DBM[id],typeof DBAM!='undefined'&&DBAM[id]].forEach(x=>x&&(x.attribution=r));toast('Credits saved');$('#cre').className='';try{const o=$('#mdb .crw');if(o)o.remove();detL(id)}catch(e){}}
 const crc=document.createElement('div');crc.id='crc';PLR.appendChild(crc);
 const crHide=()=>{clearTimeout(crc._t);crc.classList.remove('on')};
-const crShow=(c)=>{morHide();crc.innerHTML=crCard(c.t)+'<button class="crx" data-crx aria-label="Close">\u00d7</button>';crc.classList.add('on');clearTimeout(crc._t);crc._t=setTimeout(()=>{crHide();if(V.ended&&CUR===c&&(c.t.upcoming||[]).length&&!c.moreDone){c.moreDone=1;morShow(c)}},16000)};
+const crShow=(c)=>{morHide();crc.innerHTML=crCard(c.t)+'<button class="crx" data-crx aria-label="Close">\u00d7</button>';crc.classList.add('on');clearTimeout(crc._t);crc._t=setTimeout(()=>{crHide();},9000)};
 const morEl=document.createElement('div');morEl.id='morc';crc.parentNode.appendChild(morEl);
 const MG={drama:'DRAMA',action:'ACTION',romance:'ROMANCE',comedy:'LAUGHS',thriller:'SUSPENSE',horror:'SCARES',fantasy:'MAGIC',mystery:'MYSTERY','sci-fi':'SCI-FI',adventure:'ADVENTURE',crime:'CRIME',anime:'ANIME',animation:'ANIMATION',documentary:'STORIES','k-drama':'K-DRAMA',kdrama:'K-DRAMA',war:'EPIC BATTLES',family:'HEART'};
 const morWord=t=>{const g=t.tags||[];for(const x of g){const k=String(x).toLowerCase();if(MG[k])return MG[k]}return g[0]?String(g[0]).toUpperCase():'STORIES'};
+window.vpMorWord=morWord;
 const morHide=()=>{clearTimeout(morEl._t);morEl.classList.remove('on')};
 function morShow(c){const t=c.t,up=(t.upcoming||[]).slice().sort((x,y)=>String(x.air_at||'9')<String(y.air_at||'9')?-1:1)[0]||{};let d='';try{if(up.air_at)d=new Date(up.air_at).toLocaleDateString(undefined,{day:'numeric',month:'short'})}catch(e){}
 const sub=[up.label,d].filter(Boolean).join(' \u00b7 ')||(up.teaser||'').slice(0,90);
 morEl.innerHTML='<div class="mor"><small>Coming soon</small><b>More <em>'+esc(morWord(t))+'</em> is on the way</b>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>';morEl.classList.remove('on');void morEl.offsetWidth;morEl.classList.add('on');clearTimeout(morEl._t);morEl._t=setTimeout(morHide,8500)}
-V.addEventListener('timeupdate',()=>{const c=CUR;if(!c||c.trailer||c.moreDone||!c.t||!(c.t.upcoming||[]).length||!V.duration||V.currentTime<5)return;if(c.t.kind!='movie'&&nextEp())return;const left=V.duration-V.currentTime,ready=hasCr(c.t)?c.crDone&&!crc.classList.contains('on')&&left<18:left<16;if(ready){c.moreDone=1;morShow(c)}});
 V.addEventListener('loadstart',morHide);V.addEventListener('seeking',()=>{if(V.currentTime<V.duration-40)morHide()});
 V.addEventListener('timeupdate',()=>{const c=CUR;if(!c||c.trailer||!c.t)return;if(c.crDone){if(crc.classList.contains('on')&&V.currentTime<(c.crAt||0)-3){crHide();c.crDone=0}return}
-if(!hasCr(c.t)||!V.duration||V.currentTime<5)return;let cs=null;try{cs=mkOf().cs}catch(e){}const at=cs!=null?cs:V.duration-Math.min(35,V.duration*.12);if(V.currentTime>=at){c.crDone=1;c.crAt=at;crShow(c)}});
+if(!hasCr(c.t)||!V.duration||V.currentTime<5)return;let cs=null;try{cs=mkOf().cs}catch(e){}const at=cs!=null?cs:V.duration-Math.min(35,V.duration*.12);if(V.currentTime>=at&&(!window.vpEndGate||vpEndGate(c))){c.crDone=1;c.crAt=at;crShow(c)}});
 V.addEventListener('ended',()=>{const c=CUR;if(c&&!c.trailer&&c.t&&!c.crDone&&hasCr(c.t)){c.crDone=1;crShow(c)}});
 new MutationObserver(()=>{if(PLR.classList.contains('hide'))crHide()}).observe(PLR,{attributes:true,attributeFilter:['class']});
 try{if(typeof detL=='function'){const d=detL;detL=function(id){const r=d.apply(this,arguments);try{const t=DBM[id];if(hasCr(t))$('#mdb').insertAdjacentHTML('beforeend','<div class="crw">'+crCard(t,1)+'</div>');else if(canEd(t)&&!isOrig(t)&&t.license!=ORIG)$('#mdb').insertAdjacentHTML('beforeend','<div class="crw"><button class="sbtn" data-crd="'+id+'">Add credits and source</button></div>')}catch(e){}return r}}}catch(e){console.warn('credits detail hook',e)}
@@ -3275,14 +3329,14 @@ if(NM.pe!=null&&NM.pq===CUR.qi&&!V.seeking&&now-NM.seek>3000){const dt=(now-NM.p
 else if(NM.pq!==CUR.qi){NM.fill=null;NM.fn=0}
 NM.pe=end;NM.pt=now;NM.pq=CUR.qi;
 const{L,lvl}=rate(),tb=$('#tlb');
-{const sp=$('#spn'),t2=$('#spt2');if(sp&&t2&&!sp.classList.contains('hide')&&CUR&&(!t2.textContent||t2.dataset.v)){let m='';const big=(CUR.t&&CUR.t.runtime_min>=75)||V.duration>4500;if(NM.fill!=null&&NM.fn>=2){const nd=Math.max(0,8-NM.ahead);const sec=Math.ceil(nd/Math.max(NM.fill,.05));m=nd<=.5?'Almost ready':sec>90?'Slow network, starting soon':'Starting in about '+Math.max(2,sec)+' s'}else if(big)m='Large title, first start can take a moment';t2.textContent=m;t2.dataset.v=m?1:''}}
+window.__slow=NM.fill!=null&&NM.fn>=2&&NM.fill<1;
 if(CUR.auto&&!CUR.manual&&CUR.started&&!CUR.trailer&&((CUR.t&&CUR.t.runtime_min>=75)||V.duration>4500)&&(CUR.upN||0)<1&&NM.ahead>=40&&lvl==3&&L.n==0&&NM.fill!=null&&NM.fn>=6&&!V.paused&&now-(CUR.upT||0)>40000&&V.currentTime-(CUR.at||0)>20){const cq=CUR.S[CUR.qi].quality,est=NM.fill*(NEED[cq]||3);const c=CUR.S.map((x,i)=>[x,i]).filter(([x])=>!x.derived&&QR[x.quality]>QR[cq]&&QR[x.quality]<=capQ()&&est/NEED[x.quality]>=1.8).sort((a,b)=>QR[a[0].quality]-QR[b[0].quality])[0];if(c){CUR.upT=now;CUR.upN=(CUR.upN||0)+1;CUR.qi=c[1];CUR.alt=0;CUR.bad={};CUR.back=null;CUR.nogate=0;toast('Network looks great. Upgrading to '+c[0].quality);load(V.currentTime);return}}
 if(tb)tb.classList.toggle('nmw',lvl<=1);
 {const lowQ=()=>CUR.S.map((x,i)=>[x,i]).filter(([x])=>!x.derived&&QR[x.quality]<QR[qNow()]).sort((a,b)=>QR[b[0].quality]-QR[a[0].quality])[0];
 const spn=$('#spn'),busy=!!NM.w||(spn&&!spn.classList.contains('hide'));
 if(!busy){NM.idle=now;if(now-(NM.lb||0)>30000)CUR.rc=0}else{NM.lb=now;if(!NM.idle||NM.cu!==CUR||Math.abs(end-(NM.le||0))>.05)NM.idle=now}NM.cu=CUR;
 NM.le=end;
-if(busy&&!CUR.trailer&&navigator.onLine&&now-(NM.idle||now)>15000&&now-(CUR.rcT||0)>20000){CUR.rcT=now;CUR.rc=(CUR.rc||0)+1;const at=V.currentTime||CUR.at||0,lo=lowQ();
+if(busy&&!CUR.trailer&&navigator.onLine&&now-(NM.idle||now)>(V.readyState?30000:45000)&&now-(CUR.rcT||0)>20000){CUR.rcT=now;CUR.rc=(CUR.rc||0)+1;const at=V.currentTime||CUR.at||0,lo=lowQ();
 if(CUR.rc>=2&&CUR.auto&&!CUR.manual&&lo){CUR.upN=9;CUR.qi=lo[1];toast('Connection is slow. Switching to '+lo[0].quality)}else toast('Reconnecting…');
 CUR.alt=0;CUR.bad={};CUR.back=null;CUR.nogate=0;NM.idle=now;load(at);return}
 const Lq=NM.st.filter(x=>x.q===qNow()).length;
@@ -3564,7 +3618,7 @@ if(M.off||!navigator.onLine){st=3;msg='Waiting for the network. Nothing is lost:
 else if(up.length){const idle=Math.max(...up.map(j=>n-(j.lastP||n)));
  if(idle>45000){st=3;lab='No data moving';msg='No data has moved for a while. Pieces are retried automatically.'}
  else if(UQ.sp>0){const a=M.h.slice(-5).reduce((p,q)=>p+q,0)/Math.min(5,M.h.length);st=a<40960?2:a<122880?1:0;if(st==2)msg='Very slow right now. The file goes up in small pieces, so nothing restarts from zero.'}}
-else if(fin.length){lab='Finishing up';msg='All data is sent. The Internet Archive is saving your file, which can take a few minutes. Keep this tab open.'}
+else if(fin.length){lab='Finishing up';msg='All data is sent. Cloud storage is saving your file, which can take a few minutes. Keep this tab open.'}
 const was=M.st;M.st=st;
 if(st==3&&!M.off&&live&&n-M.nt>180000&&was!=3){M.nt=n;say('Your connection looks stalled. Uploads retry on their own.','bad')}
 else if(st==2&&live&&n-M.nt>300000&&was!=2){M.slowAt=M.slowAt||n;if(n-M.slowAt>90000){M.nt=n;M.slowAt=0;say('Your connection is very slow ('+fb(UQ.sp||0)+'). Uploads keep going in small pieces.','bad')}}else if(st<2)M.slowAt=0;
@@ -3749,10 +3803,10 @@ if(!on){key='';if(chan){sb.removeChannel(chan);chan=null}return}
 const k=CUR.t.id+'|'+(CUR.ep?CUR.ep.id:'');if(k!==key){key=k;chip='all';msgs=[];seen=0;load();info();draw()}}
 async function info(){const t=CUR.t,k=key;who={name:'Venus Prime creator'};
 if(!t.created_by||!sb)return;try{let r=await sb.from('director_profiles').select('name,photo,genre').eq('user_id',t.created_by).maybeSingle();if(!r.data)r=await sb.from('producers').select('name').eq('owner_id',t.created_by).limit(1).maybeSingle();if(r.data&&k===key){who=r.data;if(tab=='up')draw()}}catch(e){}}
-function picks(){const t=CUR.t,tg=t.tags||[],g=tg.find(x=>!MD.includes(x.toLowerCase())),m=tg.find(x=>MD.includes(x.toLowerCase())),all=ranked(DB.filter(x=>x.status=='published'&&x.id!=t.id&&!sensHide(x,t)&&(!kid()||demoOK(x)))),rel=related(t).filter(x=>all.includes(x));
+function picks(){const t=CUR.t,tg=t.tags||[],g=tg.find(x=>!MD.includes(x.toLowerCase())),m=tg.find(x=>MD.includes(x.toLowerCase())),all=ranked(DB.filter(x=>x.status=='published'&&x.id!=t.id&&(isSens(t)||!sensHide(x))&&(!kid()||demoOK(x)))),rel=related(t).filter(x=>all.includes(x));
 const sets={all:['All',[...new Set([...rel,...all])]],by:['More from '+(who.name||'creator'),all.filter(x=>t.created_by&&x.created_by==t.created_by)]};if(g)sets.g=[g,all.filter(x=>x.tags.includes(g))];if(m)sets.m=[m+' mood',all.filter(x=>x.tags.includes(m))];return sets}
 function draw(){if(!open())return;const top=`<div class="xh"><button class="wb ${tab=='up'?'on':''}" data-t="up">More like this</button>${kid()?'':`<button class="wb ${tab=='fr'?'on':''}" data-t="fr">The Front Row${msgs.length?' · '+msgs.length:''}</button>`}<span style="flex:1"></span><button class="wb" data-x="1" aria-label="Close panel">✕</button></div>`;
-if(tab=='up'){const S=picks(),c=S[chip]||S.all;wr.innerHTML=top+`<div class="xh">${Object.entries(S).map(([k,v])=>`<button class="wb ${k==chip?'on':''}" data-c="${k}">${esc(v[0])}</button>`).join('')}</div><div class="xls">${c[1].slice(0,20).map(x=>`<button class="wc" data-id="${x.id}"><img src="${art(x)}" alt="" loading="lazy"><span><b>${esc(x.title)}</b><small>${esc(x.ai_hook||(x.tags||[]).slice(0,2).join(' · '))}</small></span></button>`).join('')||'<p>Nothing here yet.</p>'}</div>`;return}
+if(tab=='up'){const S=picks(),c=S[chip]||S.all;wr.innerHTML=top+`<div class="xh">${Object.entries(S).map(([k,v])=>`<button class="wb ${k==chip?'on':''}" data-c="${k}">${esc(v[0])}</button>`).join('')}</div><div class="xls">${c[1].slice(0,20).map(x=>`<button class="wc" data-id="${x.id}"><img src="${art(x)}" alt="" loading="lazy"><span><b>${esc(x.title)}</b><small>${esc((x.tags||[]).slice(0,2).join(' · '))}</small></span></button>`).join('')||'<p>Nothing here yet.</p>'}</div>`;return}
 const typed=wr.querySelector('.ff input')?.value||'',focus=document.activeElement?.closest?.('.ff'),y=wr.querySelector('.xls')?.scrollTop||0,own=U&&CUR.t.created_by==U.id;
 wr.innerHTML=top+`<div class="xls">${[...msgs].sort((a,b)=>b.pinned-a.pinned).map(m=>{const l=m.front_row_likes||[],mine=U&&m.user_id==U.id;return`<article class="xm${m.pinned?' xpin':''}" data-at="${m.at_sec}" data-m="${m.id}"><header>${m.pinned?'📌':''}<b>${esc(m.name)}</b>${m.is_director?'<span>🎬 Director</span>':''}<button class="xts" data-s="${m.at_sec}">${mm(m.at_sec)}</button></header><p>${esc(m.body)}</p><button data-a="like" class="${U&&l.some(q=>q.user_id==U.id)?'on':''}">🍿 ${l.length||''}</button>${own?`<button data-a="pin">${m.pinned?'Unpin':'Pin'}</button>`:''}${mine||own?'<button data-a="del">Delete</button>':U?'<button data-a="rep">Report</button>':''}</article>`}).join('')||'<p>The front row is empty. Grab the first seat.</p>'}</div>`+(U?'<div class="ff"><input maxlength="400" placeholder="Say it from the front row…" aria-label="Your comment"><button class="wb">Send</button></div>':'<p style="padding:12px">Sign in to join the Front Row.</p>');
 const i=wr.querySelector('.ff input');if(i){i.value=typed;if(focus)i.focus();i.onkeydown=e=>{if(e.key=='Enter')send()}}wr.querySelector('.xls').scrollTop=y;shield()}
@@ -3761,7 +3815,7 @@ async function load(){if(!sb||kid())return;const k=key,t=CUR.t.id,ep=CUR.ep&&CUR
 const r=await q.order('created_at',{ascending:false}).limit(100);if(k!==key)return;if(r.error)return console.warn(r.error.message);msgs=r.data;if(tab=='fr')draw();
 if(!chan||chan.t!==k){if(chan)sb.removeChannel(chan);chan=sb.channel('fr'+t+Date.now()).on('postgres_changes',{event:'INSERT',schema:'public',table:'front_row',filter:'title_id=eq.'+t},()=>load()).subscribe();chan.t=k}}
 async function send(){const i=wr.querySelector('.ff input'),b=i.value.trim();if(!b)return;i.value='';const r=await sb.from('front_row').insert({title_id:CUR.t.id,episode_id:CUR.ep?CUR.ep.id:null,body:b,at_sec:now()});if(r.error){i.value=b;return toast(r.error.message)}load()}
-async function act(a,id){const m=msgs.find(x=>x.id==id);let r;if(a=='del')r=await sb.from('front_row').delete().eq('id',id);else if(a=='pin')r=await sb.rpc('front_row_pin',{p_id:id});else if(!U)return toast('Sign in first');else if(a=='rep'){r=await sb.from('front_row_reports').insert({comment_id:id,user_id:U.id});if(!r.error||r.error.code=='23505'){sb.functions.invoke('aura-ai',{body:{action:'moderate',id}}).then(load,()=>{});return toast('Reported. Thank you.')}}else{const x=sb.from('front_row_likes');r=(m.front_row_likes||[]).some(q=>q.user_id==U.id)?await x.delete().eq('comment_id',id).eq('user_id',U.id):await x.insert({comment_id:id,user_id:U.id})}if(r.error)return toast(r.error.message);load()}
+async function act(a,id){const m=msgs.find(x=>x.id==id);let r;if(a=='del')r=await sb.from('front_row').delete().eq('id',id);else if(a=='pin')r=await sb.rpc('front_row_pin',{p_id:id});else if(!U)return toast('Sign in first');else if(a=='rep'){r=await sb.from('front_row_reports').insert({comment_id:id,user_id:U.id});if(!r.error||r.error.code=='23505')return toast('Reported. Thank you.')}else{const x=sb.from('front_row_likes');r=(m.front_row_likes||[]).some(q=>q.user_id==U.id)?await x.delete().eq('comment_id',id).eq('user_id',U.id):await x.insert({comment_id:id,user_id:U.id})}if(r.error)return toast(r.error.message);load()}
 
 const click=e=>{const b=e.target.closest('button,.xm.xsp p');if(!b)return;const d=b.dataset;
 if(b.tagName=='P'){const a=b.parentNode;a.dataset.seen=1;a.classList.remove('xsp')}
@@ -3773,52 +3827,229 @@ const ml=$('#mlb'),was=ml.onclick;ml.onclick=e=>{if(!open())return was(e);drClos
 const mo=new MutationObserver(sync);mo.observe(PLR,{attributes:true,attributeFilter:['class']});['#ptt','#pst'].forEach(q=>mo.observe($(q),{childList:true}));
 setInterval(()=>{if(wr.classList.contains('on')&&tab=='fr')shield()},2000)})();
 </script>
-<style>
-#bn{position:relative}#bn .fdt{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#ff4fa3}
-#aqb{border:1px solid #c4a5ff66;background:#8b5cf622;color:#eee;border-radius:99px;padding:7px 13px;cursor:pointer;font-size:13px;white-space:nowrap}@media(max-width:600px){#aqb span{display:none}}
-#aq,#bx{position:fixed;inset:0;z-index:95;background:#05040bd9;display:grid;place-items:center;padding:20px}.aqx{width:min(560px,100%);max-height:86vh;overflow:auto;background:#12101d;border:1px solid #ffffff1f;border-radius:22px;padding:22px;color:#eee}
-.aqx input{width:100%;padding:13px 16px;border-radius:99px;border:1px solid #ffffff2b;background:#ffffff0f;color:#fff;margin:12px 0}.aqx .br{display:flex;gap:6px;align-items:center;margin:10px 0}.aqx .br b{flex:1}
+<style id="v65css">
+#vpx{position:absolute;left:clamp(16px,4vw,48px);bottom:132px;z-index:42;max-width:min(520px,86vw);pointer-events:none;opacity:0;transition:opacity .8s;text-shadow:0 2px 14px #000}
+#vpx i{display:block;height:1px;width:0;background:linear-gradient(90deg,#f2c46d,#0000);transition:width 1.2s .2s;margin-bottom:10px}
+#vpx b{display:block;font:500 clamp(18px,2.6vw,30px)/1.25 'Unbounded',var(--h),sans-serif;color:#fff;letter-spacing:.02em}
+#vpx small{display:block;margin-top:6px;color:#e9e6f2;font-size:13px}
+#vpx.on{opacity:1}#vpx.on i{width:180px}
+#vpx.fin b{letter-spacing:.3em;text-transform:uppercase}
+#en{transition:opacity .5s,width .5s}
+#pl.vpx-busy #en{opacity:0;pointer-events:none}
+#pl.vpx-fin #en{width:min(500px,92vw)}
+@media(max-width:700px){#pl.vpx-fin #en{width:auto}}
+#vpsc{padding:14px;border-radius:14px;background:#10141ff2;border:1px solid #ffffff1a}
+.vsh{display:flex;gap:14px;align-items:center}
+.vsr{width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f2c46d calc(var(--p)*1%),#ffffff1c 0)}
+.vsr b{width:52px;height:52px;border-radius:50%;background:#10141f;display:grid;place-items:center;font-size:18px}
+.vsh small{display:block;opacity:.65;font-size:12px}
+.vsb{display:flex;gap:6px;align-items:flex-end;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.vsb div{flex:1;min-width:26px;text-align:center;font-size:10px}
+.vsb span{display:flex;height:58px;align-items:flex-end;justify-content:center}
+.vsb i{width:10px;border-radius:5px;background:#ffffff26;height:6px}
+.vsb .s i{background:linear-gradient(#ffe2a6,#c98f3a);box-shadow:0 0 8px #f2c46d66}
+.vsb .cur{color:#f2c46d;font-weight:700}
+.vsd{display:grid;grid-template-columns:24px 1fr;gap:4px 8px;margin-top:12px;font-size:11px;align-items:center}
+.vsd i{height:5px;border-radius:3px;background:#f2c46d;min-width:2px}
+#vpsnow{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;display:none}
+#vpsnow i{position:absolute;top:-6px;width:3px;height:3px;border-radius:50%;background:#eaf4ff;opacity:.5;animation:vpfall linear infinite}
+@keyframes vpfall{to{transform:translate3d(24px,102vh,0)}}
+#vpgift{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;display:none;align-items:center;border-radius:99px;background:#10141ff5;border:1px solid #f2c46d77;box-shadow:0 8px 24px #0008}
+#vpgift button{background:none;border:0;color:#fff;cursor:pointer;padding:11px 14px;font:600 13px var(--h),sans-serif}
+#vpgift button+button{opacity:.55;padding-left:4px}
+#vpgift em{display:inline-block;font-style:normal;margin-right:8px}
+#vpgift.open em{animation:vpgift .7s ease}
+@keyframes vpgift{30%{transform:rotate(-18deg) scale(1.3)}60%{transform:rotate(14deg) scale(1.5)}}
+@media(prefers-reduced-motion:reduce){#vpsnow{display:none!important}#vpgift.open em{animation:none}}
 </style>
-<script>(()=>{
-const VAPID=''; /* paste your VAPID PUBLIC key to enable push */
-const TH={lgbt:['LGBTQ+ themes',/lgbt|queer|\bgay\b|lesbian|bisexual|transgender|same[- ]sex/i],romance:['Romance and sex',/romance|romantic|\bsex|erotic|nudity/i],violence:['Violence',/violen|\bgore\b|graphic|blood|fight/i],horror:['Horror',/horror|slasher|scary/i]};
-const themes=t=>{const x=(t.tags||[]).join(' ');return[...new Set(Object.keys(TH).filter(k=>TH[k][1].test(x)).concat((t.ai_themes||[]).filter(k=>TH[k])))]};
-const pid=()=>(AP&&AP.id)||'guest',prefs=()=>{try{return JSON.parse(localStorage.getItem('vp_bounds_'+pid()))||U?.user_metadata?.vp_bounds?.[pid()]||{}}catch(e){return{}}};
-const prog=()=>Object.values(PRG).concat(Object.values(LP)),half=p=>p&&(p.done||(p.dur&&p.pos/p.dur>=.5));
-let eAt=0,eSet=new Set(),eKey='';
-function earned(){if(Date.now()-eAt<2000&&eKey===pid())return eSet;eAt=Date.now();eKey=pid();eSet=new Set();
-((AP&&AP.seeds)||[]).forEach(id=>tagsOf(id).forEach(g=>themes({tags:[g]}).forEach(k=>eSet.add(k))));
-const seen={},old=Date.now()-90*864e5;prog().forEach(p=>{const t=DBM[p.t];if(t&&half(p)&&!(p.at&&+new Date(p.at)<old))themes(t).forEach(k=>(seen[k]=seen[k]||new Set).add(p.t))});
-Object.keys(seen).forEach(k=>seen[k].size>=2&&eSet.add(k));return eSet}
-/* boundaries: newness, trending and promotions never override these */
-sensHide=function(t,ctx){const th=themes(t);if(!th.length)return false;if(isKid())return true;const p=prefs();return th.some(k=>p[k]=='hide'||(p[k]!='show'&&!earned().has(k)&&!(ctx&&themes(ctx).includes(k))))};
-const hp=heroPick;heroPick=a=>hp(a.filter(t=>!sensHide(t)&&!t.ai_flag&&!/18/.test(t.r||t.age_rating||'')));
-const redraw=()=>{eAt=0;window.__rh='';try{safeRender()}catch(e){}};
-sensModal=function(){$('#bx')?.remove();document.body.insertAdjacentHTML('beforeend','<div id="bx"><div class="aqx"></div></div>');const o=$('#bx'),d=()=>{const p=prefs();o.firstChild.innerHTML='<h3>Content preferences</h3><p>Auto follows your three picks and what you really watch. Search always finds everything.</p>'+Object.keys(TH).map(k=>`<div class="br"><b>${TH[k][0]}</b>${['auto','show','hide'].map(v=>`<button class="wb ${(p[k]||'auto')==v?'on':''}" data-k="${k}" data-v="${v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>`).join('')+'<button class="wb" data-x="1">Done</button>'};d();
-o.onclick=e=>{const b=e.target.closest('button');if(e.target==o||b?.dataset.x)return o.remove();if(!b)return;const p={...prefs(),[b.dataset.k]:b.dataset.v};try{localStorage.setItem('vp_bounds_'+pid(),JSON.stringify(p))}catch(x){}if(U&&sb)sb.auth.updateUser({data:{vp_bounds:{...(U.user_metadata?.vp_bounds||{}),[pid()]:p}}}).catch(()=>{});d();redraw()}};
-/* Your Items: follow at 50%, alerts in the bell */
-const done=new Set;let notes=[],flag=[];
-async function follow(){if(!U||!sb||isKid())return;const rows=prog().filter(p=>{const t=DBM[p.t];return t&&t.kind!='movie'&&half(p)&&!done.has(U.id+p.t)}).map(p=>({user_id:U.id,title_id:p.t}));if(!rows.length)return;const r=await sb.from('follows').upsert([...new Map(rows.map(x=>[x.title_id,x])).values()],{onConflict:'user_id,title_id',ignoreDuplicates:true});if(!r.error)rows.forEach(x=>done.add(U.id+x.title_id))}
-function dot(){const b=$('#bn');if(!b)return;b.querySelector('.fdt')?.remove();if(!isKid()&&(notes.some(n=>!n.read)||flag.length))b.insertAdjacentHTML('beforeend','<i class="fdt"></i>')}
-async function pull(){if(!U||!sb){notes=[];flag=[];return dot()}const r=await sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(20);notes=r.data||[];flag=P?.role=='developer'?DB.filter(t=>t.ai_flag):[];dot()}
-function paint(){const p=$('#aun');if(!p||isKid())return;const push=VAPID&&'PushManager'in window&&Notification.permission!='granted';
-p.querySelector('.aunh').insertAdjacentHTML('afterend',notes.map(n=>`<div class="aui2"><div class="aiq"><div class="aik"><span>NEW EPISODE</span></div><b>${esc(DBM[n.title_id]?.title||'Your series')}</b><small>${esc(n.body)}</small></div><div class="aia"><button data-f="play" data-t="${n.title_id}" data-e="${n.episode_id}">Watch</button><button class="gh" data-f="stop" data-t="${n.title_id}">Stop following</button></div></div>`).join('')+flag.map(t=>`<div class="aui2"><div class="aiq"><div class="aik"><span>AI CHECK</span></div><b>${esc(t.title)}</b><small>AI found: ${esc((t.ai_themes||[]).join(', '))}. Held back from the hero.</small></div><div class="aia"><button data-f="ok" data-t="${t.id}">Tags checked, allow in hero</button></div></div>`).join('')+(push?'<div class="aia"><button data-f="push">Alert me when the site is closed</button></div>':''));
-const ids=notes.filter(n=>!n.read).map(n=>n.id);if(ids.length)sb.from('notifications').update({read:true}).in('id',ids).then(()=>{notes.forEach(n=>n.read=true);dot()})}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-f]');if(!b)return;e.stopPropagation();const{f,t,e:ep}=b.dataset;
-if(f=='play'){$('#aun')?.remove();pl(t,ep)}else if(f=='stop'){await sb.from('follows').update({active:false}).eq('user_id',U.id).eq('title_id',t);toast('Stopped following');b.closest('.aui2').remove()}
-else if(f=='ok'){const r=await sb.from('titles').update({ai_flag:false}).eq('id',t);if(r.error)return toast(r.error.message);DBM[t].ai_flag=false;b.closest('.aui2').remove();redraw();pull()}
-else if(f=='push'){try{if(await Notification.requestPermission()!='granted')return;const g=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const k=Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),sub=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}),r=await sb.from('push_subs').upsert({user_id:U.id,endpoint:sub.endpoint,sub:sub.toJSON()});if(r.error)throw r.error;b.remove();toast('Alerts are on')}catch(x){toast('Could not turn alerts on: '+x.message)}}},true);
-const hook=()=>{if(!window.AUR||AUR.vpN)return;AUR.vpN=1;const o=AUR.bell;AUR.bell=()=>{o();paint()}};
-/* Groq: tag each upload once, in the background */
-let tagging=0;async function tag(){if(tagging||!U||!sb||!P||isKid())return;const t=DB.find(x=>!x.ai_checked_at&&!x.aiTried&&(x.created_by==U.id||P.role=='developer'));if(!t)return;tagging=1;t.aiTried=1;try{const r=await sb.functions.invoke('aura-ai',{body:{action:'tag',id:t.id}});if(r.data?.ok){Object.assign(t,r.data.title);redraw()}}catch(e){}tagging=0}
-/* Ask AURA */
-document.querySelector('#bs')?.insertAdjacentHTML('beforebegin','<button id="aqb" aria-label="Ask AURA">✨<span> Ask AURA</span></button>');
-function ask(){if(!U)return toast('Sign in to ask AURA');$('#aq')?.remove();document.body.insertAdjacentHTML('beforeend','<div id="aq"><div class="aqx"><h3>Ask AURA</h3><input maxlength="200" placeholder="Something light for a Sunday with the family"><div></div></div></div>');const o=$('#aq'),i=o.querySelector('input'),out=i.nextElementSibling;i.focus();o.onclick=e=>{const b=e.target.closest('[data-id]');if(b){o.remove();detL(b.dataset.id)}else if(e.target==o)o.remove()};
-i.onkeydown=async e=>{e.stopPropagation();if(e.key=='Escape')return o.remove();const q=i.value.trim();if(e.key!='Enter'||!q||i.disabled)return;i.disabled=true;out.textContent='Looking…';let f=null;try{const r=await sb.functions.invoke('aura-ai',{body:{action:'ask',q}});f=r.data?.filters}catch(x){}i.disabled=false;
-const words=(f?[...(f.genres||[]),...(f.moods||[]),...(f.words||[])]:q.split(/\s+/)).map(w=>String(w).toLowerCase()).filter(w=>w.length>2);
-const list=DB.filter(t=>t.status=='published'&&!sensHide(t)&&(!f?.kind||(t.kind=='movie')==(f.kind=='movie'))&&(!f?.max_minutes||!t.runtime_min||t.runtime_min<=f.max_minutes)).map(t=>{const h=(t.title+' '+(t.tags||[]).join(' ')+' '+(t.synopsis||'')).toLowerCase();return[t,words.filter(w=>h.includes(w)).length]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||vsc(b[0])-vsc(a[0])).slice(0,8);
-out.innerHTML=list.map(([t])=>`<button class="wc" data-id="${t.id}"><img src="${esc(t.backdrop_url||t.thumb_url||t.poster_url||'')}" alt=""><span><b>${esc(t.title)}</b><small>${esc(t.ai_hook||'')}</small></span></button>`).join('')||'<p>Nothing matches that yet. Try other words.</p>'}}
-document.querySelector('#aqb')?.addEventListener('click',ask);
-setInterval(()=>{hook();follow().catch(()=>{})},15000);setInterval(()=>pull().catch(()=>{}),60000);setInterval(()=>tag(),20000);setTimeout(()=>{hook();pull().catch(()=>{});redraw()},3000);hook()})();
+<script id="v65">
+/* v65: end-of-title timeline, show scorecard, festive season */
+(()=>{
+const line=document.createElement('div');line.id='vpx';PLR.appendChild(line);
+let lt=0;
+const crcEl=()=>document.getElementById('crc'),on=e=>!!e&&e.classList.contains('on');
+const sync=()=>{const b=on(line)||on(crcEl());if(PLR.classList.contains('vpx-busy')!=b)PLR.classList.toggle('vpx-busy',b)};
+if(crcEl())new MutationObserver(sync).observe(crcEl(),{attributes:true,attributeFilter:['class']});
+const hide=()=>{clearTimeout(lt);line.classList.remove('on');sync()};
+function plan(c){const t=c.t,n=nextEp(),sn=(t.seasons||[]).find(s=>c.ep&&s.id==c.ep.season_id);
+ if(n)return c.ep&&n.season_id!=c.ep.season_id&&sn?{h:'End of '+(t.kind=='volume'?'Volume ':'Season ')+sn.number,fin:1}:null;
+ const up=(t.upcoming||[]).slice().sort((a,b)=>String(a.air_at||'9')<String(b.air_at||'9')?-1:1)[0];
+ if(up||(t.kind!='movie'&&t.more_coming)){const w=String(window.vpMorWord?vpMorWord(t):'stories').toLowerCase();let d='';
+  if(up&&up.air_at)d=new Date(up.air_at).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+  return{h:'More '+w+(/s$/.test(w)?' are':' is')+' on the way',s:[up&&up.label,d].filter(Boolean).join(', ')||t.more_coming_note||''}}
+ return t.kind=='movie'?null:{h:'The End',fin:1}}
+/* returns false while the end line owns the screen */
+function tick(c,end){if(!c||c.trailer||!c.t||!V.duration||V.currentTime<5)return true;
+ let cs=null;try{cs=mkOf().cs}catch(e){}
+ const at=cs>0?cs:V.duration-8;
+ if(c.vxDone){if(V.currentTime<at-3){c.vxDone=0;hide()}return !on(line)}
+ if(!end&&V.currentTime<at)return true;
+ c.vxDone=1;const p=plan(c);if(!p)return true;
+ const x=crcEl();x&&x.classList.remove('on');
+ line.className=p.fin?'fin':'';line.innerHTML='<i></i><b>'+esc(p.h)+'</b>'+(p.s?'<small>'+esc(p.s)+'</small>':'');
+ void line.offsetWidth;line.classList.add('on');sync();clearTimeout(lt);lt=setTimeout(hide,5000);return false}
+window.vpEndGate=c=>tick(c);
+V.addEventListener('timeupdate',()=>{tick(CUR);if(PLR.classList.contains('vpx-fin')&&!V.ended)PLR.classList.remove('vpx-fin')});
+V.addEventListener('ended',()=>{tick(CUR,1);PLR.classList.add('vpx-fin')});
+V.addEventListener('loadstart',()=>{hide();PLR.classList.remove('vpx-fin')});
+
+/* scorecard: sits above the star rating in the end panel */
+async function score(c){let box=document.getElementById('vpsc');if(!box){box=document.createElement('div');box.id='vpsc';$('#en').prepend(box)}
+ box.innerHTML='';box.style.display='none';let R=[];
+ try{const r=await sb.rpc('season_scores',{p_title:c.t.id});if(!r.error)R=r.data||[]}catch(e){}
+ if(CUR!==c)return;
+ const agg=a=>{const n=a.reduce((s,r)=>s+ +r.n,0);return{n,avg:n?a.reduce((s,r)=>s+r.value*r.n,0)/n:0}};
+ let all=agg(R);const t=DBM[c.t.id]||c.t;if(!R.length)all={n:+t.rating_count||0,avg:+t.rating_avg||0};
+ const ok=all.n>=3;let h=`<div class="vsh"><div class="vsr" style="--p:${ok?all.avg*20:0}"><b>${ok?all.avg.toFixed(1):'–'}</b></div><div><b>${esc(c.t.title)}</b><small>${ok?all.n+' ratings, out of 5':'Be among the first to rate'}</small></div></div>`;
+ const L=c.ep&&c.L?c.L.filter(e=>e.season_id==c.ep.season_id):[];
+ if(L.length>=3){const S=L.map(e=>agg(R.filter(r=>r.episode_id==e.id))),top=Math.max(0,...S.filter(s=>s.n>=3).map(s=>s.avg));
+  h+='<div class="vsb">'+L.map((e,i)=>{const s=S[i],k=s.n>=3;return`<div class="${k?'s':''}${e.id==c.ep.id?' cur':''}" title="${esc(e.title||'')}">${k&&s.avg==top?'♛':'&nbsp;'}<span><i${k?` style="height:${s.avg*20}%"`:''}></i></span>${k?s.avg.toFixed(1):'–'}<br>E${e.number}</div>`}).join('')+'</div>'}
+ else if(!c.ep&&ok&&R.length)h+='<div class="vsd">'+[5,4,3,2,1].map(v=>`<span>${v}★</span><i style="width:${agg(R.filter(r=>r.value==v)).n/all.n*100}%"></i>`).join('')+'</div>';
+ box.innerHTML=h;box.style.display=''}
+const es=enShow;enShow=function(){const c=CUR,was=c&&c.enOn;es.apply(this,arguments);if(c&&c.enOn&&!was)score(c)};
+const rt=rate;rate=async function(){await rt.apply(this,arguments);if(CUR&&CUR.enOn)score(CUR)};
+
+/* festive season: switches off by itself after 6 January */
+const now=new Date();let off=0;try{off=localStorage.getItem('vp_festive')=='off'}catch(e){}
+if(off||!(now.getMonth()==11||(now.getMonth()==0&&now.getDate()<=6)))return;
+document.documentElement.classList.add('fest');
+const snow=document.createElement('div');snow.id='vpsnow';
+for(let i=0;i<14;i++){const f=document.createElement('i');f.style.cssText=`left:${(i*7.3+3)%100}%;animation-duration:${11+i%5*2}s;animation-delay:-${i*1.7}s;scale:${.6+i%3*.3}`;snow.appendChild(f)}
+const g=document.createElement('div');g.id='vpgift';g.innerHTML='<button data-g="o"><em>🎁</em>Unwrap tonight’s pick</button><button data-g="x" title="Turn off festive touches" aria-label="Turn off festive touches">✕</button>';
+document.body.append(snow,g);
+const seen=id=>{const e=document.getElementById(id);return !!e&&!e.classList.contains('hide')};
+const timer=setInterval(()=>{const h=document.documentElement.classList,play=seen('pl'),low=h.contains('lowend')||h.contains('lite');
+ snow.style.display=!low&&!play&&(seen('auth')||seen('pk'))?'block':'none';
+ g.style.display=seen('app')&&!play&&!seen('auth')&&!seen('pk')&&!on(document.getElementById('md'))&&DB.length?'flex':'none'},700);
+function pick(){const ta={};Object.entries(RT).forEach(([k,v])=>{if(v>=4){const x=DBM[k.split(':')[0]];x&&x.tags.forEach(y=>ta[y]=(ta[y]||0)+1)}});
+ const L=DB.filter(x=>x.status=='published'&&!WDB.has(x.id)&&!sensHide(x)&&vsrc(x,x.kind=='movie'?null:eps(x)[0]).length).map(x=>[x,x.tags.reduce((s,y)=>s+(ta[y]||0),0)+(+x.rating_avg||0)/5]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return L.length?L[Math.random()*L.length|0][0]:null}
+g.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;
+ if(b.dataset.g=='x'){try{localStorage.setItem('vp_festive','off')}catch(x){}clearInterval(timer);snow.remove();g.remove();document.documentElement.classList.remove('fest');return toast('Festive touches are off')}
+ const p=pick();if(!p)return toast('You have seen everything for now');g.classList.add('open');setTimeout(()=>{g.classList.remove('open');detL(p.id)},750)};
+})();
 </script>
+<style id="v66css">
+html:not(.fest) .vx{display:none!important}
+#vptree{position:fixed;left:clamp(4px,2vw,28px);bottom:0;width:clamp(96px,17vw,250px);z-index:9998;pointer-events:none;opacity:0;transform:translateY(30px) scale(.9);transform-origin:bottom;transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.2,1);filter:drop-shadow(0 0 22px #ffb84d55)}
+#vptree.on{opacity:1;transform:none}
+#vptree svg{display:block;width:100%;overflow:visible}
+.vxb{animation:vxtw 1.8s ease-in-out infinite;filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 6px currentColor);fill:currentColor}
+@keyframes vxtw{50%{opacity:.25}}
+@media(max-width:700px){#vptree{width:84px}}
+@media(prefers-reduced-motion:reduce){.vxb{animation:none}}
+html.lowend .vxb,html.lite .vxb{filter:none;animation:none}
+</style>
+<script id="v66">
+/* v66: tree and AURA greeting in the vibe heading */
+(()=>{
+const h=document.documentElement;if(!h.classList.contains('fest'))return;
+const C=['#ff5d6c','#ffd166','#5ee29a','#6cc4ff'];
+const bulb=(x,y,r,i)=>`<circle class="vxb" cx="${x}" cy="${y}" r="${r}" style="color:${C[i%4]};animation-delay:-${(i*.37%1.8).toFixed(2)}s"/>`;
+const tree=document.createElement('div');tree.id='vptree';tree.className='vx';
+const tiers=[[100,34,42,104],[100,72,58,158],[100,116,76,216]];
+let t=`<svg viewBox="0 0 200 250"><rect x="90" y="212" width="20" height="34" rx="3" fill="#5a3418"/>`;
+[...tiers].reverse().forEach(([x,y,w,b],i)=>t+=`<path d="M${x} ${y}L${x+w} ${b}Q${x} ${b+16} ${x-w} ${b}Z" fill="${['#0f4a33','#146040','#1b754c'][i]}"/>`);
+[[66,86,134,98],[52,132,148,148],[34,188,166,204]].forEach(([x1,y1,x2,y2],r)=>{t+=`<path d="M${x1} ${y1}Q100 ${y2+18} ${x2} ${y2}" stroke="#f2c46d" stroke-width="1.5" fill="none" opacity=".8"/>`;
+ const n=5+r*2;for(let k=0;k<n;k++){const u=k/(n-1),x=(1-u)*(1-u)*x1+2*u*(1-u)*100+u*u*x2,y=(1-u)*(1-u)*y1+2*u*(1-u)*(y2+18)+u*u*y2;t+=bulb(x.toFixed(1),(y+3).toFixed(1),3.6,k+r)}});
+t+=[[92,62],[108,74],[80,168],[124,120],[140,190]].map((q,k)=>bulb(q[0],q[1],3,k+2)).join('');
+t+='<path class="vxb" style="color:#ffd166" d="M100 8l7 17 18 2-14 12 4 18-15-10-15 10 4-18-14-12 18-2z"/></svg>';
+tree.innerHTML=t;
+
+document.body.append(tree);
+const seen=id=>{const e=document.getElementById(id);return !!e&&!e.classList.contains('hide')};
+const occasion=()=>{const d=new Date();return d.getMonth()==0?'New Year':d.getDate()<=25?'Christmas':'the holidays'};
+function local(n,id){const o=occasion(),L=o=='New Year'?[`Happy New Year, ${n}. Fresh stories start here.`,`New year, new favourites, ${n}.`,`Cheers to the new year, ${n}.`]
+ :[`Ho ho ho, ${n}! Your grid is wrapped and ready.`,o=='Christmas'?`Merry Christmas, ${n}.`:`Happy holidays, ${n}.`,`The lights are on, ${n}. Pick something wonderful.`,`Jingle all the way to the couch, ${n}.`,`Season’s greetings, ${n}. Tonight’s stories are waiting.`];
+ let k=new Date().getDate();for(const c of String(id))k+=c.charCodeAt(0);return L[k%L.length]}
+const HI={};
+function paint(){const c=document.querySelector('#rows .ch[data-q]'),t=c&&c.closest('.row').querySelector('h2');if(!t||!AP)return;
+ const fest=h.classList.contains('fest'),v=fest?HI[AP.id]:'';
+ if(v){if(!t.dataset.o)t.dataset.o=t.textContent;if(t.textContent!=v)t.textContent=v}else if(!fest&&t.dataset.o){t.textContent=t.dataset.o;delete t.dataset.o}}
+async function greet(a){
+ HI[a.id]=local(String(a.name||'friend').split(' ')[0],a.id);paint();
+ const ta={};Object.entries(RT).forEach(([k,v])=>{if(v>=4){const x=DBM[k.split(':')[0]];x&&x.tags.forEach(g=>ta[g]=(ta[g]||0)+1)}});
+ const top=Object.keys(ta).sort((x,y)=>ta[y]-ta[x]).slice(0,2),n=String(a.name||'friend').split(' ')[0],key='vp_hi_'+a.id+'_'+new Date().toDateString();
+ let text='';try{text=localStorage.getItem(key)||''}catch(e){}
+ if(!text){try{const r=await Promise.race([sb.functions.invoke('aura-greeting',{body:{name:n,hour:new Date().getHours(),occasion:occasion(),tastes:top,kid:typeof isKid=='function'&&isKid()}}),new Promise(r=>setTimeout(()=>r({}),3000))]);
+  const s=r.data&&r.data.text;if(s&&s.length<100){text=s;try{localStorage.setItem(key,s)}catch(e){}}}catch(e){}}
+ HI[a.id]=text||local(n,a.id);paint()}
+const done=new Set();
+const rows=document.getElementById('rows');if(rows)new MutationObserver(paint).observe(rows,{childList:true});
+const timer=setInterval(()=>{if(!h.classList.contains('fest')){clearInterval(timer);paint();return}
+ const I=document.getElementById('intro'),intro=!!I&&!I.classList.contains('out'),pre=intro||seen('auth')||seen('pk');
+ tree.classList.toggle('on',pre&&!seen('pl'));
+ if(!pre&&seen('app')&&AP&&DB.length){if(!done.has(AP.id)){done.add(AP.id);greet(AP)}paint()}},500);
+})();
+</script>
+<script>
+/* v71: playlists, studios, views, staff messages, publish feedback */
+(()=>{const q=s=>document.querySelector(s),staff=()=>!!(U&&P&&/^(developer|director)$/.test(P.role)&&!(typeof isKid=='function'&&isKid())),dev=()=>staff()&&P.role=='developer';
+let PLS=[],ST=[],M=[],RD=new Set(),PEOPLE=[],FB=[],who='',ch=null;
+document.head.insertAdjacentHTML('beforeend',`<style>.vpt{flex:0 0 210px;height:130px;border-radius:14px;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#1c1730,#3a2a18);border:1px solid #ffffff18}.vpt img{width:100%;height:100%;object-fit:cover;opacity:.55}.vpt span{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:700}.vpt small{display:block;opacity:.75;font-weight:400}
+.vpo{position:fixed;inset:0;z-index:99990;background:#05040bee;display:flex;align-items:center;justify-content:center;padding:18px;color:#fff}.vpb2{width:min(640px,100%);max-height:88vh;overflow:auto;background:#12101d;border:1px solid #f2c46d55;border-radius:20px;padding:22px}.vpb2 textarea,.vpb2 select,.vpb2 input{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:10px;border:1px solid #fff2;background:#0b0914;color:#fff;font:inherit}.vpb2 button{margin:4px 6px 0 0;padding:9px 16px;border-radius:99px;border:0;background:#f2c46d;color:#171006;font-weight:700;cursor:pointer}.vpb2 button.g{background:#ffffff18;color:#fff}.vpm1{border-top:1px solid #fff1;padding:10px 0;white-space:pre-wrap}.vpg4{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.vpg4 img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;cursor:pointer}
+#vpin{position:fixed;left:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:900;border:0;border-radius:99px;padding:12px 16px;background:#f2c46d;color:#171006;font-weight:800;cursor:pointer}</style>`);
+const shut=()=>q('.vpo')?.remove(),box=h=>{shut();document.body.insertAdjacentHTML('beforeend',`<div class="vpo"><div class="vpb2">${h}<div><button class="g" data-vx>Close</button></div></div></div>`)};
+const redraw=()=>{try{window.__rh='';renderLive()}catch(e){}};
+const lists=live=>{const m=new Map(live.map(t=>[t.id,t]));return[['ml','My list',live.filter(t=>MY.has(t.id))],['tp','Top picks',topList(live).slice(0,12)],['fr','Freshly added',live.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,12)],...PLS.map(p=>[p.id,p.name,(p.items||[]).map(i=>m.get(i)).filter(Boolean)])]};
+let GR={};const tile=(k,n,a,at='data-vg')=>`<div class="vpt" ${at}="${k}" tabindex="0">${a[0]?`<img src="${esc(a[0].backdrop_url||a[0].poster_url||'')}" alt="" loading="lazy">`:''}<span>${esc(n)}<small>${a.length} titles</small></span></div>`;
+window.vpRows=(live,dc,put)=>{GR={};let h=lists(live).map(([k,n,a])=>(GR[k]=[n,a],tile(k,n,a))).join('');if(U)h+='<div class="vpt" data-vnew tabindex="0"><span>＋ New playlist</span></div>';put(3,R('Playlists',h),1);
+const s=ST.map(x=>[x,live.filter(t=>t.created_by==x.id)]).filter(x=>x[1].length);let g=s.map(([x,a])=>(GR['s'+x.id]=[x.name,a],tile('s'+x.id,x.name||'Studio',a))).join('');for(let i=s.length;i<3;i++)g+='<div class="vpt" data-cr><span>Your studio here<small>Become a director</small></span></div>';put(3,R('Studios',g),1)};
+async function addTo(tid){const r=await sb.from('vp_playlists').select('*').order('created_at');PLS=r.data||[];box(`<h3>Add to playlist</h3>${PLS.map(p=>`<button class="g" data-vadd="${p.id}" data-tid="${tid}">${esc(p.name)}</button>`).join('')}<input id="vpn" placeholder="New playlist name" maxlength="40"><button data-vmk="${tid||''}">Create</button>`)}
+new MutationObserver(()=>{const b=q('#mdb [data-dp]');if(b&&U&&!q('#mdb [data-va]'))b.parentElement.insertAdjacentHTML('beforeend',`<button class="sbtn" data-va="${b.dataset.dp}">＋ Playlist</button><button class="sbtn" data-vv="${b.dataset.dp}">👁 Views</button>`)}).observe(q('#mdb'),{childList:true,subtree:true});
+const name=i=>PEOPLE.find(p=>p.id==i)?.display_name||'Team member';
+const row=m=>`<div class="vpm1"><small>${esc(name(m.sender))} · ${new Date(m.created_at).toLocaleString()}${m.recipient?'':' · Announcement'}${dev()&&m.sender==U.id&&!m.recipient?` · seen by ${m.seen||0}`:''}</small>\n${esc(m.body)}${m.sender!=U.id?`<div><button class="g" data-vr="${m.sender}">Reply</button></div>`:''}</div>`;
+function panel(){const fb=dev()&&FB.length?`<h4>Publishing feedback · ${(FB.reduce((a,f)=>a+f.stars,0)/FB.length).toFixed(1)}★</h4>${FB.map(f=>`<div class="vpm1">${'★'.repeat(f.stars)} <small>${esc(name(f.user_id))}</small>\n${esc(f.body||'')}</div>`).join('')}`:'';
+box(`<h3>Messages</h3><select id="vpto">${dev()?'<option value="">Announcement: all directors and developers</option>':''}${PEOPLE.filter(p=>p.id!=U.id&&(dev()||p.role=='developer')).map(p=>`<option value="${p.id}" ${p.id==who?'selected':''}>${esc(p.display_name)} (${p.role})</option>`).join('')}</select><textarea id="vptx" rows="3" maxlength="1000" placeholder="How are you finding Venus Prime?"></textarea><button data-vsend>Send</button>${M.map(row).join('')}${fb}`);
+M.forEach(seen)}
+const seen=m=>{if(m.sender==U.id||RD.has(m.id))return;RD.add(m.id);sb.from('devmsg_reads').insert({msg_id:m.id}).then(()=>badge())};
+const unread=()=>M.filter(m=>m.sender!=U.id&&!RD.has(m.id));
+function badge(){const b=q('#vpin');if(b){const n=unread().length;b.textContent=n?'✉ '+n:'✉'}}
+function alertNew(){const m=unread()[0];if(!m||q('.vpo')||!q('#pl').classList.contains('hide'))return;box(`<h2>${m.recipient?'New message':'📣 Announcement'}</h2><small>From ${esc(name(m.sender))}</small><p style="white-space:pre-wrap;font-size:1.15em">${esc(m.body)}</p><button data-vr="${m.sender}">Reply</button>`);seen(m)}
+async function pull(){if(!staff()){q('#vpin')?.remove();return}if(!q('#vpin'))document.body.insertAdjacentHTML('beforeend','<button id="vpin" aria-label="Messages">✉</button>');
+const[a,b,c]=await Promise.all([sb.from('devmsg').select('*').order('created_at',{ascending:false}).limit(50),sb.from('devmsg_reads').select('msg_id,user_id'),sb.rpc('vp_staff')]);if(a.error)return;M=a.data;PEOPLE=c.data||[];RD=new Set((b.data||[]).filter(r=>r.user_id==U.id).map(r=>r.msg_id));M.forEach(m=>m.seen=(b.data||[]).filter(r=>r.msg_id==m.id).length);
+if(dev())FB=(await sb.from('publish_feedback').select('*').order('created_at',{ascending:false}).limit(40)).data||[];
+if(!ch)ch=sb.channel('devmsg').on('postgres_changes',{event:'INSERT',schema:'public',table:'devmsg'},()=>pull()).subscribe();badge();alertNew()}
+window.vpFb=()=>{if(U)box(`<h3>Published 🎉 How was the publishing flow?</h3><select id="vps"><option value="5">★★★★★ Smooth</option><option value="4">★★★★ Good</option><option value="3">★★★ Okay</option><option value="2">★★ Hard</option><option value="1">★ Very hard</option></select><textarea id="vpf" rows="3" maxlength="1000" placeholder="What worked, what did not?"></textarea><button data-vfb>Send feedback</button>`)};
+document.addEventListener('click',async e=>{const t=e.target.closest('#vpin,[data-vx],[data-vg],[data-vo],[data-vnew],[data-va],[data-vadd],[data-vmk],[data-vv],[data-vr],[data-vsend],[data-vfb]');if(!t)return;e.stopPropagation();const d=t.dataset,ok=r=>r.error?(toast(r.error.message),0):1;
+if(t.id=='vpin'){await pull();shut();panel()}else if('vx'in d)shut();else if(d.vg){const[n,a]=GR[d.vg];box(`<h3>${esc(n)}</h3><div class="vpg4">${a.map(x=>`<img src="${esc(x.poster_url||'')}" alt="${esc(x.title)}" data-vo="${x.id}">`).join('')||'<p>Nothing here yet.</p>'}</div>`)}
+else if(d.vo){shut();detL(d.vo)}else if('vnew'in d)addTo('');else if(d.va)addTo(d.va);
+else if('vmk'in d){const n=q('#vpn').value.trim();if(n&&ok(await sb.from('vp_playlists').insert({name:n,items:d.vmk?[d.vmk]:[]}))){shut();toast('Playlist created');load()}}
+else if(d.vadd){const p=PLS.find(x=>x.id==d.vadd);if(ok(await sb.from('vp_playlists').update({items:[...new Set([...(p.items||[]),d.tid])]}).eq('id',p.id))){shut();toast('Added to '+p.name);load()}}
+else if(d.vv){const r=await sb.rpc('title_viewers',{p_title:d.vv});if(ok(r))t.textContent='👁 '+r.data+(r.data==1?' viewer':' viewers')}
+else if(d.vr){who=d.vr;panel()}
+else if('vsend'in d){const body=q('#vptx').value.trim();if(body&&ok(await sb.from('devmsg').insert({body,recipient:q('#vpto').value||null}))){toast('Sent');shut();pull()}}
+else if('vfb'in d){if(ok(await sb.from('publish_feedback').insert({stars:+q('#vps').value,body:q('#vpf').value.trim()}))){shut();toast('Thank you')}}},true);
+async function load(){if(!U||!sb)return;const[a,b]=await Promise.all([sb.from('vp_playlists').select('*').order('created_at'),sb.rpc('vp_studios')]);PLS=a.data||[];ST=b.data||[];redraw()}
+let last;setInterval(()=>{const id=U&&U.id;if(id!==last){last=id;M=[];PLS=[];shut();if(ch){sb.removeChannel(ch);ch=null}if(id){load();setTimeout(pull,4000)}else q('#vpin')?.remove()}},1500);setInterval(()=>{if(U&&!document.hidden)pull()},45000)})();
+</script>
+<style id="vpm72">#vpfab{display:none}
+@media(max-width:700px){
+#bc{display:none!important}
+#vpfab{display:flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border:0;border-radius:50%;align-items:center;justify-content:center;background:#f2c46d;color:#171006;box-shadow:0 8px 28px #000a;transition:transform .15s}
+#vpfab:active{transform:scale(.92)}#vpfab[hidden],body:has(.ovl.on) #vpfab,body:has(#pl:not(.hide)) #vpfab,body:has(#pk:not(.hide)) #vpfab{display:none}
+body:has(.ovl.on) #vpin,body:has(.ovl.on) #vpgift{display:none!important}
+#sd.ovl.stud{display:block;padding:0;overflow:hidden;background:#07060e}
+#sd #stu.stu{display:flex;flex-direction:column;width:100%;max-width:100%;height:100%;max-height:none;margin:0;border:0;border-radius:0;background:#07060e;overflow:hidden}
+#stu .sh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:none;height:auto;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid #ffffff14}
+#stu .sh .logo{order:1;flex:1;min-width:0}#stu .sh .nmp{order:2}#stu .sh>.ib{order:3}
+#stu .sh .tb{order:4;flex:0 0 100%;display:flex;flex-direction:row;gap:2px;padding:3px;margin:0;border-radius:13px;background:#ffffff12;overflow-x:auto;scrollbar-width:none}
+#stu .sh .tb button{flex:1 0 auto;white-space:nowrap;padding:9px 14px;margin:0;border-radius:10px;font-size:13px}
+#stu .sh .tb button.on{background:#f2c46d;color:#171006;font-weight:700}
+#stu .sb2{flex:1;min-height:0;min-width:0;width:100%;padding:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:96px}
+#stu .sb2>*{min-width:0;max-width:100%;box-sizing:border-box}
+#stu #wz{padding:14px 16px 0;width:100%}
+#stu .stp{display:flex;gap:4px;margin:0 0 18px;overflow:hidden}
+#stu .stp span{flex:1 1 0;min-width:0;font-size:0;white-space:nowrap;overflow:hidden;padding-left:0;padding-right:0}
+#stu .stp span.on{flex:4 1 0;font-size:13px}
+#stu .fld{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}#stu .fld>*{grid-column:1/-1;min-width:0}
+#stu input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),#stu select,#stu textarea{width:100%;max-width:100%;min-height:48px;box-sizing:border-box;font-size:16px;border-radius:12px}
+#stu h3{margin:4px 0 6px;font-size:24px}
+#stu .wnav{position:sticky;bottom:0;z-index:6;display:flex;gap:10px;margin:22px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#0b0a14f0;backdrop-filter:blur(18px);border-top:1px solid #ffffff14}
+#stu #wz{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}#stu #wz>*{flex-shrink:0}#stu .wnav{margin-top:auto}#stu #wz>:nth-last-child(2){margin-bottom:22px}
+#vperr{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}#vpfab svg{width:26px;height:26px}
+#stu .sh .nmp span{display:none}
+#stu .wnav button{flex:1;min-height:50px;margin:0;justify-content:center;border-radius:14px;font-size:15px}
+}</style>
+<script>/* v72: phone Create button */(()=>{const c=document.getElementById('bc');if(!c)return;const f=document.createElement('button');f.id='vpfab';f.setAttribute('aria-label','Create');f.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';f.onclick=()=>c.click();document.body.appendChild(f);const sync=()=>f.hidden=c.classList.contains('hide')||c.hidden||c.style.display=='none';new MutationObserver(sync).observe(c,{attributes:true});sync()})();</script>
 </body></html>
