@@ -2878,6 +2878,7 @@ async function edFetch(id){try{const r=await sb.from('titles').select('*,title_t
 const MS=(a,n)=>{const i=a.indexOf(n);i<0?a.push(n):a.splice(i,1)};
 function edDraw(){const e=ED,t=e.t||DBAM[e.id];if(!t)return;const c=(k,n,m)=>`<button class="${m?(e[k].includes(n)?'on':''):(e[k]==n?'on':'')}" data-au="ec:${k}:${esc(n)}">${esc(n)}</button>`,tg=[...new Set(TAGS.concat([...e.tags]))].filter(g=>lc(g)!='kids');
  $('#mcb').innerHTML=`<button class="xb" data-edx>${ic('x')}</button><div class="cr aue2"><h2>Edit ${esc(t.title)}</h2><p>Update what viewers see. The more complete it is, the better AURA matches it with the right audience.</p>
+ ${vpFmtBlock(t)}
  ${vpLogoField(null,e.id)}
  <h3 class="h3">Thumbnails</h3><div class="edth">${['poster','back'].map(k=>`<div class="eds ${k=='poster'?'p':'b'}" data-es="${k}" style="background-image:url(${esc(e[k=='poster'?'pu':'bu']||(k=='poster'?t.poster_url:t.backdrop_url)||'')})"><span class="edl">${k=='poster'?'Poster':'Landscape'}${e[k=='poster'?'pf':'bf']?' · new':''}</span><div class="dzb"><label class="dzf">Choose from device<input type="file" hidden accept="image/*" data-ef="${k}"></label><button type="button" class="pzb" data-ep="${k}">Paste</button></div></div>`).join('')}</div>
  <div class="edlks">${['poster','back'].map(k=>`<div class="edlk"><input data-elk="${k}" placeholder="Or paste an image link" value="${esc(k=='poster'?e.purl:e.burl)}"><button type="button" class="pzb" data-eia="${k}">Use archive thumbnail</button></div>`).join('')}</div><div id="edeps"></div>
@@ -4207,4 +4208,22 @@ img.vlc{position:absolute;left:8%;bottom:8%;width:84%;height:34%;object-fit:cont
 .pz-i h2{width:100%}.pz-i h2 .tlw{width:100%;height:clamp(90px,24vh,200px)}
 @media(max-width:860px){#hi h1>.tlw{height:clamp(84px,26vw,150px)}#hero.tr #hi h1>.tlw{transform:none}}
 </style>
+<style>.vfc{display:flex;gap:8px;flex-wrap:wrap}.vfc button{padding:9px 18px;border-radius:999px;border:1px solid #ffffff2a;background:none;color:inherit;font:inherit;cursor:pointer}.vfc button.on{background:#fff;border-color:#fff;color:#0b0a10}.vfp{display:grid;gap:10px;justify-items:start;margin-top:10px}.vfp:empty{margin:0}.vfp p{margin:0;font-size:13px;opacity:.7}.vfp select{max-width:100%;padding:9px 12px;border-radius:10px;border:1px solid #ffffff2a;background:#0b0a10;color:#fff}</style>
+<script>
+/* switch a title between movie, series and volumes */
+const FMT={movie:'Movie',series:'Series',volume:'Volumes'};
+function vpFmtBlock(t){return`<h3 class="h3">Format</h3><div class="vfm" data-id="${t.id}" data-kind="${t.kind}"><div class="vfc">${Object.keys(FMT).map(k=>`<button type="button" data-fm="${k}" class="${k==t.kind?'on':''}" aria-pressed="${k==t.kind}">${FMT[k]}</button>`).join('')}</div><div class="vfp"></div></div>`}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fm],[data-fgo]');if(!b)return;ev.preventDefault();ev.stopPropagation();const box=b.closest('.vfm'),p=box.querySelector('.vfp'),id=box.dataset.id,from=box.dataset.kind;
+if(b.dataset.fm){const k=b.dataset.fm;box.querySelectorAll('[data-fm]').forEach(x=>x.classList.toggle('on',x.dataset.fm==k));if(k==from){p.innerHTML='';return}
+let msg='',pick='';if(from=='movie')msg='The movie file, captions and previews become the first episode. You can add more episodes afterwards.';
+else if(k=='movie'){p.textContent='Loading episodes';const r=await sb.from('episodes').select('id,title,number,seasons(number)').eq('title_id',id);if(r.error)return p.textContent='Could not load the episodes.';
+const eps=(r.data||[]).map(e=>({id:e.id,s:(e.seasons&&e.seasons.number)||1,n:e.number,t:e.title||''})).sort((a,b)=>a.s-b.s||a.n-b.n);msg='Choose the episode that becomes the movie. The others are kept, hidden, and return if you switch back.';
+if(eps.length)pick=`<select aria-label="Episode to use as the movie">${eps.map(e=>`<option value="${e.id}">${from=='volume'?'V':'S'}${e.s} E${e.n} · ${tlA(e.t)}</option>`).join('')}</select>`}
+else msg='Episodes stay as they are; only the naming changes.';
+p.innerHTML=`<p>${msg}</p>${pick}<button type="button" class="pb" data-fgo="${k}">Convert to ${FMT[k]}</button>`;return}
+const sel=p.querySelector('select');b.disabled=true;b.textContent='Converting';
+const r=await sb.rpc('vp_convert_title',{p_title:id,p_kind:b.dataset.fgo,p_episode:sel?sel.value:null});
+if(r.error){b.disabled=false;b.textContent='Convert to '+FMT[b.dataset.fgo];return toast(/vp_convert_title|schema cache/.test(r.error.message)?'Run venusprime_convert.sql in Supabase first.':r.error.message)}
+toast('Now listed as '+FMT[b.dataset.fgo]);delete DBAM[id];const x=document.querySelector('#mcb [data-edx]');if(x)x.click();try{await loadFresh();tTitles()}catch(e){}},true);
+</script>
 </body></html>
