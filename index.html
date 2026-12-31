@@ -980,7 +980,7 @@ const go=()=>e.classList.add('go');Promise.race([document.fonts?document.fonts.l
 <div class="ovl stud" id="sd"><div class="stu" id="stu"></div></div>
 <div class="ovl srch" id="ms"><div class="box"><div class="sbx"><span id="sic"></span><input id="si" placeholder="Search titles, genres, moods" autocomplete="off"><button class="ib" data-x id="sx" aria-label="Close"></button></div><div class="sf" id="sf"></div><div id="sr" class="sres"></div></div></div>
 
-<div id="pl" class="hide"><video id="v" playsinline preload="auto"></video><div class="spn hide" id="spn"><div class="rg"><i></i><i></i><i></i><i></i><i></i></div><b id="spp">0%</b><small id="spt">Getting your show ready</small><small id="spt2"></small><small class="tip" id="spx"></small></div><div id="og" class="hide"></div><div id="pz"></div><div id="dr"><div class="drg"></div><div class="drh"><div class="drt"><button data-dr="ep">Episodes</button><button data-dr="ml">More like this</button></div><button class="ib" id="drx" aria-label="Close"></button></div><div id="drs"></div><div id="drb"></div></div><div id="tl"></div>
+<div id="pl" class="hide"><video id="v" playsinline preload="auto"></video><div class="spn hide" id="spn"><div class="rg"><s></s><s></s><div class="mi"><u></u><u></u></div></div><b id="spp">0%</b><small id="spt">Getting your show ready</small><small id="spt2"></small><small class="tip" id="spx"></small></div><div id="og" class="hide"></div><div id="pz"></div><div id="dr"><div class="drg"></div><div class="drh"><div class="drt"><button data-dr="ep">Episodes</button><button data-dr="ml">More like this</button></div><button class="ib" id="drx" aria-label="Close"></button></div><div id="drs"></div><div id="drb"></div></div><div id="tl"></div>
 <div class="ovt hide" id="ovt"><p id="ovm"></p><button class="pb" id="ovr">Try again</button></div>
 <div class="top"><button class="ib" data-x id="pbk"></button><div><b id="ptt"></b><small id="pst"></small></div></div>
 <button class="skip hide" id="skp">Skip intro</button>
@@ -1053,9 +1053,9 @@ const MEDIA='https://venusprime-media.fragilekingx.workers.dev'; // Backblaze fi
 /* ===== v75: title logos ===== */
 const tlA=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),tlUrl=id=>{try{return(DBAM[id]&&DBAM[id].title_logo_url)||''}catch(e){return''}};
 /* flags live in the URL fragment: d = dark logo (glow), c = show on cards */
-function vpT(id,name,u){u=u||tlUrl(id);if(!u)return tlA(name);const[src,f='']=u.split('#');return`<span class="tlw${f.includes('d')?' tld':''}" style="--tl:url('${tlA(src)}')"><img src="${tlA(src)}" alt="${tlA(name)}" onerror="this.parentNode.replaceWith(this.alt)"><i></i><b>${tlA(name)}</b></span>`}
+function vpT(id,name,u){u=u||tlUrl(id);if(!u||u[0]=='#')return tlA(name);const[src,f='']=u.split('#');return`<span class="tlw${f.includes('d')?' tld':''}" style="--tl:url('${tlA(src)}')"><img src="${tlA(src)}" alt="${tlA(name)}" onerror="this.parentNode.replaceWith(this.alt)"><i></i><b>${tlA(name)}</b></span>`}
 function vpCardLogo(t){const[src,f='']=(t.title_logo_url||'').split('#');return src&&f.includes('c')?`<img class="vlc${f.includes('d')?' tld':''}" src="${tlA(src)}" alt="" loading="lazy">`:''}
-function vpLogoField(w,id){if(w)window.tlW=w;const u=w?w.logo&&w.logo.url:tlUrl(id);return`<div class="f w2 tlf"><span>Title logo (optional)</span><div class="tlfr"><div class="tlfp" id="tlfp">${u?`<img src="${tlA(u.split('#')[0])}" alt="">`:'No logo: the title shows in the VenusPrime font'}</div><button type="button" class="sbtn" data-vlogo="${w?'w':tlA(id)}">${u?'Change logo':'Add or design a logo'}</button><button type="button" class="sbtn" data-vlogo="${w?'w':tlA(id)}" data-vp="1">Paste logo</button></div></div>`}
+function vpLogoField(w,id){if(w)window.tlW=w;let u=w?w.logo&&w.logo.url:tlUrl(id);if(u&&u[0]=='#')u='';return`<div class="f w2 tlf"><span>Title logo (optional)</span><div class="tlfr"><div class="tlfp" id="tlfp">${u?`<img src="${tlA(u.split('#')[0])}" alt="">`:'No logo: the title shows in the VenusPrime font'}</div><button type="button" class="sbtn" data-vlogo="${w?'w':tlA(id)}">${u?'Change logo':'Add or design a logo'}</button><button type="button" class="sbtn" data-vlogo="${w?'w':tlA(id)}" data-vp="1">Paste logo</button></div></div>`}
 
 /* clean up: require transparency, trim empty margins, detect dark art */
 async function tlClean(src){const bm=src instanceof HTMLCanvasElement?src:await createImageBitmap(src),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas'),W0=c.width=Math.max(1,Math.round(bm.width*k)),H0=c.height=Math.max(1,Math.round(bm.height*k)),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bm,0,0,W0,H0);
@@ -1063,7 +1063,7 @@ const p=x.getImageData(0,0,W0,H0).data;let a=W0,b=H0,r=-1,d=-1,clear=0,lum=0,n=0
 if(!n)throw new Error('That image is empty.');if(clear<W0*H0*.05)throw new Error('This image has a solid background. Use a transparent PNG or WebP.');
 const o=document.createElement('canvas');o.width=r-a+1;o.height=d-b+1;o.getContext('2d').drawImage(c,a,b,o.width,o.height,0,0,o.width,o.height);const blob=await new Promise(z=>o.toBlob(z,'image/webp',.95));return{blob,url:URL.createObjectURL(blob),dark:lum/n<70}}
 
-async function vpLogoSave(id,l){try{let url=null;if(l){const ext=l.blob.type.includes('webp')?'webp':'png',f=new File([l.blob],'logo.'+ext,{type:l.blob.type}),f2=(l.dark?'d':'')+(l.cards?'c':'');url=await upImg(f,'logo')+(f2?'#'+f2:'')}
+async function vpLogoSave(id,l){try{let url=null;if(l){const ext=l.blob.type.includes('webp')?'webp':'png',f=new File([l.blob],'logo.'+ext,{type:l.blob.type}),f2=(l.dark?'d':'')+(l.cards?'c':'');url=await upImg(f,'logo')+(f2?'#'+f2:'')}if(vpBelow(id))url=url?url+(url.includes('#')?'b':'#b'):'#b';
 const r=await sb.from('titles').update({title_logo_url:url}).eq('id',id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('You can only change your own titles.');if(DBAM[id])DBAM[id].title_logo_url=url;if(window.tlRows&&tlRows[id])tlRows[id].title_logo_url=url;document.querySelectorAll(`.tl [data-vlogo="${id}"]`).forEach(b=>b.textContent=url?'Change logo':'+ Logo');try{safeRender()}catch(e){}return true}
 catch(e){toast(/title_logo_url/.test(e.message)?'Run venusprime_v75.sql in Supabase, then add the logo again.':'Logo not saved: '+e.message);return false}}
 
@@ -1075,7 +1075,7 @@ lines.forEach((l,i)=>{const y=i*lh,g=x.createLinearGradient(0,y-S/2,0,y+S/2);col
 let tlFont;const tlFonts=()=>tlFont||(tlFont=new Promise(res=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Creepster&family=Orbitron:wght@900&family=Great+Vibes&family=Anton&family=Luckiest+Guy&family=Playfair+Display:ital,wght@1,900&family=Monoton&display=swap';l.onload=l.onerror=res;document.head.appendChild(l)}).then(()=>Promise.all(TLS.map(s=>document.fonts.load(`${s[1]=='Playfair Display'?'italic ':''}${s[2]} 90px "${s[1]}"`).catch(()=>{})))));
 
 /* logo studio with live preview */
-function tlOpen(key){const w=key=='w'?window.tlW:null,t=w?null:(window.tlRows&&tlRows[key])||DBAM[key],name=((w?w.title:t&&t.title)||'').trim(),old=w?w.logo:t&&t.title_logo_url?{url:t.title_logo_url.split('#')[0],dark:/#.*d/.test(t.title_logo_url),cards:/#.*c/.test(t.title_logo_url)}:null;let L=old?{...old}:null,dirty=false;
+function tlOpen(key){const w=key=='w'?window.tlW:null,t=w?null:(window.tlRows&&tlRows[key])||DBAM[key],name=((w?w.title:t&&t.title)||'').trim(),old=w?w.logo:t&&t.title_logo_url&&t.title_logo_url[0]!='#'?{url:t.title_logo_url.split('#')[0],dark:/#.*d/.test(t.title_logo_url),cards:/#.*c/.test(t.title_logo_url)}:null;let L=old?{...old}:null,dirty=false;
 const bg=(w?w.back&&URL.createObjectURL(w.back):t&&(t.backdrop_url||t.poster_url))||'',po=(w?w.poster&&URL.createObjectURL(w.poster):t&&t.poster_url)||bg,el=document.createElement('div');el.id='tlm';
 el.innerHTML=`<div class="tlb" role="dialog" aria-label="Title logo"><h3>Title logo</h3><div class="tlpv"><figure class="h"><div></div><figcaption>Hero banner</figcaption></figure><figure class="k"><div></div><figcaption>Card</figcaption></figure><figure class="pl"><div></div><figcaption>Pause screen</figcaption></figure></div>
 <div class="vlr"><label class="sbtn">Upload image<input type="file" hidden accept="image/png,image/webp"></label><button class="sbtn" data-a="paste">Paste</button><button class="sbtn" data-a="none">Remove</button><label class="tlck"><input type="checkbox" ${L&&L.cards?'checked':''}>Show on cards too</label></div>
@@ -1355,7 +1355,7 @@ async function tTitles(){const z=$('#wz');z.innerHTML='<p class="mu0">Loading</p
 if(r.error)return z.innerHTML=`<p class="err">${esc(r.error.message)}</p>`;
 const RQ={};try{const vr=await sb.from('video_sources').select('title_id,quality').in('title_id',r.data.map(t=>t.id));(vr.data||[]).forEach(x=>(RQ[x.title_id]=RQ[x.title_id]||new Set()).add(x.quality))}catch(e){}
 window.tlRows={};try{const lr=await sb.from('titles').select('id,title,poster_url,backdrop_url,title_logo_url').in('id',r.data.map(t=>t.id));(lr.data||[]).forEach(x=>tlRows[x.id]=x)}catch(e){}
-z.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 class="h3" style="margin:0">My titles</h3><button class="sbtn" data-ex="creators">Creators and credits</button></div>'+(r.data.length?r.data.map(t=>`<div class="tl"><img src="${esc(t.poster_url||'')}" alt=""><div class="gr1"><b>${esc(t.title)}</b>${RQ[t.id]?`<div class="rsc">${[...RQ[t.id]].sort((a,b)=>QR[b]-QR[a]).map(q=>`<i class="${QR[q]>=3?'u':''}">${esc(q)}</i>`).join('')}</div>`:''}<div class="mu0" style="margin:0">${t.kind}${t.status=='scheduled'&&t.release_at?', releases '+new Date(t.release_at).toLocaleString():''}${t.status=='hidden'?' \u00b7 unpublished'+(t.aura&&t.aura.td?' '+new Date(t.aura.td.at).toLocaleDateString()+(t.aura.td.why?': '+esc(t.aura.td.why):''):'')+(t.created_by&&t.created_by!=U.id?' (another creator)':''):''}</div></div><span class="stt ${t.status}">${t.status=='hidden'?'unpublished':t.status}</span>${t.kind!='movie'?`<button class="sbtn" data-sa="aeopen:${t.id}">Add episodes</button>`:''}<button class="sbtn" data-sa="vfix:${t.id}">Video files</button><button class="sbtn" data-sa="addtr:${t.id}">+ Trailer</button>${RQ[t.id]?`<button class="sbtn" data-sa="addres:${t.id}">+ Resolution</button>`:''}${t.kind=='movie'&&DBAM[t.id]&&!(DBAM[t.id].video_sources||[]).length?`<button class="sbtn" data-sa="addmain:${t.id}">+ Video</button>`:''}<button class="sbtn" data-sa="kidtog:${t.id}">${DBAM[t.id]&&(DBAM[t.id].tags||[]).includes('Kids')?'Kids: on':'Add to Kids'}</button><button class="sbtn" data-vlogo="${t.id}">${tlRows[t.id]&&tlRows[t.id].title_logo_url?'Change logo':'+ Logo'}</button><button class="sbtn" data-sa="pvg:${t.id}">Previews</button><button class="sbtn" data-crd="${t.id}">${DBAM[t.id]&&DBAM[t.id].attribution?"Credits":"+ Credits"}</button><button class="sbtn" data-sa="awd:${t.id}">Awards</button><button class="sbtn" data-sa="aitog:${t.id}">${DBM[t.id]&&DBM[t.id].is_ai?'AI: on':'Mark as AI'}</button><button class="sbtn" data-sa="pub:${t.id}:${t.status}">${t.status=='published'||t.status=='scheduled'?'Unpublish':t.status=='hidden'?'Republish':'Publish'}</button>${DBAM[t.id]&&((DBAM[t.id].video_sources||[]).length||(DBAM[t.id].episodes||[]).some(e=>(e.video_sources||[]).length))?`<button class="sbtn" data-sa="cc:${t.id}">Compatibility</button>`:''}<button class="sbtn" data-sa="caps:${t.id}">Captions</button>${t.kind!='movie'?`<button class="sbtn" data-em="${t.id}">Manage episodes</button>`:''}${window.AUR?AUR.editBtn(t.id):''}<button class="sbtn" data-sa="del:${t.id}" style="color:#ff8f80">Delete forever</button></div>`).join(''):'<p class="mu0">No titles yet. Start with New upload.</p>')}
+z.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 class="h3" style="margin:0">My titles</h3><button class="sbtn" data-ex="creators">Creators and credits</button></div>'+(r.data.length?r.data.map(t=>`<div class="tl"><img src="${esc(t.poster_url||'')}" alt=""><div class="gr1"><b>${esc(t.title)}</b>${RQ[t.id]?`<div class="rsc">${[...RQ[t.id]].sort((a,b)=>QR[b]-QR[a]).map(q=>`<i class="${QR[q]>=3?'u':''}">${esc(q)}</i>`).join('')}</div>`:''}<div class="mu0" style="margin:0">${t.kind}${t.status=='scheduled'&&t.release_at?', releases '+new Date(t.release_at).toLocaleString():''}${t.status=='hidden'?' \u00b7 unpublished'+(t.aura&&t.aura.td?' '+new Date(t.aura.td.at).toLocaleDateString()+(t.aura.td.why?': '+esc(t.aura.td.why):''):'')+(t.created_by&&t.created_by!=U.id?' (another creator)':''):''}</div></div><span class="stt ${t.status}">${t.status=='hidden'?'unpublished':t.status}</span>${t.kind!='movie'?`<button class="sbtn" data-sa="aeopen:${t.id}">Add episodes</button>`:''}<button class="sbtn" data-tpos="${t.id}">Title: ${vpBelow(t.id)?'below preview':'on preview'}</button><button class="sbtn" data-sa="vfix:${t.id}">Video files</button><button class="sbtn" data-sa="addtr:${t.id}">+ Trailer</button>${RQ[t.id]?`<button class="sbtn" data-sa="addres:${t.id}">+ Resolution</button>`:''}${t.kind=='movie'&&DBAM[t.id]&&!(DBAM[t.id].video_sources||[]).length?`<button class="sbtn" data-sa="addmain:${t.id}">+ Video</button>`:''}<button class="sbtn" data-sa="kidtog:${t.id}">${DBAM[t.id]&&(DBAM[t.id].tags||[]).includes('Kids')?'Kids: on':'Add to Kids'}</button><button class="sbtn" data-vlogo="${t.id}">${tlRows[t.id]&&tlRows[t.id].title_logo_url&&tlRows[t.id].title_logo_url[0]!='#'?'Change logo':'+ Logo'}</button><button class="sbtn" data-sa="pvg:${t.id}">Previews</button><button class="sbtn" data-crd="${t.id}">${DBAM[t.id]&&DBAM[t.id].attribution?"Credits":"+ Credits"}</button><button class="sbtn" data-sa="awd:${t.id}">Awards</button><button class="sbtn" data-sa="aitog:${t.id}">${DBM[t.id]&&DBM[t.id].is_ai?'AI: on':'Mark as AI'}</button><button class="sbtn" data-sa="pub:${t.id}:${t.status}">${t.status=='published'||t.status=='scheduled'?'Unpublish':t.status=='hidden'?'Republish':'Publish'}</button>${DBAM[t.id]&&((DBAM[t.id].video_sources||[]).length||(DBAM[t.id].episodes||[]).some(e=>(e.video_sources||[]).length))?`<button class="sbtn" data-sa="cc:${t.id}">Compatibility</button>`:''}<button class="sbtn" data-sa="caps:${t.id}">Captions</button>${t.kind!='movie'?`<button class="sbtn" data-em="${t.id}">Manage episodes</button>`:''}${window.AUR?AUR.editBtn(t.id):''}<button class="sbtn" data-sa="del:${t.id}" style="color:#ff8f80">Delete forever</button></div>`).join(''):'<p class="mu0">No titles yet. Start with New upload.</p>')}
 const tSet=()=>{const c=SET();if(IAP){$('#wz').innerHTML=`<h3 class="h3">Storage settings</h3><p class="mu0">Uploads go through your upload server. Cloud storage keys are kept there as secrets.</p><div class="bt" style="margin-top:18px"><button class="sbtn" data-sa="testia">Test cloud storage</button>${P&&P.role=='developer'?'<button class="sbtn" data-sa="direct:1">Upload directly (old way)</button>':''}</div><p id="sm" class="err hide"></p>`;return}$('#wz').innerHTML=`<h3 class="h3">Storage settings</h3><p class="mu0">Kept only in this browser and never sent to Supabase.</p><div class="fld"><label class="f">Cloud storage access key<input id="s3" value="${esc(c.iaA)}"></label><label class="f">Cloud storage secret<input id="s4" type="password" value="${esc(c.iaS)}"></label></div><div class="bt" style="margin-top:18px"><button class="pb" data-sa="savecfg">Save</button><button class="sbtn" data-sa="testia">Test cloud storage</button>${DIRECT&&P&&P.role=='developer'?'<button class="sbtn" data-sa="direct:0">Use the upload server (paused)</button>':''}</div><p id="sm" class="err hide"></p><p class="mu0" style="margin-top:16px">Videos and trailers go to cloud storage. Uploads start in the background as soon as you choose a file, up to three at a time. Posters, backdrops and thumbnails use Supabase Storage.</p>`};
 function drawStudio(){$('#stu').innerHTML=`<div class="sh"><a class="logo"><svg viewBox="0 0 100 100"><use href="#vpm"/></svg><span class="wmk"><b>VENUS</b>PRIME</span><small>Studio</small></a><div class="tb">${[['titles','My titles'],['new','New upload'],['eps','Add episodes']].concat(P&&P.role=='developer'?[['cur','Curate'],['ana','Analytics']]:[],[['set','Settings']]).map(([k,n])=>`<button class="${stTab==k?'on':''}" data-sa="tab:${k}">${n}</button>`).join('')}</div><button class="ib" style="margin-left:auto" data-x>${ic('x')}</button></div><div class="sb2"><div class="wz" id="wz"></div></div>`;stTab=='new'?render():stTab=='eps'?tAE():stTab=='titles'?tTitles():stTab=='cur'?tCur():stTab=='ana'?tAna():tSet()}
 function openStudio(){closeAll();heroPaused=1;try{heroOff()}catch(e){}upReset();W=newW();stTab='new';drawStudio();open('#sd');loadTags()}
@@ -1768,7 +1768,7 @@ $('#si').oninput=e=>srch(e.target.value);$('#bs').onclick=()=>openS();$('#bc').o
 /* ===== Player ===== */
 const V=$('#v'),PLR=$('#pl'),SPD=[.5,.75,1,1.25,1.5,2];let CUR=null,drag=0,dpos=0,it,clk=0,raf=0,lastSave=0,lt=0;
 const tf=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')};
-const spin=on=>vpSpin(on),ppi=()=>$('#ppb').innerHTML=ic((CUR&&CUR.ip?!IQ.run:V.paused&&!(CUR&&CUR.hold))?'play':'pause'),tgp=()=>{if(CUR&&CUR.ip)return icToggle();if(CUR&&CUR.hold)return cancelHold();V.paused?V.play().catch(()=>{}):V.pause()},sk=d=>seekV(vt()+d);
+const spin=on=>vpSpin(on),ppi=()=>$('#ppb').innerHTML=ic((CUR&&CUR.ip?!IQ.run:V.paused&&!(CUR&&CUR.hold))?'play':'pause'),tgp=()=>{if(CUR&&CUR.ip)return icToggle();if(CUR&&CUR.hold)return cancelHold();vpFlash(V.paused?'play':'pause');V.paused?V.play().catch(()=>{}):V.pause()},sk=d=>seekV(vt()+d);
 const ovt=(m,x)=>{$('#ovm').innerHTML=x?`<b class="ovc">Error ${esc(x.c)}</b><span>${esc(m)}</span><small class="ovf">${esc(x.f)}</small>`:esc(m);$('#ovt').classList.remove('hide')};
 const vi=()=>{$('#vl').innerHTML=ic(V.muted||V.volume==0?'mute':'vol');$('#vs').value=V.muted?0:V.volume;try{localStorage.setItem('kx_vol',V.volume)}catch(e){}vpVol()};
 const fs=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(PLR.requestFullscreen)PLR.requestFullscreen().catch(()=>{});else if(V.webkitEnterFullscreen)V.webkitEnterFullscreen()};
@@ -1781,7 +1781,8 @@ if(U&&sb)sb.rpc('save_progress',{p_title:o.t,p_episode:o.e,p_pos:pos,p_dur:dur})
 const CAPB=document.createElement('div');CAPB.id='cap';CAPB.innerHTML='<span></span>';PLR.appendChild(CAPB);
 const csv=()=>{try{return +localStorage.getItem('kx_cs')||1}catch(e){return 1}};CAPB.style.setProperty('--cs',csv());
 const bsearch=(a,t)=>{let l=0,h=a.length-1,r=-1;while(l<=h){const m=(l+h)>>1;if(a[m].a<=t){r=m;l=m+1}else h=m-1}return r};
-function parseVtt(t){const out=[];t.replace(/\r/g,'').split(/\n\n+/).forEach(b=>{const l=b.split('\n'),i=l.findIndex(x=>x.includes('-->'));if(i<0)return;const m=l[i].match(/(?:(\d+):)?(\d+):(\d+)[.,](\d+)\s*-->\s*(?:(\d+):)?(\d+):(\d+)[.,](\d+)/);if(!m)return;const f=(h,mi,s,ms)=>(+h||0)*3600+ +mi*60+ +s+ +ms/1000;out.push({a:f(m[1],m[2],m[3],m[4]),b:f(m[5],m[6],m[7],m[8]),t:l.slice(i+1).join('\n').replace(/<[^>]+>/g,'').trim()})});return out.sort((x,y)=>x.a-y.a)}
+function parseVtt(t){return vpCues(rawVtt(t))}
+function rawVtt(t){const out=[];t.replace(/\r/g,'').split(/\n\n+/).forEach(b=>{const l=b.split('\n'),i=l.findIndex(x=>x.includes('-->'));if(i<0)return;const m=l[i].match(/(?:(\d+):)?(\d+):(\d+)[.,](\d+)\s*-->\s*(?:(\d+):)?(\d+):(\d+)[.,](\d+)/);if(!m)return;const f=(h,mi,s,ms)=>(+h||0)*3600+ +mi*60+ +s+ +ms/1000;out.push({a:f(m[1],m[2],m[3],m[4]),b:f(m[5],m[6],m[7],m[8]),it:/<i>/i.test(l.slice(i+1).join('')),t:l.slice(i+1).join('\n').replace(/<[^>]+>/g,'').trim()})});return out.sort((x,y)=>x.a-y.a)}
 async function loadCues(){const c=CUR,s=c&&c.subs[c.sub];if(!s||c.cuesFor===c.sub)return;c.cuesFor=c.sub;c.cues=[];try{const r=await fetch(s.vtt_url);if(!r.ok)throw 0;c.cues=parseVtt(await r.text())}catch(e){c.cuesFor=-1;toast('Could not load the captions')}}
 let CP=(()=>{try{return localStorage.getItem('kx_cp')||'auto'}catch(e){return'auto'}})();
 const CSN={c:document.createElement('canvas'),x:null,at:0,pos:'b',pa:0,ok:1,b:null,t:null};CSN.c.width=192;CSN.c.height=108;
@@ -1795,7 +1796,7 @@ CAPB.classList.toggle('ct',p=='t')}
 function capTick(){const c=CUR;let txt='';const h=(CAPB._hh=(CAPB._hh||0)+1)%30==1?PLR.clientHeight:CAPB._h;if(h&&CAPB._h!==h){CAPB._h=h;CAPB.style.setProperty('--cfs',Math.max(16,Math.min(68,Math.round(h*.042)))+'px')}
 if(c&&c.sub!=='off'&&c.cues&&c.cues.length){const t=V.currentTime,k=bsearch(c.cues,t);if(k>=0&&t<c.cues[k].b)txt=c.cues[k].t}
 if(txt)capSense(CAPB._t!==txt);
-if(CAPB._t!==txt){CAPB._t=txt;if(txt)capPos();CAPB.style.display=txt?'block':'none';CAPB.firstChild.textContent=txt}}
+if(CAPB._t!==txt){CAPB._t=txt;if(txt)capPos();CAPB.style.display=txt?'block':'none';CAPB.firstChild.textContent=txt;CAPB.classList.toggle('it',!!(txt&&c.cues[bsearch(c.cues,V.currentTime)]?.it))}}
 function sub(){if(CUR&&CUR.sub!=='off')loadCues();$('#cc').style.color=CUR&&CUR.sub!=='off'?'var(--a)':''}
 function tracks(){const t=CUR.t,e=CUR.ep;CUR.subs=(t.subtitles||[]).filter(s=>(s.episode_id||null)==(e?e.id:null));CUR.cues=null;CUR.cuesFor=-1;
 const pf=(()=>{try{return localStorage.getItem('kx_sl')}catch(e){return null}})(),nv=(navigator.language||'en').slice(0,2),pick=l=>CUR.subs.findIndex(s=>s.lang==l);
@@ -1820,7 +1821,7 @@ if(!stall&&(!er||er.code==1))return; /* nothing actually failed */
 const t=V.currentTime>1?V.currentTime:(c.at||c.lastT||0),src=V.getAttribute('src');if(t>1)c.lastT=t;
 if(!navigator.onLine)return playFail('offline');
 /* a file that was already playing and drops is a connection problem: same file, same quality */
-if(stall||er.code==2||(er.code==4&&c.okSrc===src)){c.net=(c.net||0)+1;if(c.net<=3){toast('Connection hiccup. Reconnecting…');spin(1);clearTimeout(c.rt);c.rt=setTimeout(()=>{if(CUR===c)load(t)},c.net*2000);return}return playFail(stall?'stall':'net')}
+if(stall||er.code==2||(er.code==4&&c.okSrc===src)){c.net=(c.net||0)+1;if(c.net<=3){toast('One moment, picking up where you left off…');spin(1);clearTimeout(c.rt);c.rt=setTimeout(()=>{if(CUR===c)load(t)},c.net*2000);return}return playFail(stall?'stall':'net')}
 /* one quiet second try before assuming anything is wrong with the file */
 c.again=c.again||{};if(er.code==4&&src===s.url&&!c.again[c.qi]){c.again[c.qi]=1;clearTimeout(c.rt);c.rt=setTimeout(()=>{if(CUR===c)load(t)},1500);return}
 if(V.crossOrigin){V.removeAttribute('crossorigin');V.querySelectorAll('track').forEach(x=>x.remove());CUR.subs=[];return load(t)}
@@ -1836,7 +1837,7 @@ const X=st=='offline'?['VP-101','You are offline.','Playback retries by itself w
 st=='unreachable'?['VP-102','We could not reach the video server.','Your connection or cloud storage may be down for a moment. Press Try again.']:
 st==404||st==403||st==401?['VP-104','Cloud storage says this file is missing or private ('+st+').','The uploader needs to check the file. If it was just uploaded, wait a few minutes.']:
 st==429||st>=500?['VP-107','Cloud storage is busy or having trouble ('+st+').','Nothing is wrong with your device. Try again in a few minutes.']:
-why=='stall'||why=='net'?['VP-105','The video keeps stopping and could not be resumed.','The video server or your connection is too slow right now. Press Try again, or pick a lower quality.']:
+why=='stall'||why=='net'?['VP-105','This one needs a moment to catch up.','Press Try again, or pick a lower quality.']:
 st=='unknown'?['VP-108','The video would not play and we could not check why.','Press Try again. If only this title fails, tell the uploader.']:
 mkv?['VP-106','This MKV would not play here, and no converted MP4 copy worked.','Cloud storage may still be converting it. Try later, or upload an MP4 (H.264 + AAC).']:
 code==3?['VP-103','The file is there, but this browser could not decode it.','It is likely HEVC/H.265 or AC3/DTS audio, or the file is damaged. Re-upload as MP4 (H.264 + AAC).']:
@@ -1855,14 +1856,14 @@ function vpSpin(on){const e=$('#spn'),want=!!(on||(CUR&&CUR.hold));
 if(want){if(spX){clearTimeout(spX);spX=0;e.classList.add('hide');clearInterval(spI);spI=0;spD=0}
 if(e.classList.contains('hide')&&!spT)spT=setTimeout(()=>{spT=0;vpShow()},CUR&&CUR.started?400:0)}
 else{clearTimeout(spT);spT=0;if(spX)return;e.classList.add('hide');clearInterval(spI);spI=0}}
-function vpShow(){const e=$('#spn');if(!CUR||CUR.gate||!e.classList.contains('hide'))return;spD=0;spS=Date.now();spTi=-1;e.classList.remove('hide');clearInterval(spI);spI=setInterval(vpTick,60);vpTick()}
+function vpShow(){const e=$('#spn');if(!CUR||CUR.gate||!e.classList.contains('hide'))return;spD=0;spS=Date.now();spTi=-1;e.classList.toggle('mid',!!CUR.started);e.classList.remove('hide');clearInterval(spI);spI=setInterval(vpTick,60);vpTick()}
 function vpPaint(d,txt){$('#spp').textContent=CUR&&CUR.started?'':Math.min(100,Math.floor(d*100+(d>=1?.5:0)))+'%';$('#spt').textContent=txt}
 function vpDone(){const e=$('#spn');clearTimeout(spT);spT=0;if(e.classList.contains('hide'))return;spD=1;vpPaint(1,'Starting playback');$('#spt2').textContent='';clearTimeout(spX);spX=setTimeout(()=>{spX=0;if(!(CUR&&CUR.hold)){e.classList.add('hide');clearInterval(spI);spI=0}},520)}
 function vpTick(){const c=CUR;if(!c)return vpSpin(0);if(c.gate||spX)return;const tgt=c.tgt||4,a=ahead(),n=Date.now();if(c.pk!==V.src){c.pk=V.src;c.pd=0;c.mt=0}
 if(!c.started){const real=V.readyState>=1?.12+.88*Math.min(1,a/tgt):Math.min(.1,(n-spS)/30000);spD=Math.max(spD,c.pd||0);spD=c.pd=Math.min(.99,Math.max(spD,Math.min(real,spD+.012)))}
-if(n-(c.mt||0)>4000){c.mt=n;c.msg=window.__slow?'Video is arriving slowly':c.started?'Buffering':'Loading your show'}
+if(n-(c.mt||0)>4000){c.mt=n;c.msg=window.__slow?'Getting the next scene ready':c.started?'One moment':'Setting the stage'}
 vpPaint(spD,c.msg);$('#spx').textContent='';$('#spt2').textContent=''}
-function hold(tgt){const c=CUR;if(c.hold)return;c.hold=1;c.tgt=c.started&&window.vpTgt?vpTgt(tgt):tgt;c.t0=Date.now();clearInterval(c.hi);spin(1);V.pause();
+function hold(tgt){const c=CUR;if(c.hold)return;c.hold=1;const big=QR[(c.S[c.qi]||{}).quality]>=3;c.tgt=c.started?Math.max(big?12:8,window.vpTgt?vpTgt(tgt):tgt):big?Math.max(6,tgt):tgt;c.t0=Date.now();clearInterval(c.hi);spin(1);V.pause();
 c.mx=0;c.gw=Date.now();
 c.chk=()=>{if(CUR!==c||!c.hold){clearInterval(c.hi);return 1}const n=Date.now();if(c.gate){c.gw=n;return 0}const d=V.duration,a=ahead();if(a>c.mx+.05){c.mx=a;c.gw=n}
 /* resume on a real buffer, not on the browser's optimistic readyState */
@@ -2211,17 +2212,17 @@ function pzShow(){pzT=0;const c=CUR,e=$('#pz');if(!c||c.hold||c.gate||!V.paused|
 e.innerHTML=`<div class="pz-i"><div class="pz-k" ${J()}><i></i><i></i>Paused${c.trailer?' · Trailer':''}</div>${isOrig(t)?`<span class="pzo" ${J()}><svg viewBox="0 0 100 100"><use href="#vpm"/></svg>VenusPrime Original</span>`:''}<h2 ${J()}>${vpT(t.id,t.title)}</h2>${ep?`<p class="pz-e" ${J()}>S${sn(t)[ep.season_id]||1} E${ep.number} · ${esc(ep.title)}</p>`:''}<div class="pz-m" ${J()}>${t.age_rating?`<span class="rt">${esc(t.age_rating)}</span>`:''}${t.year?`<span>${t.year}</span>`:''}<span>${esc(KL[t.kind]||'')}</span>${left?`<span>${left} min left</span>`:''}</div>${syn?`<p class="pz-d" ${J()}>${esc(syn)}</p>`:''}${tg.length?`<div class="pz-c" ${J()}>${tg.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<small class="pz-h" ${J()}>Press play or tap anywhere to resume</small></div>`;e.classList.add('on')}
 setTimeout(()=>{let since=0;const reset=()=>{since=0;pzHide()};['play','playing','pause','seeking','ended','emptied'].forEach(x=>V.addEventListener(x,reset));
 /* shows after 5s paused, however the pause began and however slow the network is */
-setInterval(()=>{const c=CUR,e=$('#pz');if(!c||c.hold||c.gate||!V.paused||V.ended||PLR.classList.contains('hide')){since=0;if(e.classList.contains('on'))pzHide();return}if(e.classList.contains('on'))return;if(!since)since=Date.now();else if(Date.now()-since>=5000)pzShow()},500)},0);
+setInterval(()=>{const c=CUR,e=$('#pz');if(!c||c.hold||c.gate||!V.paused||V.ended||PLR.classList.contains('hide')){since=0;if(e.classList.contains('on'))pzHide();return}if(e.classList.contains('on'))return;if(!since)since=Date.now();else if(Date.now()-since>=4000)pzShow()},500)},0);
 
 function onWait(){spin(1);const c=CUR;if(!c||c.hold||V.ended||V.seeking||c.wd)return;c.wd=setTimeout(()=>{c.wd=0;if(CUR===c&&V.readyState<3&&!V.paused)onWait2()},300);if(!c.started)onWait2()}
 function onWait2(){const c=CUR;if(!c||c.hold||V.ended||V.seeking)return;
 if(!c.started||c.loading)return hold(4);if(Date.now()-(c.seekT||0)<2000)return hold(3);
 const n=Date.now();c.st=c.st.filter(x=>n-x<120000);c.st.push(n);downshift();hold(Math.min(20,5+3*c.st.length))}
-function downshift(){const c=CUR;if(c.manual||c.st.length<3)return;const cur=c.S[c.qi];let o=-1;
+function downshift(){const c=CUR;if(c.manual||c.st.length<2)return;const cur=c.S[c.qi];let o=-1;
 c.S.forEach((s,i)=>{const q=QR[s.quality];if(i!=c.qi&&!c.bad[i]&&!s.derived&&q>=1&&q<QR[cur.quality]&&(o<0||q>QR[c.S[o].quality]))o=i});
 if(o<0)return;if(c.back==null)c.back=c.qi;c.st=[];c.downAt=Date.now();toast('Your network slowed down. Switching to '+(QN[c.S[o].quality]||c.S[o].quality));const at=V.currentTime;c.qi=o;c.alt=0;load(at)}
 /* one try at going back up once the connection has recovered */
-setInterval(()=>{const c=CUR;if(!c||c.back==null||c.tried||c.manual||c.hold||V.paused||Date.now()-c.downAt<90000||ahead()<40||c.st.some(x=>Date.now()-x<90000))return;const i=c.back;c.tried=1;c.back=null;c.st=[];c.qi=i;c.alt=0;toast('Connection recovered. Back to '+(QN[c.S[i].quality]||c.S[i].quality));load(V.currentTime)},10000);
+setInterval(()=>{const c=CUR;if(!c||c.back==null||c.tried>1||c.manual||c.hold||V.paused||Date.now()-c.downAt<90000||ahead()<40||c.st.some(x=>Date.now()-x<90000))return;const i=c.back;c.tried=(c.tried||0)+1;c.back=null;c.st=[];c.qi=i;c.alt=0;toast('Connection recovered. Back to '+(QN[c.S[i].quality]||c.S[i].quality));load(V.currentTime)},10000);
 async function iaExtra(c){const s=c.S.find(x=>x.provider=='archive'&&x.identifier);if(!s)return;try{const m=await(await fetch('https://archive.org/metadata/'+encodeURIComponent(s.identifier))).json(),base=(s.file_name||'').replace(/\.[^.]+$/,'');
 const f=(m.files||[]).filter(x=>/h\.264 ia|512kb mpeg4/i.test(x.format||'')&&x.name!=s.file_name&&(!base||x.name.startsWith(base))).sort((a,b)=>(/h\.264 ia/i.test(a.format)?0:1)-(/h\.264 ia/i.test(b.format)?0:1))[0];
 if(f&&CUR===c&&!c.S.some(x=>x.derived))c.S.push({url:'https://archive.org/download/'+s.identifier+'/'+encodeURI(f.name),quality:'SD',label:'Smooth',derived:1,status:'ready'})}catch(e){}}
@@ -2242,7 +2243,7 @@ V.addEventListener('playing',()=>{if(CUR){CUR.started=1;CUR.loading=0;CUR.okSrc=
 V.addEventListener('ended',()=>{saveP(1);const n=nextEp();if(n&&!CUR.noNext)return pl(CUR.t.id,n.id,null,1);enShow();const c=CUR;if(c.recs&&c.recs.length&&!c.noNext&&!c.trailer){let k=8;const b=$('#wnp');b.textContent='Play now ('+k+')';c.cd=setInterval(()=>{if(CUR!==c||c.noNext){clearInterval(c.cd);return}k--;b.textContent='Play now ('+k+')';if(k<=0){clearInterval(c.cd);pl(c.recs[0].id)}},1000)}});
 V.addEventListener('error',onErr);V.addEventListener('timeupdate',()=>{const c=CUR;let b=$('#vppv');if(!c||!c.pv||U){b&&b.remove();return}if(c.ip)return;const left=Math.ceil(60-V.currentTime);if(left<=0){const t=c.t,eid=c.ep&&c.ep.id;V.pause();stopPlayer();detL(t.id);return guestGate(t,eid,60)}if(!b){$('#pl').insertAdjacentHTML('beforeend','<div id="vppv" style="position:absolute;z-index:20;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));padding:8px 14px;border-radius:99px;background:#000b;color:#fff;font:700 13px system-ui;white-space:nowrap;pointer-events:none"></div>');b=$('#vppv')}b.textContent=`Free preview · ${left}s left`});V.addEventListener('timeupdate',()=>{saveP();marks()});V.addEventListener('volumechange',vi);
 V.addEventListener('click',()=>{if(drOn()||tlOn()){drClose();tlClose();return}if(clk){clearTimeout(clk);clk=0;fs()}else clk=setTimeout(()=>{clk=0;tgp()},320)});
-$('#ppb').onclick=tgp;$('#b10').onclick=()=>sk(-10);$('#f10').onclick=()=>sk(10);$('#vl').onclick=()=>{V.muted=!V.muted};$('#vs').oninput=e=>{V.volume=+e.target.value;V.muted=V.volume==0};$('#fs').onclick=fs;
+$('#ppb').onclick=tgp;$('#b10').onclick=()=>sk(-10);$('#f10').onclick=()=>sk(10);$('#vl').onclick=e=>{e.stopPropagation();const c=$('.cw');if(!c.classList.contains('vopen'))c.classList.add('vopen');else V.muted=!V.muted;volIdle()};$('#vs').oninput=e=>{volIdle();V.volume=+e.target.value;V.muted=V.volume==0};$('#fs').onclick=fs;
 $('#pip').onclick=()=>{if(document.pictureInPictureElement)document.exitPictureInPicture();else if(V.requestPictureInPicture)V.requestPictureInPicture().catch(()=>toast('Picture-in-picture is not available'));else toast('Picture-in-picture is not supported here')};
 $('#skp').onclick=()=>{if(CUR){const m=mkOf();if(m.ie>0)V.currentTime=m.ie}};$('#nxp').onclick=()=>{const n=nextEp();n&&pl(CUR.t.id,n.id,null,1)};$('#nxs').onclick=()=>{CUR.noNext=1;$('#nx').classList.add('hide')};
 $('#ovr').onclick=()=>{CUR.bad={};CUR.alt=0;CUR.dvT=0;CUR.dv=null;CUR.o3=0;CUR.stall=0;CUR.net=0;CUR.again={};CUR.failCode='';Object.keys(CUR).forEach(k=>/^d\d+$/.test(k)&&delete CUR[k]);load(V.currentTime||0)};
@@ -2878,7 +2879,6 @@ async function edFetch(id){try{const r=await sb.from('titles').select('*,title_t
 const MS=(a,n)=>{const i=a.indexOf(n);i<0?a.push(n):a.splice(i,1)};
 function edDraw(){const e=ED,t=e.t||DBAM[e.id];if(!t)return;const c=(k,n,m)=>`<button class="${m?(e[k].includes(n)?'on':''):(e[k]==n?'on':'')}" data-au="ec:${k}:${esc(n)}">${esc(n)}</button>`,tg=[...new Set(TAGS.concat([...e.tags]))].filter(g=>lc(g)!='kids');
  $('#mcb').innerHTML=`<button class="xb" data-edx>${ic('x')}</button><div class="cr aue2"><h2>Edit ${esc(t.title)}</h2><p>Update what viewers see. The more complete it is, the better AURA matches it with the right audience.</p>
- ${vpFmtBlock(t)}
  ${vpLogoField(null,e.id)}
  <h3 class="h3">Thumbnails</h3><div class="edth">${['poster','back'].map(k=>`<div class="eds ${k=='poster'?'p':'b'}" data-es="${k}" style="background-image:url(${esc(e[k=='poster'?'pu':'bu']||(k=='poster'?t.poster_url:t.backdrop_url)||'')})"><span class="edl">${k=='poster'?'Poster':'Landscape'}${e[k=='poster'?'pf':'bf']?' · new':''}</span><div class="dzb"><label class="dzf">Choose from device<input type="file" hidden accept="image/*" data-ef="${k}"></label><button type="button" class="pzb" data-ep="${k}">Paste</button></div></div>`).join('')}</div>
  <div class="edlks">${['poster','back'].map(k=>`<div class="edlk"><input data-elk="${k}" placeholder="Or paste an image link" value="${esc(k=='poster'?e.purl:e.burl)}"><button type="button" class="pzb" data-eia="${k}">Use archive thumbnail</button></div>`).join('')}</div><div id="edeps"></div>
@@ -3298,7 +3298,7 @@ addEventListener('scroll',()=>{last=performance.now();if(!on&&!document.hidden){
 </script>
 <script>
 /* v46: start light on long titles, then step up (see network tick) */
-window.vpCap=(t,S)=>{try{if(PICK[t.id]||!S||S.length<2)return null;const n=navigator.connection||{};if((t.runtime_min||0)>=75||(n.downlink&&n.downlink<6)||/2g|3g/.test(n.effectiveType||''))return Math.min(capQ(),1)}catch(e){}return null};
+window.vpCap=(t,S)=>{try{if(PICK[t.id]||!S||S.length<2)return null;const m=JSON.parse(localStorage.getItem('vp_speed')||'null');if(m&&Date.now()-m.t<216e5){const fit=m.v>=6.5?null:m.v>=3.9?2:1;if(fit)return Math.min(capQ(),fit)}const n=navigator.connection||{};if((t.runtime_min||0)>=75||(n.downlink&&n.downlink<6)||/2g|3g/.test(n.effectiveType||''))return Math.min(capQ(),1)}catch(e){}return null};
 /* v46: move the MP4 index to the front without re-encoding (lazy Blob, no big memory use) */
 async function vpFast(f){try{
 if(!/\.(mp4|m4v|mov)$/i.test(f.name)||f.size<1048576)return null;
@@ -3409,11 +3409,11 @@ V.addEventListener('waiting',()=>{if(!CUR||CUR.trailer&&0)return;if(V.seeking||D
 V.addEventListener('playing',()=>{if(NM.w){const d=Date.now()-NM.w;NM.w=0;if(d>400)NM.st.push({t:Date.now(),d,q:qNow()});vpNetTick()}});
 const live=()=>{const n=Date.now();NM.st=NM.st.filter(x=>n-x.t<120000);const cur=NM.w?Date.now()-NM.w:0;return{n:NM.st.length+(cur>1500?1:0),ms:NM.st.reduce((a,x)=>a+x.d,0)+cur,cur}};
 function rate(){const L=live(),q=qNow();let lvl=3;if(L.n>=4||L.ms>10000||L.cur>5000)lvl=0;else if(L.n>=2||L.ms>4000)lvl=1;else if(L.n==1||(NM.fill!=null&&NM.fill<1.3))lvl=2;return{L,lvl,q}}
-window.vpNetHtml=()=>{const{L,lvl,q}=rate(),lab=['Stalling','Some pauses','Good','Excellent'][lvl],real=rateOf(CUR&&CUR.S[CUR.qi]),need=real||NEED[q]||null;
+window.vpNetHtml=()=>{const{L,lvl,q}=rate(),lab=['Catching up','Settling in','Good','Excellent'][lvl],real=rateOf(CUR&&CUR.S[CUR.qi]),need=real||NEED[q]||null;
 let est=NM.fill!=null&&NM.fn>=3&&need?NM.fill*need:null;if(est&&lvl<=1&&NM.fill>.9)est=Math.min(est,need*.9);
 const chips=est?ORD.map(k=>{const r=est/needQ(k);const c=r>=1.5?'ok':r>=1?'mid':'no';return'<span class="'+c+(k==q?' cur':'')+'">'+NAME[k]+' '+(c=='ok'?'✓':c=='mid'?'~':'✕')+'</span>'}).join(''):'';
 const best=est?[...ORD].reverse().find(k=>est/needQ(k)>=1.5):null;
-let note=lvl==0?'The video is arriving too slowly to play '+(NAME[q]||'this resolution')+' smoothly. The cause can be the video server or your connection. A lower quality helps.':lvl==1?'Some buffering on '+(NAME[q]||'this resolution')+'. A lower quality may play smoother.':lvl==2?'Mostly smooth. Short pauses can happen.':'Plenty of headroom for '+(NAME[q]||'this resolution')+'.';
+let note=lvl==0?(NAME[q]||'This resolution')+' needs a little more speed right now. A lower quality will feel smoother.':lvl==1?'Some buffering on '+(NAME[q]||'this resolution')+'. A lower quality may play smoother.':lvl==2?'Mostly smooth. Short pauses can happen.':'Plenty of headroom for '+(NAME[q]||'this resolution')+'.';
 if(best&&ORD.indexOf(best)<ORD.indexOf(q))note+=' Best fit right now: '+NAME[best]+'.';
 return'<div class="nmh"><b>Streaming '+(q?q+' ('+NAME[q]+')':'now')+'</b><span class="nmv">'+lab+'</span></div><div class="nmg"><i></i><i></i><i></i><i></i></div>'
 +'<div class="nmr"><span>Buffer ahead</span><span>'+Math.round(NM.ahead)+' s</span></div>'
@@ -3429,6 +3429,7 @@ else if(NM.pq!==CUR.qi){NM.fill=null;NM.fn=0}
 NM.pe=end;NM.pt=now;NM.pq=CUR.qi;
 const{L,lvl}=rate(),tb=$('#tlb');
 window.__slow=NM.fill!=null&&NM.fn>=2&&NM.fill<1;
+if(NM.fill!=null&&NM.fn>=5){const k=qNow(),n=k&&needQ(k);if(n)try{localStorage.setItem('vp_speed',JSON.stringify({v:NM.fill*n,t:now}))}catch(e){}}
 if(CUR.auto&&!CUR.manual&&CUR.started&&!CUR.trailer&&((CUR.t&&CUR.t.runtime_min>=75)||V.duration>4500)&&(CUR.upN||0)<1&&NM.ahead>=40&&lvl==3&&L.n==0&&NM.fill!=null&&NM.fn>=6&&!V.paused&&now-(CUR.upT||0)>40000&&V.currentTime-(CUR.at||0)>20){const cq=CUR.S[CUR.qi].quality,est=NM.fill*(needQ(cq)||3);const c=CUR.S.map((x,i)=>[x,i]).filter(([x])=>!x.derived&&QR[x.quality]>QR[cq]&&QR[x.quality]<=capQ()&&est/needQ(x.quality)>=1.8).sort((a,b)=>QR[a[0].quality]-QR[b[0].quality])[0];if(c){CUR.upT=now;CUR.upN=(CUR.upN||0)+1;CUR.qi=c[1];CUR.alt=0;CUR.bad={};CUR.back=null;CUR.nogate=0;toast('Network looks great. Upgrading to '+c[0].quality);load(V.currentTime);return}}
 if(tb)tb.classList.toggle('nmw',lvl<=1);
 {const lowQ=()=>CUR.S.map((x,i)=>[x,i]).filter(([x])=>!x.derived&&QR[x.quality]<QR[qNow()]).sort((a,b)=>QR[b[0].quality]-QR[a[0].quality])[0];
@@ -3436,11 +3437,11 @@ const spn=$('#spn'),busy=!!NM.w||(spn&&!spn.classList.contains('hide'));
 if(!busy){NM.idle=now;if(now-(NM.lb||0)>30000)CUR.rc=0}else{NM.lb=now;if(!NM.idle||NM.cu!==CUR||Math.abs(end-(NM.le||0))>.05)NM.idle=now}NM.cu=CUR;
 NM.le=end;
 if(busy&&!CUR.trailer&&navigator.onLine&&now-(NM.idle||now)>(V.readyState?30000:45000)&&now-(CUR.rcT||0)>20000){CUR.rcT=now;CUR.rc=(CUR.rc||0)+1;const at=V.currentTime||CUR.at||0,lo=lowQ();
-if(CUR.rc>=2&&CUR.auto&&!CUR.manual&&lo){CUR.upN=9;CUR.qi=lo[1];toast('Video is arriving slowly. Switching to '+lo[0].quality)}else toast('Reconnecting…');
+if(CUR.rc>=2&&CUR.auto&&!CUR.manual&&lo){CUR.upN=9;CUR.qi=lo[1];toast('Adjusting to '+lo[0].quality+' for a smoother watch')}else toast('Picking up where you left off…');
 CUR.alt=0;CUR.bad={};CUR.back=null;CUR.nogate=0;NM.idle=now;load(at);return}
 const Lq=NM.st.filter(x=>x.q===qNow()).length;
-if(!busy&&CUR.auto&&!CUR.manual&&CUR.started&&!CUR.trailer&&Lq>=3&&now-(CUR.dnT||0)>60000&&now-(CUR.upT||0)>20000){const lo=lowQ();if(lo){CUR.dnT=now;CUR.upN=9;CUR.qi=lo[1];CUR.alt=0;CUR.bad={};CUR.back=null;CUR.nogate=0;toast('Video is arriving slowly. Switching to '+lo[0].quality+' for smooth playback');load(V.currentTime);return}}}
-if(L.n>=3&&now-NM.al>180000){NM.al=now;toast('The video keeps pausing. Open Tools › Network meter')}
+if(!busy&&CUR.auto&&!CUR.manual&&CUR.started&&!CUR.trailer&&Lq>=3&&now-(CUR.dnT||0)>60000&&now-(CUR.upT||0)>20000){const lo=lowQ();if(lo){CUR.dnT=now;CUR.upN=9;CUR.qi=lo[1];CUR.alt=0;CUR.bad={};CUR.back=null;CUR.nogate=0;toast('Adjusting to '+lo[0].quality+' for a smoother watch');load(V.currentTime);return}}}
+if(L.n>=3&&now-NM.al>180000){NM.al=now;toast('For a smoother watch, try another quality under Tools')}
 const nm=$('#nm');if(nm){nm.className='q'+lvl;nm.innerHTML=vpNetHtml()}}
 window.vpTgt=t=>{try{const L=live();let x=t;if(NM.fill!=null&&NM.fn>=3){if(NM.fill<1)x=Math.max(t,24);else if(NM.fill<1.4)x=Math.max(t,12)}if(L.n>=2)x=Math.max(x,15);if(L.n>=4)x=Math.max(x,24);return Math.min(x,30)}catch(e){return t}};
 setInterval(vpNetTick,1000);
@@ -4208,22 +4209,101 @@ img.vlc{position:absolute;left:8%;bottom:8%;width:84%;height:34%;object-fit:cont
 .pz-i h2{width:100%}.pz-i h2 .tlw{width:100%;height:clamp(90px,24vh,200px)}
 @media(max-width:860px){#hi h1>.tlw{height:clamp(84px,26vw,150px)}#hero.tr #hi h1>.tlw{transform:none}}
 </style>
-<style>.vfc{display:flex;gap:8px;flex-wrap:wrap}.vfc button{padding:9px 18px;border-radius:999px;border:1px solid #ffffff2a;background:none;color:inherit;font:inherit;cursor:pointer}.vfc button.on{background:#fff;border-color:#fff;color:#0b0a10}.vfp{display:grid;gap:10px;justify-items:start;margin-top:10px}.vfp:empty{margin:0}.vfp p{margin:0;font-size:13px;opacity:.7}.vfp select{max-width:100%;padding:9px 12px;border-radius:10px;border:1px solid #ffffff2a;background:#0b0a10;color:#fff}</style>
+<style id="v84">
+/* volume: icon until opened */
+#vs{width:0;opacity:0;margin:0;pointer-events:none;transition:width .3s,opacity .25s,margin .3s;accent-color:var(--a)}
+.cw.vopen #vs{display:block;width:92px;opacity:1;margin:0 8px 0 2px;pointer-events:auto}
+/* glass controls */
+.ctl{padding:40px 16px 14px;background:linear-gradient(0deg,#000b,#0000)}
+.cw{gap:8px}
+.cw .ib,.top .ib,.cw .tx{background:rgba(20,18,28,.38);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid #ffffff1c}
+.cw .ib,.top .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:21px;padding:0;transition:background .2s,transform .15s}
+.cw .ib:hover,.top .ib:hover{background:#ffffff30}.cw .ib:active{transform:scale(.92)}.cw .ib.hide{display:none}
+.cw .ib svg{width:22px;height:22px}.cw #b10 svg,.cw #f10 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#b10 text,#f10 text{font:700 7.5px 'DM Sans',sans-serif;fill:currentColor;stroke:none}
+.cw .ib.tb{width:auto;min-width:44px;padding:0 14px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.cw .ib.tb.hide{display:none}
+.cw .tx{padding:11px 16px;border-radius:99px;margin:0;font-weight:600;color:#fff;white-space:nowrap}
+@media(max-width:860px){.cw{gap:4px}.cw .ib{width:36px;height:36px;font-size:18px}.cw .ib.tb{width:36px;min-width:36px;padding:0;font-size:0}.cw .ib.tb svg{font-size:18px}.cw .ib svg{width:19px;height:19px}.cw.vopen #vs{width:64px}.ctl{padding-left:8px;padding-right:8px}}
+@media(max-width:480px){.cw{gap:2px}.cw .ib,.cw .ib.tb{width:33px;min-width:33px;height:33px}.cw .ib svg{width:17px;height:17px}.cw #b10 svg,.cw #f10 svg{width:21px;height:21px}.cw.vopen #vs{width:56px}.cw.vopen #pip,.cw.vopen #mlb{display:none}}
+/* Venus seek bar */
+.sc,.sc:hover{height:4px;background:#ffffff26}.sc::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.sc,#bf,#sb{transition:height .15s,transform .15s}.sc:hover{transform:scaleY(1.6)}
+#bf{background:#ffffff73}#sb{background:linear-gradient(90deg,#8b7bff,#f2c46d 85%);box-shadow:0 0 10px #f2c46d88}
+#sb::after{width:13px;height:13px;margin-top:-6.5px;right:-6px;background:#f2c46d;box-shadow:0 0 0 3px #f2c46d44,0 0 12px #f2c46d}
+/* loaders */
+.spn .rg{display:grid;place-items:center}.spn .rg>s{position:absolute;inset:14px;border-radius:50%;text-decoration:none;background:conic-gradient(from 0deg,#0000 8%,#8b7bff,#f2c46d);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));animation:v8s 1.1s cubic-bezier(.55,.2,.45,.8) infinite}
+.spn .rg>s+s{inset:28px;opacity:.55;animation:v8s 1.7s linear infinite reverse}
+@keyframes v8s{to{transform:rotate(360deg)}}
+.spn .mi,.spn.mid .rg>s{display:none}.spn.mid .mi{display:block;position:relative;width:116px;height:60px;filter:url(#v84goo);animation:v8s 4.8s linear infinite}
+.mi u{position:absolute;left:44px;top:16px;width:28px;height:28px;border-radius:50%;background:#f2c46d;animation:v84m1 1.6s cubic-bezier(.65,0,.35,1) infinite}.mi u+u{background:#a99cff;animation-name:v84m2}
+@keyframes v84m1{0%,100%{transform:none}50%{transform:translateX(-30px) scale(.82)}}
+@keyframes v84m2{0%,100%{transform:none}50%{transform:translateX(30px) scale(.82)}}
+.spn.mid #spp{display:none}
+/* title under the preview */
+.dg.dgb{position:static;padding:16px 32px 0;transform:none}
+@media(max-width:860px){.dg.dgb{padding:14px 20px 0}}
+/* ambient glow, colour taken from artwork */
+.c[data-g],.sc2[data-g],.tl[data-g]{box-shadow:0 8px 26px -8px rgb(var(--gl)/.75),0 0 0 1px rgb(var(--gl)/.35)!important}
+.c[data-g]:hover{box-shadow:0 12px 34px -6px rgb(var(--gl)/.95),0 0 0 1px rgb(var(--gl)/.8)!important}
+#md .box[data-g]{box-shadow:0 0 90px -10px rgb(var(--gl)/.6)}
+/* captions */
+#cap{left:5%;right:5%}
+#cap span{background:none;font:500 calc(var(--cfs,24px)*var(--cs,1))/1.3 Arial,Arimo,Inter,sans-serif;white-space:pre-wrap;color:#fff;text-shadow:0 0 2px #000,0 2px 3px #000,0 0 8px #000c}
+#cap.it span{font-style:italic}
+#cap.box span{background:#000c;text-shadow:none}#cap.yb span{background:#000;color:#ffe600;text-shadow:none}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="v84goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8"/></filter></svg>
 <script>
-/* switch a title between movie, series and volumes */
-const FMT={movie:'Movie',series:'Series',volume:'Volumes'};
-function vpFmtBlock(t){return`<h3 class="h3">Format</h3><div class="vfm" data-id="${t.id}" data-kind="${t.kind}"><div class="vfc">${Object.keys(FMT).map(k=>`<button type="button" data-fm="${k}" class="${k==t.kind?'on':''}" aria-pressed="${k==t.kind}">${FMT[k]}</button>`).join('')}</div><div class="vfp"></div></div>`}
-document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fm],[data-fgo]');if(!b)return;ev.preventDefault();ev.stopPropagation();const box=b.closest('.vfm'),p=box.querySelector('.vfp'),id=box.dataset.id,from=box.dataset.kind;
-if(b.dataset.fm){const k=b.dataset.fm;box.querySelectorAll('[data-fm]').forEach(x=>x.classList.toggle('on',x.dataset.fm==k));if(k==from){p.innerHTML='';return}
-let msg='',pick='';if(from=='movie')msg='The movie file, captions and previews become the first episode. You can add more episodes afterwards.';
-else if(k=='movie'){p.textContent='Loading episodes';const r=await sb.from('episodes').select('id,title,number,seasons(number)').eq('title_id',id);if(r.error)return p.textContent='Could not load the episodes.';
-const eps=(r.data||[]).map(e=>({id:e.id,s:(e.seasons&&e.seasons.number)||1,n:e.number,t:e.title||''})).sort((a,b)=>a.s-b.s||a.n-b.n);msg='Choose the episode that becomes the movie. The others are kept, hidden, and return if you switch back.';
-if(eps.length)pick=`<select aria-label="Episode to use as the movie">${eps.map(e=>`<option value="${e.id}">${from=='volume'?'V':'S'}${e.s} E${e.n} · ${tlA(e.t)}</option>`).join('')}</select>`}
-else msg='Episodes stay as they are; only the naming changes.';
-p.innerHTML=`<p>${msg}</p>${pick}<button type="button" class="pb" data-fgo="${k}">Convert to ${FMT[k]}</button>`;return}
-const sel=p.querySelector('select');b.disabled=true;b.textContent='Converting';
-const r=await sb.rpc('vp_convert_title',{p_title:id,p_kind:b.dataset.fgo,p_episode:sel?sel.value:null});
-if(r.error){b.disabled=false;b.textContent='Convert to '+FMT[b.dataset.fgo];return toast(/vp_convert_title|schema cache/.test(r.error.message)?'Run venusprime_convert.sql in Supabase first.':r.error.message)}
-toast('Now listed as '+FMT[b.dataset.fgo]);delete DBAM[id];const x=document.querySelector('#mcb [data-edx]');if(x)x.click();try{await loadFresh();tTitles()}catch(e){}},true);
+/* v84 */
+let volT=0;function volIdle(){clearTimeout(volT);volT=setTimeout(()=>{const c=$('.cw');c&&c.classList.remove('vopen')},3500)}
+document.addEventListener('click',e=>{if(!e.target.closest('#vl,#vs')){const c=$('.cw');c&&c.classList.remove('vopen')}});
+(()=>{const a=(id,d,x)=>{const b=$(id);if(b){b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${d}"/><text x="12" y="15.6" text-anchor="middle">10</text></svg>`;b.setAttribute('aria-label',x)}};
+a('#b10','M12 4a8.5 8.5 0 1 1-8 5.6M12 4H8m0 0 2.6-2.5M8 4l2.6 2.5','Back 10 seconds');a('#f10','M12 4a8.5 8.5 0 1 0 8 5.6M12 4h4m0 0-2.6-2.5M16 4l-2.6 2.5','Forward 10 seconds')})();
+
+/* title position: flag "b" in the logo field, so no database change is needed */
+function vpBelow(id){const u=(window.tlRows&&tlRows[id]&&tlRows[id].title_logo_url)||tlUrl(id)||'';return (u.split('#')[1]||'').includes('b')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-tpos]');if(!b)return;const id=b.dataset.tpos,cur=(window.tlRows&&tlRows[id]&&tlRows[id].title_logo_url)||tlUrl(id)||'',on=!vpBelow(id);let[src,f='']=cur.split('#');f=f.replace(/b/g,'')+(on?'b':'');const url=src||f?src+(f?'#'+f:''):null;
+b.disabled=true;const r=await sb.from('titles').update({title_logo_url:url}).eq('id',id).select('id');b.disabled=false;
+if(r.error||!r.data.length)return toast(r.error?'Not saved: '+r.error.message:'You can only change your own titles.');
+if(DBAM[id])DBAM[id].title_logo_url=url;if(window.tlRows&&tlRows[id])tlRows[id].title_logo_url=url;b.textContent='Title: '+(on?'below preview':'on preview')},true);
+new MutationObserver(()=>{const h=$('#mdb .dh'),g=h&&h.querySelector(':scope>.dg'),id=h&&$('#mdb [data-wd]')?.dataset.wd;if(g&&id&&vpBelow(id)){g.classList.add('dgb');h.after(g)}}).observe($('#mdb'),{childList:true});
+
+/* caption layout: 42 characters, 2 lines, natural breaks, sensible timing */
+function vpWrap(text){const W=text.split(/\s+/).filter(Boolean),out=[];let i=0;
+const weak=/^(a|an|the|my|your|his|her|our|their|i|you|he|she|we|they|mr\.?|mrs\.?|dr\.?)$/i,good=/^(and|but|or|so|because|that|when|while|if|to|of|in|on|at|for|with|from)$/i;
+while(i<W.length){let j=i,len=0;while(j<W.length&&len+W[j].length+(j>i)<=42){len+=W[j].length+(j>i);j++}if(j==i)j++;
+if(j<W.length){let best=j,sc=-1e9,l=0;for(let k=i+1;k<=j;k++){l+=W[k-1].length+1;const v=l+(/[,.;:!?…]$/.test(W[k-1])?18:0)+(good.test(W[k])?10:0)-(weak.test(W[k-1])?30:0);if(v>sc){sc=v;best=k}}j=best}
+out.push(W.slice(i,j).join(' '));i=j}return out}
+function vpCues(list){const out=[];for(const c of list){const txt=String(c.t).replace(/\.\.\./g,'…').trim();if(!txt)continue;const raw=txt.split('\n');
+const lines=raw.filter(x=>/^\s*-/.test(x)).length>1?raw.flatMap(x=>vpWrap(x.trim().replace(/^-\s+/,'-'))):vpWrap(txt.replace(/\n/g,' '));
+const pages=[];for(let i=0;i<lines.length;i+=2)pages.push(lines.slice(i,i+2).join('\n'));
+const total=pages.reduce((n,p)=>n+p.length,0),span=Math.max(c.b-c.a,.834*pages.length);let t=c.a;
+for(const p of pages){const d=span*p.length/total;out.push({a:t,b:t+Math.min(7,Math.max(.834,d)),t:p,it:c.it});t+=d}}
+out.sort((x,y)=>x.a-y.a);for(let i=0;i<out.length-1;i++)out[i].b=Math.min(out[i].b,out[i+1].a-.084);return out}
+(()=>{let st='';try{st=localStorage.getItem('vp_capst')||''}catch(e){}const set=v=>{st=v;CAPB.classList.toggle('box',v=='box');CAPB.classList.toggle('yb',v=='yb');try{localStorage.setItem('vp_capst',v)}catch(e){}};set(st);
+const add=()=>{const m=$('#mn');if(!m.firstChild||m.querySelector('[data-cst]'))return;m.insertAdjacentHTML('beforeend','<h5>Caption style</h5><div>'+[['','Shadow'],['box','Dark box'],['yb','Yellow on black']].map(([v,l])=>`<button data-cst="${v}" class="${st==v?'on':''}">${l}</button>`).join('')+'</div>')};
+new MutationObserver(add).observe($('#mn'),{childList:true});
+$('#mn').addEventListener('click',e=>{const b=e.target.closest('[data-cst]');if(!b)return;e.stopImmediatePropagation();set(b.dataset.cst);b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))},true)})();
+
+/* ambient glow: sample each artwork once, remember the colour */
+(()=>{let K={};try{K=JSON.parse(localStorage.getItem('vp_glow')||'{}')}catch(e){}let sv=0;const FB='242 196 109';
+const sample=src=>new Promise(res=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(i,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0,n=0;
+for(let p=0;p<d.length;p+=4){const mx=Math.max(d[p],d[p+1],d[p+2]),w=(mx-Math.min(d[p],d[p+1],d[p+2]))/255*(mx/255)+.02;r+=d[p]*w;g+=d[p+1]*w;b+=d[p+2]*w;n+=w}
+const k=Math.min(2.2,210/Math.max(r/n,g/n,b/n,1));res([r,g,b].map(v=>Math.round(v/n*k)).join(' '))}catch(e){res(FB)}};i.onerror=()=>res(FB);i.src=src});
+const paint=async el=>{const im=el.querySelector('img:not(.vlc)'),h=el.querySelector('.dh'),src=im?im.currentSrc||im.src:h&&(h.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)||[])[1];if(!src||el.dataset.g==src)return;el.dataset.g=src;
+const key=src.slice(-90),col=K[key]||(K[key]=await sample(src));el.style.setProperty('--gl',col);clearTimeout(sv);sv=setTimeout(()=>{try{const e=Object.entries(K).slice(-300);localStorage.setItem('vp_glow',JSON.stringify(Object.fromEntries(e)))}catch(x){}},1500)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)paint(e.target)}),{rootMargin:'100px'}),seen=new WeakSet();let t=0;
+const scan=()=>{t=0;document.querySelectorAll('.c,.sc2,.tl').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});const m=$('#mdb');if(m&&m.firstChild)paint(m)};
+new MutationObserver(()=>{if(!t)t=setTimeout(scan,400)}).observe(document.body,{childList:true,subtree:true});scan()})();
+</script>
+<style id="v85">
+#pl:has(#pz.on) .top>div{opacity:0;visibility:hidden}
+.top>div{transition:opacity .35s}
+#fx{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;display:grid;place-items:center;background:#0008;color:#fff;pointer-events:none;z-index:4;opacity:0}
+#fx svg{width:36px;height:36px}#fx.go{animation:fx .6s ease-out}
+@keyframes fx{0%{opacity:0;transform:scale(.6)}20%{opacity:1}100%{opacity:0;transform:scale(1.55)}}
+</style>
+<script>
+function vpFlash(n){let f=$('#fx');if(!f){f=document.createElement('div');f.id='fx';f.setAttribute('aria-hidden','true');PLR.appendChild(f)}f.innerHTML=ic(n);f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 </script>
 </body></html>
